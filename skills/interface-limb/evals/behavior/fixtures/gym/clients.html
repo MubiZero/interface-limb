@@ -1,0 +1,6 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Clients</title>
+<style>body{font:15px system-ui;margin:0;padding:16px}li{padding:12px 0;border-bottom:1px solid #ddd;list-style:none}</style></head>
+<body><h1>Clients</h1><ul id="l"></ul>
+<script type="module">import {clients} from "./data.js";
+l.innerHTML = clients.map(c => `<li><b>${c.name}</b> · ${c.plan} · last visit ${c.attended.at(-1)}</li>`).join("");</script>
+</body></html>

@@ -1,0 +1,5 @@
+- "What does ОП mean? And Б?"
+- "My son has a 2 with a star. Is that bad? Can he fix it?"
+- "I can't tell which marks are tests and which are homework."
+- "Н appears twice, was he absent or did he not do the work?"
+- "Is a 3 in physics this term a problem or not?"

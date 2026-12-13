@@ -1,0 +1,7 @@
+[
+ {"id":"PO-311","supplier":"Nordbolt","store":"East","total":4180.5,"currency":"EUR","ordered":"2026-11-03","due":"2026-12-03","paid":null},
+ {"id":"PO-312","supplier":"Tecmax","store":"Center","total":920,"currency":"EUR","ordered":"2026-11-10","due":"2026-12-10","paid":"2026-12-09"},
+ {"id":"PO-315","supplier":"Nordbolt","store":"Center","total":12750,"currency":"EUR","ordered":"2026-11-18","due":"2026-12-18","paid":null},
+ {"id":"PO-316","supplier":"Lumo","store":"West","total":310.2,"currency":"EUR","ordered":"2026-11-20","due":"2026-12-05","paid":null},
+ {"id":"PO-320","supplier":"Tecmax","store":"West","total":2400,"currency":"EUR","ordered":"2026-11-28","due":"2026-12-28","paid":"2026-12-01"}
+]
