@@ -33,11 +33,27 @@ while IFS= read -r f; do
   done < <(grep -oE '\]\(([^)#: ]+\.(md|png|html|sh|js))(#[^)]*)?\)' "$f" | sed -E 's/^\]\(//; s/\)$//')
 done < <(find "$skill" "$root/README.md" -name '*.md' -not -path '*/node_modules/*')
 [ "$broken" = 0 ] && ok "all relative links resolve"
-for r in "$skill"/references/*.md; do
-  b=$(basename "$r")
-  grep -q "references/$b" "$skill/SKILL.md" || bad "references/$b is not linked from SKILL.md"
+for r in "$skill"/references/*.md "$skill"/modes/*.md; do
+  b=$(basename "$(dirname "$r")")/$(basename "$r")
+  grep -q "$b" "$skill/SKILL.md" || bad "$b is not linked from SKILL.md"
 done
-ok "reference map covers references/"
+ok "reference map covers references/ and modes/"
+
+# 3b. budgets and house rules: description length, file sizes, no em dash anywhere in the skill or README
+desc=$(awk '/^description:/{f=1;next} /^---/{if(f)exit} f' "$skill/SKILL.md" | tr -s ' \n' ' ' | sed 's/^ //')
+[ ${#desc} -le 1024 ] && ok "description is ${#desc} characters (limit 1024)" || bad "description is ${#desc} characters (limit 1024)"
+for f in "$skill"/modes/*.md; do n=$(wc -l < "$f" | tr -d ' '); [ "$n" -le 160 ] || bad "${f#$root/} is $n lines (limit 160)"; done
+n=$(wc -l < "$skill/SKILL.md" | tr -d ' '); [ "$n" -le 160 ] && ok "SKILL.md core is $n lines (limit 160)" || bad "SKILL.md core is $n lines (limit 160)"
+dash=$(grep -rl $'\xe2\x80\x94' "$skill" "$root/README.md" --include='*.md' 2>/dev/null | wc -l | tr -d ' ')
+[ "$dash" = 0 ] && ok "no em dash in skill docs" || bad "em dash found in $dash file(s): grep -rl $'\\xe2\\x80\\x94' skills README.md"
+
+# 3c. the installed copy is the version under test (warning only)
+inst="$HOME/.claude/plugins/installed_plugins.json"
+if [ -f "$inst" ] && command -v node >/dev/null; then
+  isha=$(node -e 'const d=require(process.argv[1]);const k=Object.keys(d.plugins||{}).find(x=>x.startsWith("interface-limb@"));console.log(k?d.plugins[k][0].gitCommitSha||"":"")' "$inst" 2>/dev/null)
+  head=$(git -C "$root" rev-parse HEAD 2>/dev/null)
+  [ -z "$isha" ] || [ "$isha" = "$head" ] && ok "installed copy matches HEAD or is not installed" || echo "warn  installed plugin is ${isha:0:7}, repo HEAD is ${head:0:7}: bump the version and update the plugin after release"
+fi
 
 # 4. evals: valid JSON, fixtures exist
 if node -e '
@@ -50,6 +66,11 @@ if node -e '
 
 # 5. scripts parse
 for s in "$skill"/scripts/*.sh; do bash -n "$s" && ok "bash -n $(basename "$s")" || bad "syntax error in $s"; done
+if command -v bun >/dev/null; then
+  for s in "$skill"/scripts/*.ts; do bun build --target=bun "$s" >/dev/null 2>&1 && ok "bun build $(basename "$s")" || bad "syntax error in $s"; done
+  bun "$skill/scripts/evals.ts" --list >/dev/null 2>&1 && ok "behavior cases parse" || bad "evals/behavior/cases.json does not load"
+  bun "$skill/scripts/sources_audit.ts" "$skill/evals/behavior/fixtures/projects" >/dev/null 2>&1 && ok "sources_audit runs on a fixture" || bad "sources_audit failed"
+fi
 node --check "$skill/scripts/dead_buttons.js" 2>/dev/null && ok "node --check dead_buttons.js" || bad "syntax error in dead_buttons.js"
 node --check "$root/demos/build_compare.mjs" 2>/dev/null && ok "node --check build_compare.mjs" || bad "syntax error in build_compare.mjs"
 
