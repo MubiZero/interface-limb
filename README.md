@@ -65,6 +65,11 @@ pass in two of three runs is not a pass in all three. The judge is a model too: 
 risk" it is strict and sometimes counts the required "not checked" list as arguing, so read the failing answers
 before trusting a single number. Measured 2026-12-13 with Sonnet as both agent and judge.
 
+Three later cases test the living-system mode, two runs each so far. "Cancel an order" must reach the badge, the
+kitchen and the night report: 2/2 with the skill, 2/2 without. "They tap the wrong row" on a live list: both fix the
+real cause, but the skill is not called, which counts as a fail for it. "My bookings" must show the booking's whole
+life (moved or cancelled by the salon, turning past on time): 2/2 with the skill, 0/2 without.
+
 Run them yourself: [Test it](#test-it).
 
 ## What it produces
