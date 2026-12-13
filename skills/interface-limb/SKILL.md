@@ -9,7 +9,8 @@ description: >-
   the product's sources (stale docs, dead code, duplicate screens), objects once to ideas that hurt the owner's
   goal and refuses dark patterns, builds from the product's own design system, then renders and presses every
   control. Reviews ("is it ready to ship", "what do you think") get an independent ship or not-done verdict with
-  evidence. Skip only a single literal value change (one padding, one color, one word) and work with no screen.
+  evidence. Requests in any language count. Skip only a single literal value change (one padding, one color, one
+  word) and work with no screen.
 ---
 
 # Interface Limb
@@ -53,7 +54,9 @@ thing. This skill is the workflow that prevents both.
 
 When the owner iterates with you and has said not to rebuild or screenshot until they say "done", their rule wins:
 verify only when asked and say what you did not check. When nobody can answer (a background run, the owner away),
-proceed on stated assumptions, prefer what is easy to reverse, and list the assumptions at the top of the result.
+proceed on stated assumptions, prefer what is easy to reverse, and put them at the top of the result as the answers
+to the questions you would have asked: who the people are, what the screen must achieve, how success shows, what is
+left out. Number them and end with "reply with a number to change one", not with new questions.
 
 ## The modes
 
