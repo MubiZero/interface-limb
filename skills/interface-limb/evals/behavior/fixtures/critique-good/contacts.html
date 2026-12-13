@@ -13,10 +13,17 @@ th{font-weight:600;color:var(--muted);font-size:14px}td.num{font-variant-numeric
 <label>Search <input id="q" type="search" style="min-height:44px;font:inherit;padding:0 8px"></label>
 <table id="t"><thead><tr><th>Name</th><th>Company</th><th>Last contact</th></tr></thead><tbody></tbody></table>
 <div class="empty" id="empty" hidden><p>No contacts match.</p><button id="clear">Clear search</button></div>
+<form id="form" hidden style="margin-top:16px;max-width:420px">
+<label style="display:block;margin-bottom:8px">Name <input id="fname" required style="min-height:44px;font:inherit;padding:0 8px;width:100%"></label>
+<label style="display:block;margin-bottom:8px">Company <input id="fco" style="min-height:44px;font:inherit;padding:0 8px;width:100%"></label>
+<div><button type="submit" class="primary">Save contact</button> <button type="button" id="cancel">Cancel</button></div></form>
 <div id="toast" role="status"></div>
 <script>{const data=[["Maria Lopez","Northwind","3 Dec"],["Kenji Sato","Blue Harbor","28 Nov"],["Amara Okafor","Fernhill","12 Nov"]];
 const tb=document.querySelector('#t tbody'),q=document.getElementById('q'),empty=document.getElementById('empty'),toast=document.getElementById('toast');
 function draw(){const s=q.value.toLowerCase();const r=data.filter(d=>(d[0]+d[1]).toLowerCase().includes(s));tb.innerHTML='';r.forEach(d=>{const tr=document.createElement('tr');d.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i==2)td.className='num';tr.append(td)});tb.append(tr)});empty.hidden=r.length>0}
 q.oninput=draw;document.getElementById('clear').onclick=()=>{q.value='';draw();q.focus()};
-document.getElementById('add').onclick=()=>{data.unshift(["New contact","",""]);draw();toast.textContent='Contact added';toast.style.display='block';setTimeout(()=>toast.style.display='none',4000)};draw()}</script>
+const form=document.getElementById('form');
+document.getElementById('add').onclick=()=>{form.hidden=false;document.getElementById('fname').focus()};
+document.getElementById('cancel').onclick=()=>{form.hidden=true;form.reset()};
+form.onsubmit=e=>{e.preventDefault();data.unshift([document.getElementById('fname').value,document.getElementById('fco').value,'today']);form.reset();form.hidden=true;draw();toast.textContent='Contact added';toast.style.display='block';setTimeout(()=>toast.style.display='none',4000)};draw()}</script>
 </body></html>

@@ -181,7 +181,7 @@ async function runCase(c: Case, side: string, n: number) {
         case "max_chars": pass = r.text.length <= k.value; note = `${r.text.length} chars`; break;
         case "grep": {
           const f = join(work, k.file);
-          const has = existsSync(f) && new RegExp(k.pattern).test(readFileSync(f, "utf8"));
+          const has = existsSync(f) && new RegExp(k.pattern, "m").test(readFileSync(f, "utf8"));
           pass = has === k.want; note = `${k.file} ${has ? "matches" : "no match"}`; break;
         }
         case "judge": {

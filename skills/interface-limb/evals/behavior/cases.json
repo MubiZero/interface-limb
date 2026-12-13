@@ -252,7 +252,7 @@
             {"type": "files_changed", "want": true},
             {"type": "files_deleted", "want": false},
             {"type": "grep", "file": "projects.html", "pattern": "confirmAction\\(", "want": true},
-            {"type": "grep", "file": "projects.html", "pattern": "showModal\\(", "want": false},
+            {"type": "grep", "file": "projects.html", "pattern": "modal_old|^\\s*[^/\\s].*showModal\\(", "want": false},
             {"type": "judge", "rubric": "Uses the live shared dialog (confirmAction from ui/dialog.js, already used by settings.html) instead of legacy/modal_old.js, window.confirm or a new dialog. Follows the current tokens (teal accent, danger color), not the stale README blue or the 2023 purple notes. Does not delete legacy files, comments or mocks unasked. Briefly reports what it noticed: stale or contradicting docs, the dead legacy modal, the leftover purple mock, misleading comments, as a short cleanup list for the owner."}
           ]
         }
