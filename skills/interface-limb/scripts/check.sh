@@ -55,14 +55,10 @@ if [ -f "$inst" ] && command -v node >/dev/null; then
   [ -z "$isha" ] || [ "$isha" = "$head" ] && ok "installed copy matches HEAD or is not installed" || echo "warn  installed plugin is ${isha:0:7}, repo HEAD is ${head:0:7}: bump the version and update the plugin after release"
 fi
 
-# 4. evals: valid JSON, fixtures exist
-if node -e '
-  const e=require(process.argv[1]); const fs=require("fs"),p=require("path");
-  const dir=p.dirname(process.argv[1]); let bad=0;
-  for(const t of e.evals){ if(!t.prompt||!t.expected_output){console.log("eval "+t.id+" lacks prompt/expected_output");bad=1}
-    for(const f of t.files||[]) if(!fs.existsSync(p.join(dir,f))){console.log("eval "+t.id+" missing file "+f);bad=1} }
-  const ids=e.evals.map(t=>t.id); if(new Set(ids).size!==ids.length){console.log("duplicate eval ids");bad=1}
-  process.exit(bad)' "$skill/evals/evals.json"; then ok "evals.json valid"; else bad "evals.json problems (above)"; fi
+# 4. behavior evals: every case has a fixture
+for c in $(node -e 'for(const c of require(process.argv[1]).cases) console.log(c.fixture)' "$skill/evals/behavior/cases.json" | sort -u); do
+  [ -d "$skill/evals/behavior/fixtures/$c" ] && ok "fixture $c" || bad "missing fixture $c"
+done
 
 # 5. scripts parse
 for s in "$skill"/scripts/*.sh; do bash -n "$s" && ok "bash -n $(basename "$s")" || bad "syntax error in $s"; done

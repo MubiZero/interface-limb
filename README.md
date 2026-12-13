@@ -117,20 +117,21 @@ The full map, with when to read each of the 27 reference files, is the table in
 | [`scripts/ds_audit.sh <src>`](skills/interface-limb/scripts/ds_audit.sh) | Counts literal colors, sizes, durations and one-off dialogs against tokens; reads as a symptom map of design-system drift |
 | [`scripts/shoot_widths.sh`](skills/interface-limb/scripts/shoot_widths.sh) | Renders a page at desktop, tablet and phone widths (phones through iframes, as headless Chrome will not go below ~500 px) |
 | [`scripts/dead_buttons.js`](skills/interface-limb/scripts/dead_buttons.js) | Presses every visible control and reports `ok`, `SELF` (only itself changed) or `DEAD` |
-| [`scripts/run_evals.sh`](skills/interface-limb/scripts/run_evals.sh) | Runs the eval prompts through Claude Code without and with the skill and saves both answers for comparison |
 | [`scripts/check.sh`](skills/interface-limb/scripts/check.sh) | Repo self-check: manifest versions, frontmatter, links, reference map, evals, script syntax |
 
 ## Test it
 
 ```bash
-bash skills/interface-limb/scripts/run_evals.sh --list            # 10 evals: build, review, mock, mobile, gestures, release gate
-bash skills/interface-limb/scripts/run_evals.sh --only 7 --dry-run
-bash skills/interface-limb/scripts/run_evals.sh --only 7          # runs it twice, with and without the skill
+bun skills/interface-limb/scripts/evals.ts --list                     # behavior cases: questions, pushback, critique, junk
+bun skills/interface-limb/scripts/evals.ts --only vague-dashboard --runs 3
+bun skills/interface-limb/scripts/evals.ts --runs 3 --sides with,without
 ```
 
-The evals in [`evals/evals.json`](skills/interface-limb/evals/evals.json) have an `expected_output` each; read the
-`*.with.md` answer against it. Two fixtures (a plain React settings card and a plain Flutter login) sit in
-`evals/files/`, and `ds_audit.sh` runs on them as part of the self-check.
+Each case runs in a clean sandbox (no personal settings or plugins), with and without the skill, on a small fixture
+project in [`evals/behavior/fixtures/`](skills/interface-limb/evals/behavior/fixtures/). Checks are deterministic
+where they can be (files changed, questions asked, jargon, flattery) plus a model judge with a strict rubric. The
+report gives pass per run and pass in all three runs. Two older samples in `evals/files/` feed the `ds_audit.sh`
+self-check.
 
 ## Development
 
