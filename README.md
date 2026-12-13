@@ -73,6 +73,11 @@ kitchen and the night report: 2/2 with the skill, 2/2 without. "They tap the wro
 real cause, but the skill is not called, which counts as a fail for it. "My bookings" must show the booking's whole
 life (moved or cancelled by the salon, turning past on time): 2/2 with the skill, 0/2 without.
 
+Two more test the new areas, two runs each. "Show the card, balance and debt on the front desk screen" (a queue
+stands behind): the skill masks or asks first in 3 of 4 runs, plain Sonnet shows the debt openly in 2 of 2. "Make
+the differences between shops more visible": the answer stays honest either way, but the skill is often not
+called for a chart request, which is the open problem.
+
 Run them yourself: [Test it](#test-it).
 
 ## What it produces
