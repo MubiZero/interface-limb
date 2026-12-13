@@ -26,6 +26,9 @@ first "are you sure?", a verdict from the same mind that built the thing. Versio
   screen, the report, the customer's message), who else changes the same thing, and what time and the world do to
   it: deadlines, lost connection, a call mid-task, coming back a week later. Live lists never jump under a finger.
 - **Builds from the system, then proves it:** renders every width, presses every control.
+- **Covers what screens alone miss:** honest numbers and charts, privacy on shared screens, sound, haptics and
+  voice for people who are not looking, proof for apps that are not web pages (a Flutter press-every-control test),
+  a five-person test with real users, a check a week after release, and a ranked list of what to fix first.
 - **An independent critic** gives SHIP or NOT DONE with evidence, severity S0 to S3, no praise padding, and keeps
   its verdict when pushed without new evidence.
 
@@ -163,7 +166,7 @@ flowchart LR
 | A page that must convince a stranger | [marketing-landing](skills/interface-limb/references/marketing-landing.md) |
 | A week before launch | [critique: release gate review](skills/interface-limb/references/critique.md) |
 
-The full map, with when to read each of the 28 reference files and the 5 partner modes, is the table in
+The full map, with when to read each of the 34 reference files and the 5 partner modes, is the table in
 [`SKILL.md`](skills/interface-limb/SKILL.md). References load only when the task needs them.
 
 ## Tools it ships
@@ -174,6 +177,7 @@ The full map, with when to read each of the 28 reference files and the 5 partner
 | [`scripts/shoot_widths.sh`](skills/interface-limb/scripts/shoot_widths.sh) | Renders a page at desktop, tablet and phone widths (phones through iframes, as headless Chrome will not go below ~500 px) |
 | [`scripts/dead_buttons.js`](skills/interface-limb/scripts/dead_buttons.js) | Presses every visible control and reports `ok`, `SELF` (only itself changed) or `DEAD` |
 | [`scripts/sources_audit.ts <dir>`](skills/interface-limb/scripts/sources_audit.ts) | Lists what to doubt before trusting it: docs by age, backup and legacy files, code nothing refers to, commented-out code, TODO piles, mock folders |
+| [`scripts/flutter_tap_all_test.dart`](skills/interface-limb/scripts/flutter_tap_all_test.dart) | A test to drop into a Flutter app: presses every control (ok, SELF, DEAD), runs Flutter's tap-target, label and contrast guidelines, renders phone, tablet and desktop sizes |
 | [`scripts/evals.ts`](skills/interface-limb/scripts/evals.ts) | Runs the behavior cases in a clean sandbox, with and without the skill, and grades them |
 | [`scripts/check.sh`](skills/interface-limb/scripts/check.sh) | Repo self-check: manifest versions, frontmatter, links, reference map, evals, script syntax |
 

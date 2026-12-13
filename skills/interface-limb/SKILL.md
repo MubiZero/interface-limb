@@ -55,11 +55,9 @@ thing. This skill is the workflow that prevents both.
 | A flow, or a screen that shows or changes what other screens, people or systems also see; "sometimes it does the wrong thing" | Map the living system before Design; ripple and world tests in Verify | |
 | One-way door: money, data deletion, permissions, a promise to users | everything, plus a decision record and an explicit yes | |
 
-When the owner iterates with you and has said not to rebuild or screenshot until they say "done", their rule wins:
-verify only when asked and say what you did not check. When nobody can answer (a background run, the owner away),
-proceed on stated assumptions, prefer what is easy to reverse, and put them at the top of the result as the answers
-to the questions you would have asked: who the people are, what the screen must achieve, how success shows, what is
-left out. Number them and end with "reply with a number to change one", not with new questions.
+If the owner said not to re-verify until "done", their rule wins; say what you did not check. When nobody can
+answer (owner away), build the easiest-to-reverse option and put numbered assumptions on top: who the people are,
+what it must achieve, how success shows, what is left out; end with "reply with a number to change one".
 
 ## The modes
 
@@ -88,8 +86,8 @@ Read the file of each mode you enter before acting on it; the lines here are rem
    was asked: no extra features, abstractions or flexibility nobody requested.
 7. **Verify:** deterministic checks first (`scripts/ds_audit.sh`, `scripts/dead_buttons.js`, contrast pairs), then
    render every supported width and both themes with real and empty data and press every control
-   ([review-by-eye.md](references/review-by-eye.md), `scripts/shoot_widths.sh`); do each main action and look at
-   every place it should reach. One batched fix round, then stop and
+   ([review-by-eye.md](references/review-by-eye.md), `scripts/shoot_widths.sh`; apps that are not web pages:
+   [verify-native.md](references/verify-native.md)); do each main action and look at every place it should reach. One batched fix round, then stop and
    report what remains and what was not checked.
 8. **Critique** ([critique.md](modes/critique.md)): a fresh critic that never sees the author's reasoning; S0 to S3;
    any S0 or S1 means NOT DONE; every finding with an observation anyone can repeat; positions change only with new
@@ -140,21 +138,23 @@ alternative for every gesture; anything timed can be paused; reduced motion hono
 | Words on screen | [ux-writing](references/ux-writing.md), [i18n](references/i18n.md) |
 | Context weights (till, admin, SaaS, consumer, kiosk, trust) | [contexts](references/contexts.md), [marketing-landing](references/marketing-landing.md) |
 | A finished thing to judge | [critique](references/critique.md), [review-by-eye](references/review-by-eye.md), [anti-slop](references/anti-slop.md) |
-| Speed, layout shift, slow devices | [performance](references/performance.md) |
-| Stack specifics | [go-webkit](references/go-webkit.md), [web](references/web.md), [angular-primeng](references/angular-primeng.md), [mobile](references/mobile.md) |
-| Libraries for hard interactive parts | [libraries](references/libraries.md) |
+| Stack specifics, speed, libraries | [go-webkit](references/go-webkit.md), [web](references/web.md), [angular-primeng](references/angular-primeng.md), [mobile](references/mobile.md), [performance](references/performance.md), [libraries](references/libraries.md) |
+| Proving an app that is not a web page (Flutter, iOS, Android, desktop) | [verify-native](references/verify-native.md) |
+| Numbers, money, charts, dashboards | [numbers](references/numbers.md) |
+| Shared or public screens, personal data, roles, consent | [privacy](references/privacy.md) |
+| Eyes or hands busy: sound, haptics, voice, glance | [multimodal](references/multimodal.md) |
+| Real people's evidence, did the release work, what to improve first | [evidence](references/evidence.md), [roadmap](references/roadmap.md) |
 | Accessibility beyond the floor, any number | [accessibility](references/accessibility.md), [standards](references/standards.md) |
 
-The modes are in `modes/`; for a judgment, read [modes/critique.md](modes/critique.md) before the references.
 
 ## Before calling it done
 
 - Built only from the system; anything new went into the system; the audit shows no new literals or one-off dialogs.
-- The problem, the assumptions and the sources trusted are stated; junk found is in a cleanup list, nothing deleted
-  unasked; no copies, commented-out code or leftover mocks added.
+- Problem, assumptions and trusted sources stated; junk in a cleanup list, nothing deleted unasked, no junk added.
 - Every supported width, both themes, real and empty data, 200 % text; every control pressed with an effect beyond
   itself; each job walked end to end.
-- A critic that did not build it gave the verdict, or the result says "self-reviewed, not independent".
-- Said what was not checked: a real device's touch, sound, a screen reader, a slow device, sunlight.
+- Numbers carry unit, base and time, bars start at zero; private data is masked where others can see the screen;
+  a signal the person may not be looking at also sounds or vibrates.
+- An independent critic gave the verdict (or "self-reviewed"); said what was not checked (real device, screen reader).
 - Before sending any reply to the owner, reread it once: every file name, code name, hex value and pixel size is
   replaced by what the owner sees ("the sign-in page", "the brand green", "a bit more space").
