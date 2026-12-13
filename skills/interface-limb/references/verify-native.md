@@ -29,14 +29,15 @@ accessibility floor, look at the result. Reading the code is not verifying it; w
 `flutter test test/flutter_tap_all_test.dart` (add `SHOTS=1` for PNGs of each size in `test/shots/`). It:
 
 - presses every outermost tappable control (buttons, icon buttons, ink wells, list tiles, switches, checkboxes,
-  menus) from a fresh screen and prints ok, SELF or DEAD for each;
+  menus) from a fresh screen, prints ok, SELF or DEAD for each, and fails on any DEAD not listed in `allowDead`
+  with a reason (items of a lazy list that are off screen are not reached: scroll to them in a test of their own);
 - runs Flutter's own guidelines: `androidTapTargetGuideline` (48 dp), `iOSTapTargetGuideline` (44 pt),
   `labeledTapTargetGuideline`, `textContrastGuideline`;
-- renders at phone, tablet and desktop sizes and fails on layout errors (overflow stripes).
+- renders at phone, tablet and desktop sizes, each light and dark, at normal and 200 % text, and fails on layout
+  errors (overflow stripes); an endless spinner does not hang it.
 
-Also: `flutter analyze` clean; golden tests for screens that must not drift; text scale checked with
-`MediaQuery(data: ...copyWith(textScaler: TextScaler.linear(2)))`. Fonts must be loaded in `setUpAll` for shots to
-show real text.
+Also: `flutter analyze` clean; golden tests for screens that must not drift. Fonts must be loaded in `setUpAll`
+for shots to show real text. Tested on a demo screen: it caught a dead button and an unlabeled switch.
 
 ## iOS and Android, native or React Native
 

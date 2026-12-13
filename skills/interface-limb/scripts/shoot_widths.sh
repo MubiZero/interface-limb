@@ -6,6 +6,8 @@
 # Desktop and tablet sizes are shot directly. Phone sizes are shot through iframes of the exact width on a wider page:
 # headless Chrome does not shrink its window below ~500 px, so --window-size=360,640 silently lays the page out at ~500
 # and hides every phone bug. The page runs visible (transitions and timers run), unlike a hidden browser tab.
+# Limits: shots cover the first screen only (scroll content and the dark theme need a browser tool or a test), and
+# pages that forbid framing (X-Frame-Options, frame-ancestors) come out blank at phone sizes: serve them locally.
 # Needs Google Chrome (or Chromium: set CHROME=/path/to/chrome).
 set -euo pipefail
 url=${1:?usage: shoot_widths.sh <url> [out-dir]}

@@ -7,10 +7,11 @@
 // Say "no reference found", never "unused", until you have opened the callers.
 
 import { readdirSync, readFileSync, statSync } from "node:fs";
-import { join, relative, basename, extname } from "node:path";
+import { join, relative, basename, extname, resolve } from "node:path";
 
-const root = process.argv[2];
-if (!root) { console.error("usage: bun scripts/sources_audit.ts <dir> [--json]"); process.exit(2); }
+const arg = process.argv[2];
+if (!arg) { console.error("usage: bun scripts/sources_audit.ts <dir> [--json]"); process.exit(2); }
+const root = resolve(arg);
 const asJson = process.argv.includes("--json");
 
 const skipDirs = new Set(["node_modules", ".git", "build", "dist", ".dart_tool", "Pods", "vendor", ".next", "out", "coverage", ".gradle", "target"]);
@@ -47,10 +48,17 @@ function lastChange(f: string): string {
 }
 const ageDays = (d: string) => Math.round((Date.now() - Date.parse(d.slice(0, 10))) / 86_400_000);
 
+// The date a doc speaks for can be older than its last commit: take the latest year named in its file name or
+// first lines, so "design-notes-2023.md" committed last week still reads as 2023.
+const namedYear = (f: string) => {
+  const head = basename(f) + " " + (text.get(f) ?? "").split("\n").slice(0, 15).join(" ");
+  const ys = [...head.matchAll(/\b(19[89]\d|20[0-4]\d)\b/g)].map((m) => +m[1]);
+  return ys.length ? Math.max(...ys) : null;
+};
 const docs = files.filter((f) => docExt.has(extname(f))).map((f) => {
   const d = lastChange(f);
-  return { file: relative(root, f), changed: d, ageDays: ageDays(d) };
-}).sort((a, b) => b.ageDays - a.ageDays);
+  return { file: relative(root, f), changed: d, ageDays: ageDays(d), namesYear: namedYear(f) };
+}).sort((a, b) => (a.namesYear ?? 9999) - (b.namesYear ?? 9999) || b.ageDays - a.ageDays);
 
 const backups = files.map((f) => relative(root, f)).filter((r) => backupName.test(basename(r, extname(r))) || r.split("/").some((s) => /^(legacy|deprecated|old|backup)$/i.test(s)));
 
@@ -62,7 +70,11 @@ for (const f of files) {
   if (!codeExt.has(e)) continue;
   const name = basename(f, e);
   if (["index", "main", "app", "App", "page", "layout", "_app", "styles", "global", "globals"].includes(name)) continue;
-  const found = all.some(([g, t]) => g !== f && t.includes(name));
+  if ([".html", ".gohtml", ".tmpl"].includes(e) && !mockDirs.some((m) => relative(root, f).startsWith(m + "/"))) continue; // pages are entry points
+  // Only code and config count as a reference (a stale doc naming a file does not keep it alive), and the name
+  // must appear as a whole path token, not inside another word.
+  const token = new RegExp(`(^|[^\\w-])${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(\\.\\w+)?(["'\`/)\\s]|$)`, "m");
+  const found = all.some(([g, t]) => g !== f && !docExt.has(extname(g)) && token.test(t));
   if (!found) orphans.push(relative(root, f));
 }
 
@@ -93,7 +105,7 @@ const top = <T,>(a: T[], n = 25) => a.slice(0, n);
 console.log(`# Sources audit: ${root}\n`);
 console.log(`Heuristic. "No reference found" is not "unused": check routers, configs and dynamic loads before acting.\n`);
 console.log(`## Docs by age (${docs.length})`);
-for (const d of top(docs)) console.log(`- ${d.changed}  ${d.ageDays} d  ${d.file}`);
+for (const d of top(docs)) console.log(`- ${d.changed}  ${d.ageDays} d${d.namesYear ? `  names ${d.namesYear}` : ""}  ${d.file}`);
 console.log(`\n## Backup-style or legacy names (${backups.length})`);
 for (const b of top(backups)) console.log(`- ${b}`);
 console.log(`\n## Code files no other file mentions (${orphans.length})`);

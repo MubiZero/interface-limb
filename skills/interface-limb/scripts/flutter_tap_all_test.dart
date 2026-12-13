@@ -26,6 +26,18 @@ Widget buildScreen() => const MaterialApp(home: Scaffold(body: Center(child: Tex
 
 const sizes = {'phone': Size(390, 844), 'tablet': Size(820, 1180), 'desktop': Size(1440, 900)};
 
+// Controls that are allowed to do nothing visible here (say why next to each), by their printed label.
+const allowDead = <String>{};
+
+// pumpAndSettle never settles on an endless spinner; fall back to a fixed pump.
+Future<void> _settle(WidgetTester t) async {
+  try {
+    await t.pumpAndSettle(const Duration(milliseconds: 100), EnginePhase.sendSemanticsUpdate, const Duration(seconds: 5));
+  } catch (_) {
+    await t.pump(const Duration(seconds: 1));
+  }
+}
+
 bool _tappable(Widget w) =>
     (w is ButtonStyleButton && w.onPressed != null) ||
     (w is IconButton && w.onPressed != null) ||
@@ -89,7 +101,7 @@ Future<void> _pumpAt(WidgetTester t, Size s) async {
   t.view.physicalSize = s;
   t.view.devicePixelRatio = 1;
   await t.pumpWidget(buildScreen());
-  await t.pumpAndSettle();
+  await _settle(t);
 }
 
 void main() {
@@ -110,7 +122,7 @@ void main() {
       final before = _fingerprint(t), beforeOutside = _fingerprint(t, skip: el);
       await t.ensureVisible(f);
       await t.tap(f, warnIfMissed: false);
-      await t.pumpAndSettle();
+      await _settle(t);
       final after = _fingerprint(t);
       final el2 = f.evaluate().isEmpty ? null : f.evaluate().first;
       final afterOutside = el2 == null ? after : _fingerprint(t, skip: el2);
@@ -118,7 +130,9 @@ void main() {
       report.add('$verdict  #$i  $label');
     }
     // ignore: avoid_print
-    print('tap-all report (${report.length} controls):\n${report.join('\n')}');
+    print('tap-all report (${report.length} controls; off-screen items of lazy lists are not reached):\n${report.join('\n')}');
+    final dead = report.where((r) => r.startsWith('DEAD') && !allowDead.contains(r.split('  ').last)).toList();
+    expect(dead, isEmpty, reason: 'controls that do nothing');
   });
 
   testWidgets('accessibility guidelines', (t) async {
@@ -133,17 +147,25 @@ void main() {
   });
 
   for (final e in sizes.entries) {
-    testWidgets('renders at ${e.key} without overflow', (t) async {
+    for (final dark in [false, true]) {
+    for (final scale in [1.0, 2.0]) {
+    final name = '${e.key}${dark ? '-dark' : ''}${scale > 1 ? '-text200' : ''}';
+    testWidgets('renders at $name without overflow', (t) async {
       addTearDown(t.view.reset);
+      addTearDown(t.platformDispatcher.clearAllTestValues);
+      t.platformDispatcher.platformBrightnessTestValue = dark ? Brightness.dark : Brightness.light;
+      t.platformDispatcher.textScaleFactorTestValue = scale;
       await _pumpAt(t, e.value);
-      expect(t.takeException(), isNull, reason: 'layout error at ${e.key}');
+      expect(t.takeException(), isNull, reason: 'layout error at $name');
       if (Platform.environment['SHOTS'] == '1') {
         final ro = t.renderObject<RenderRepaintBoundary>(find.byType(RepaintBoundary).first);
         final img = await t.runAsync(() => ro.toImage());
         final bytes = await t.runAsync(() => img!.toByteData(format: ui.ImageByteFormat.png));
         Directory('test/shots').createSync(recursive: true);
-        File('test/shots/${e.key}.png').writeAsBytesSync(bytes!.buffer.asUint8List());
+        File('test/shots/$name.png').writeAsBytesSync(bytes!.buffer.asUint8List());
       }
     });
+    }
+    }
   }
 }

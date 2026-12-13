@@ -58,7 +58,7 @@ per directory, literal values against token use and the number of dialog/sheet o
 ratios, and compare apps with each other:
 
 - **Literal share** = literals / (literals + token uses), per kind (padding, gaps, radii, durations,
-  colors). Under ~10 % is healthy; 20 %+ means the scale is missing values screens need, or the
+  colors). As a rule of thumb (not a standard), under ~10 % is healthy; 20 %+ means the scale is missing values screens need, or the
   tokens are not discoverable.
 - **Type overrides** (`copyWith(fontWeight/fontSize…)` on a text role, or `text-[15px] font-[650]`):
   many of them mean the type scale is wrong for the product (e.g. no "number" or "label" role), so

@@ -10,12 +10,11 @@
 //                  DEAD — nothing changed.
 // Disambiguates duplicate labels (e.g., multiple "Delete" rows) by occurrence rank (#1, #2, ...) and intercepts
 // real <a href> navigations so a link click does not unload the page mid-audit.
-window.deadButtons = async function ({ home = null, selector = 'button, [role="button"], a[href]', skip = '', from = 0, count = 40, wait = 200 } = {}) {
+window.deadButtons = async function ({ home = null, selector = 'button, [role="button"], a[href], [onclick], summary, [tabindex="0"], input[type="checkbox"], input[type="radio"], select', skip = '', from = 0, count = 40, wait = 200 } = {}) {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const visible = (e) => {
     const r = e.getBoundingClientRect();
     if (!r.width || !r.height) return false;
-    if (r.bottom <= 0 || r.top >= innerHeight || r.right <= 0 || r.left >= innerWidth) return false;
     for (let p = e; p; p = p.parentElement) {
       if (p.hidden) return false;
       const cs = getComputedStyle(p);
@@ -54,13 +53,22 @@ window.deadButtons = async function ({ home = null, selector = 'button, [role="b
         navIntercepted++;
       }
     };
+    const onSubmit = (ev) => { ev.preventDefault(); navIntercepted++; };
     document.addEventListener('click', onNav, true);
+    document.addEventListener('submit', onSubmit, true);
+    b.scrollIntoView({ block: 'center' });
+    await sleep(50);
     const mo = new MutationObserver((m) => m.forEach((r) => (b.contains(r.target) ? self++ : outside++)));
     mo.observe(document.body, { subtree: true, childList: true, attributes: true, characterData: true });
+    // A real press, not just click(): menus and headless libraries listen to pointer and mouse down.
+    const r = b.getBoundingClientRect(), opt = { bubbles: true, cancelable: true, clientX: r.left + r.width / 2, clientY: r.top + r.height / 2, pointerType: 'mouse', isPrimary: true };
+    b.dispatchEvent(new PointerEvent('pointerdown', opt)); b.dispatchEvent(new MouseEvent('mousedown', opt));
+    b.dispatchEvent(new PointerEvent('pointerup', opt)); b.dispatchEvent(new MouseEvent('mouseup', opt));
     b.click();
     await sleep(wait);
     mo.disconnect();
     document.removeEventListener('click', onNav, true);
+    document.removeEventListener('submit', onSubmit, true);
     out.push(((outside || navIntercepted) ? 'ok   ' : self ? 'SELF ' : 'DEAD ') + keys[i]);
   }
   return { total: keys.length, out, problems: out.filter((x) => !x.startsWith('ok')) };
