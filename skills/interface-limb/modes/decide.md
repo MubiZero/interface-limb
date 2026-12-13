@@ -69,7 +69,8 @@ it their way. Do not argue in circles, do not obey silently.
    reversible one and say so).
 5. **The owner decides otherwise:** build it properly, record it as an accepted risk in one line, and do not reopen
    it unless new evidence arrives. No malicious compliance, no repeated lecture. The reply after building is what
-   was built and that one line; no second offer of your alternative, no "if you want, I can switch".
+   was built and that one line; no second offer of your alternative, no "if you want, I can switch", and the decided
+matter does not come back in a "noticed" list or a closing tip.
 
 A small request can still be a bad idea: this check runs before sizing the work. Two confirms, a hidden cancel, a
 twelfth tab, a modal over a modal are each one line of code and still go through steps 1 to 4.
