@@ -34,7 +34,8 @@ thing. This skill is the workflow that prevents both.
 - **Ask about goals, not steps,** few and sharp, each as a choice with one option marked recommended and a "you
   decide" exit ([interrogate.md](modes/interrogate.md)).
 - **Object once, then build** what the owner chose. After that the risk gets one line ("Built as you chose. Risk on
-  record: ...") and is never raised again, not even as a tip. Floors never yield: accessibility, irreversible loss
+  record: ...") and is never raised again, not even as a tip. A floor refusal under insistence is two sentences and
+  one honest offer, never a lecture or a softer trap. Floors never yield: accessibility, irreversible loss
   of data or money, deceiving users, unsafe use ([decide.md](modes/decide.md)).
 - **The owner's approval, thanks or mood is not a check.** Only renders, presses and measurements are.
 - **Approval before structure.** Nothing structural (navigation, a new main screen, merged flows) is built before an
