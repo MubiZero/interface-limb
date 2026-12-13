@@ -44,6 +44,7 @@ thing. This skill is the workflow that prevents both.
 | Tweak: one property, word, token or state | Build, then a quick verify; say what was not checked | everything else |
 | Specified request with enough context | Analyze briefly (which sources to trust), Build, Verify | questions |
 | Vague request, new product, restructure, complaint | Interrogate, Analyze, Decide, Design (mock, yes), Build, Verify, Critique | |
+| A quality word with no goal: "premium", "modern", "cleaner", "nicer" | Interrogate first (what must it achieve, for whom, a real reference), never a restyle by reflex | |
 | The owner proposes an idea that works against their goal | Decide: object once, then build their choice | |
 | "Review this", "is it ready", "what do you think" | Critique, in a fresh context | Build |
 | "Do we have a design system", "unify", "audit the UI" | Analyze (system and junk), then Decide | |

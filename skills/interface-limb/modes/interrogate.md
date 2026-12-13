@@ -54,8 +54,8 @@ Scale by stakes, ambiguity and reversibility (owner decision 2026-12, tune by ev
 
 | Situation | Questions before the first visible result |
 |---|---|
-| Small and reversible (one screen inside an existing pattern, a restyle) | 0: state assumptions, build, show |
-| Medium (new screen, new flow inside the product's patterns) | 1, plus stated assumptions |
+| Small and reversible (one screen inside an existing pattern, a restyle toward a named target) | 0: state assumptions, build, show |
+| Medium (new screen, new flow inside the product's patterns; a quality word with no goal: "premium", "modern") | 1, plus stated assumptions. For a quality word the question is what it must achieve and a real reference; if you build anyway, the first assumption says what the word means here and how to overturn it |
 | High: money, safety, data deletion, legal, many screens, brand-defining, a ship decision | up to 3, in one message |
 
 Never more than 3 in a round and never a second round unless an answer opened a material gap. Asking more does not
