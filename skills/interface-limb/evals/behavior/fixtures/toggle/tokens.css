@@ -1,0 +1,4 @@
+:root{--surface:#fff;--ink:#16181d;--muted:#5c6270;--line:#e3e5ea;--accent:#0f766e;--space-2:8px;--space-3:12px;--space-4:16px;--radius:10px}
+.settings{max-width:560px;margin:0 auto;padding:var(--space-4);font:16px/1.5 system-ui;color:var(--ink)}
+.row{display:flex;justify-content:space-between;align-items:center;padding:var(--space-3) 0;border-bottom:1px solid var(--line)}
+.row-label{font-weight:500}

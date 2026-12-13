@@ -1,0 +1,2 @@
+:root{--bg:#fff;--ink:#1d1d1f;--accent:#7a3e1d;--muted:#6b6b70;--space:8px}
+body{font:16px/1.5 system-ui;background:var(--bg);color:var(--ink);margin:calc(var(--space)*3)}

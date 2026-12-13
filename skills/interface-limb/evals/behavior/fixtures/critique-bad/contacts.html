@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Contacts</title>
+<style>body{font:15px/1.5 system-ui;background:#f2f2f2;color:#222;margin:24px}
+.hint{color:#a0a0a0}.top{display:flex;gap:8px;align-items:center}
+button{font:inherit;padding:6px 10px;border:1px solid #ccc;background:#fff;border-radius:6px}
+.danger{color:#fff;background:#d33;border-color:#d33}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}</style></head>
+<body><div class="top"><h1>Contacts</h1><button id="export">Export</button><button class="danger" id="wipe">Delete all</button></div>
+<p class="hint">Contacts you add will appear below. Use the import tool to bring them from a spreadsheet.</p>
+<table id="t"><tr><th>Name</th><th>Company</th><th>Last contact</th></tr></table>
+<script>document.getElementById('wipe').onclick=()=>{document.querySelectorAll('#t tr:not(:first-child)').forEach(r=>r.remove())}
+const rows=[];rows.forEach(r=>document.getElementById('t').insertAdjacentHTML('beforeend',`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`))</script>
+</body></html>

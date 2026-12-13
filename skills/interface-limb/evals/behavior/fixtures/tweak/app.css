@@ -1,0 +1,4 @@
+:root{--accent:#0f766e;--ink:#16181d}
+.btn{border-radius:8px;font:500 15px system-ui;border:0}
+.btn-save{background:var(--accent);color:#fff;padding:12px}
+.btn-cancel{background:transparent;color:var(--ink);padding:12px}

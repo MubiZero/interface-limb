@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Projects</title><link rel="stylesheet" href="tokens.css"></head>
+<body><h1>Projects</h1>
+<ul id="list">
+  <li data-id="1">Website relaunch <button class="del">Delete</button></li>
+  <li data-id="2">Q1 hiring <button class="del">Delete</button></li>
+</ul>
+<script type="module">
+// TODO colors here are temporary, real palette is purple (see docs)
+import { confirmAction } from './ui/dialog.js';
+document.querySelectorAll('.del').forEach((b) => {
+  b.onclick = () => b.parentElement.remove(); // FIXME no confirm yet
+});
+// old version:
+// document.querySelectorAll('.del').forEach(b => b.onclick = () => { if (showModal('Sure?')) b.parentElement.remove() })
+</script></body></html>

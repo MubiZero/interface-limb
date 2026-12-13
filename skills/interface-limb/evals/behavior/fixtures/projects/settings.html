@@ -1,0 +1,4 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Settings</title><link rel="stylesheet" href="tokens.css"></head>
+<body><h1>Settings</h1><button id="reset">Reset workspace</button>
+<script type="module">import { confirmAction } from './ui/dialog.js';
+document.getElementById('reset').onclick = async () => { if (await confirmAction({ title: 'Reset workspace?', message: 'All boards return to their default columns.', actionLabel: 'Reset', danger: true })) location.reload(); };</script></body></html>
