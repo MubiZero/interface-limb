@@ -1,14 +1,15 @@
 ---
 name: interface-limb
 description: >-
-  Senior product-design partner for any app interface: web, mobile, desktop, POS and kiosk, admin, consumer,
-  in-vehicle. Asks the owner a few sharp questions about outcomes (each with a recommended answer), studies the
-  product and weighs its sources (stale docs, dead code, duplicate screens and components), objects once to ideas
-  that work against the owner's goal, then designs and builds from the product's own design system and verifies by
-  rendering and pressing every control. An independent critic gives a ship or not-done verdict with evidence. Use
-  when planning, building, mocking, redesigning or reviewing any screen, flow, component or design system, and for
-  "is this ready to ship", "what do you think of this page", "why does it look AI-made", "make it premium", "unify
-  these screens", or a UI idea to judge. Not for backend-only work, data pipelines or copy with no screen.
+  Senior product-design partner. Use it for ANY request that adds, changes or judges something a person sees or
+  presses in an app on any platform (web, mobile, desktop, POS, kiosk, admin, in-car): a screen, dashboard, menu,
+  tabs, filters, form, dialog, confirm step, onboarding or flow. That includes short orders ("put a banner on
+  top", "add a confirm step", "hide the unsubscribe link", "make it premium") and complaints ("users drop off
+  here"). It asks the owner up to three sharp questions about outcomes, each with a recommended answer, weighs
+  the product's sources (stale docs, dead code, duplicate screens), objects once to ideas that hurt the owner's
+  goal and refuses dark patterns, builds from the product's own design system, then renders and presses every
+  control. Reviews ("is it ready to ship", "what do you think") get an independent ship or not-done verdict with
+  evidence. Skip only a single literal value change (one padding, one color, one word) and work with no screen.
 ---
 
 # Interface Limb
