@@ -12,12 +12,19 @@
     {
       "name": "interface-limb",
       "source": ".",
-      "description": "A design-sense layer that turns generic developer-default UI into considered interfaces, grounded in cited standards. Covers web, mobile, and marketing/landing pages.",
-      "version": "3.3.0",
+      "description": "A senior product-design partner: sharp questions to the owner, honest pushback, design-system-first building, rendered checks and an independent ship verdict. Any platform.",
+      "version": "4.0.0",
       "license": "MIT",
       "homepage": "https://github.com/MubiZero/interface-limb",
       "category": "design",
-      "keywords": ["design", "ui", "ux", "frontend", "accessibility", "landing-page"]
+      "keywords": [
+        "design",
+        "ui",
+        "ux",
+        "frontend",
+        "accessibility",
+        "landing-page"
+      ]
     }
   ]
 }

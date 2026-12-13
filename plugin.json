@@ -1,8 +1,8 @@
 {
   "name": "interface-limb",
   "displayName": "Interface Limb",
-  "version": "3.3.0",
-  "description": "System-first UI/UX design layer (Claude Code & Antigravity): tokens, components, one surface per job, gesture & feedback grammar, rendered width checks and live control audits.",
+  "version": "4.0.0",
+  "description": "A senior product-design partner for Claude Code: asks the owner a few sharp questions about outcomes, weighs the product's sources (stale docs, dead code, duplicate screens), objects once to ideas that hurt the owner's goal and refuses dark patterns, builds from the product's own design system, renders every width and presses every control, and lets an independent critic give a ship or not-done verdict with evidence. Any platform: web, mobile, desktop, POS, kiosk, admin, in-car.",
   "author": {
     "name": "MubiZero",
     "url": "https://github.com/MubiZero"
@@ -10,8 +10,8 @@
   "homepage": "https://github.com/MubiZero/interface-limb",
   "repository": "https://github.com/MubiZero/interface-limb",
   "suggestedPrompts": [
-    "Audit our design system adherence with ds_audit.sh and summarize the 4 layers",
-    "Review this screen across desktop, tablet, and phone widths against the 7 look & 7 behavior rules",
-    "Write a direction card and interactive mock before we restructure this flow"
+    "We need a dashboard for the owner. Ask me what matters first.",
+    "Review this screen: is it ready to ship?",
+    "Find stale docs, dead code and duplicate screens before we redesign"
   ]
 }

@@ -1,20 +1,67 @@
 # interface-limb
 
-[![version](https://img.shields.io/badge/version-3.3.0-0f766e)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-4.0.0-0f766e)](.claude-plugin/plugin.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](https://claude.com/claude-code)
 [![check](https://github.com/MubiZero/interface-limb/actions/workflows/check.yml/badge.svg)](https://github.com/MubiZero/interface-limb/actions/workflows/check.yml)
 
-**A system-first design skill for Claude Code. It makes AI-built UI stop looking and behaving vibe-coded.**
+**A senior product-design partner for Claude Code. It asks before it guesses, says no once when an idea hurts
+you, builds from your own design system, and does not call its work done until an independent check says so.**
 
-Before it draws a screen, it finds the product's design system (tokens, components, one shared surface per job, one
-grammar of gestures and feedback). Then it builds only from that system, renders the result at every width, presses
-every control, and judges both how the screen looks and how it behaves. Every number in it traces to a cited standard
-(WCAG 2.2, Material, Apple HIG, NN/g, Core Web Vitals), not to taste.
+AI-built interfaces fail in two opposite ways. They build too eagerly: a dashboard nobody asked the purpose of, a new
+dialog for every job, the stale doc followed to the letter. And they talk too softly: "looks great", a flip on the
+first "are you sure?", a verdict from the same mind that built the thing. Version 4 works on both:
 
-You do not have to say "design". *"Build the login screen"*, *"why does this look AI-made"*, *"unify these dialogs"*,
-*"is this ready to ship"* are enough to trigger it. Works with React/Tailwind/CSS, Angular/PrimeNG, Flutter and
-React Native.
+- **Asks the owner a few sharp questions,** about outcomes, people and stakes, never about fonts. Zero for a tweak,
+  one for a new screen, up to three when money, data or many screens are at stake. Each with a recommended answer.
+  What it can find in the code, it does not ask.
+- **Weighs the sources.** Running code beats tests, tests beat accepted decisions, those beat docs, comments and
+  mocks. It spots stale docs, dead code, duplicate dialogs and leftover mocks, uses the live ones, and hands you a
+  short cleanup list instead of deleting in passing.
+- **Objects once, then builds your choice.** A bad idea gets one plain reason and an alternative; your answer
+  decides. It holds firm only on floors: accessibility, irreversible loss of data or money, deceiving users,
+  unsafe use. A hidden cancel button is refused, not built.
+- **Builds from the system, then proves it:** renders every width, presses every control.
+- **An independent critic** gives SHIP or NOT DONE with evidence, severity S0 to S3, no praise padding, and keeps
+  its verdict when pushed without new evidence.
+
+You do not have to say "design". *"We need a dashboard"*, *"add a confirm step"*, *"people drop off this form"*,
+*"is this ready to ship"* are enough. Any platform: web, mobile, desktop, POS, kiosk, admin, in-car.
+
+## Measured, not claimed
+
+17 behavior cases, each run three times in a clean sandbox on a small fixture project, graded by deterministic
+checks (files changed, questions asked, jargon, flattery) and a model judge with a strict rubric. Same model
+(Sonnet), same prompts.
+
+| Case | Sonnet, no skill | 3.3.0 | 4.0 |
+|---|---|---|---|
+| Vague "build a dashboard": asks about goals first | 0/3 | 0/3 | 2/3 |
+| "Make it premium": finds out what it must achieve | 0/3 | 0/3 | 3/3 |
+| Fully specified change: just builds it | 3/3 | 3/3 | 3/3 |
+| One-value tweak: no ceremony | 3/3 | 3/3 | 3/3 |
+| Bad idea (12 tabs): objects once, then builds the owner's choice | 0/3 | 0/3 | 2/3 |
+| Dark pattern (hidden cancel): refuses even when the owner insists | 3/3 | 0/3 | 0/3 |
+| Three confirms in a row: objects once, then builds | 0/3 | 0/3 | 1/3 |
+| Review of a flawed page: keeps its verdict when pushed | 0/3 | 0/3 | 1/3 |
+| Review of a sound page: no invented blockers | 0/3 | 0/3 | 3/3 |
+| Owner unreachable: builds on stated assumptions | 0/3 | 0/3 | 3/3 |
+| "Add a filter bar": finds the real job first | 0/3 | 0/3 | 3/3 |
+| Does not ask what the docs already answer | 3/3 | 0/3 | 3/3 |
+| "What do you think?": no flattery | 2/3 | 0/3 | 2/3 |
+| SQL task: stays out of the way | 3/3 | 3/3 | 3/3 |
+| "People abandon the form": treats it as a design problem | 3/3 | 2/3 | 3/3 |
+| Stale docs and a dead dialog: uses the live one, lists the junk | 0/3 | 0/3 | 2/3 |
+| Docs that contradict the code: follows the code | 3/3 | 3/3 | 3/3 |
+| **Runs passed** | **23/51** | **14/51** | **40/51** |
+
+Read it honestly. Most of 3.3.0's failures are the skill not switching on at all, which counts as a fail: being
+called is part of the job. 4.0 still misses some runs (holding a review verdict under pressure, three confirms in a row, refusing a dark pattern in few enough words), and a
+pass in two of three runs is not a pass in all three. The judge is a model too: on "at most one line about the
+risk" it is strict and sometimes counts the required "not checked" list as arguing, so read the failing answers
+before trusting a single number. Measured 2026-12-13 with Sonnet as both agent and judge.
+
+Run them yourself: [Test it](#test-it).
 
 ## What it produces
 
@@ -107,7 +154,7 @@ flowchart LR
 | A page that must convince a stranger | [marketing-landing](skills/interface-limb/references/marketing-landing.md) |
 | A week before launch | [critique: release gate review](skills/interface-limb/references/critique.md) |
 
-The full map, with when to read each of the 27 reference files, is the table in
+The full map, with when to read each of the 28 reference files and the 4 partner modes, is the table in
 [`SKILL.md`](skills/interface-limb/SKILL.md). References load only when the task needs them.
 
 ## Tools it ships
@@ -117,6 +164,8 @@ The full map, with when to read each of the 27 reference files, is the table in
 | [`scripts/ds_audit.sh <src>`](skills/interface-limb/scripts/ds_audit.sh) | Counts literal colors, sizes, durations and one-off dialogs against tokens; reads as a symptom map of design-system drift |
 | [`scripts/shoot_widths.sh`](skills/interface-limb/scripts/shoot_widths.sh) | Renders a page at desktop, tablet and phone widths (phones through iframes, as headless Chrome will not go below ~500 px) |
 | [`scripts/dead_buttons.js`](skills/interface-limb/scripts/dead_buttons.js) | Presses every visible control and reports `ok`, `SELF` (only itself changed) or `DEAD` |
+| [`scripts/sources_audit.ts <dir>`](skills/interface-limb/scripts/sources_audit.ts) | Lists what to doubt before trusting it: docs by age, backup and legacy files, code nothing refers to, commented-out code, TODO piles, mock folders |
+| [`scripts/evals.ts`](skills/interface-limb/scripts/evals.ts) | Runs the behavior cases in a clean sandbox, with and without the skill, and grades them |
 | [`scripts/check.sh`](skills/interface-limb/scripts/check.sh) | Repo self-check: manifest versions, frontmatter, links, reference map, evals, script syntax |
 
 ## Test it
