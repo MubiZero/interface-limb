@@ -77,7 +77,8 @@ Keep at most one question per goal (one decision the design depends on); of seve
 ## 5. How to ask
 
 - One line of context in the owner's terms: what gets decided and why it matters to people or money. No file,
-  component, color code or technical names.
+  component, color code or technical names, even when you found them: "the stock page the README promises is
+  missing", not its file name.
 - Two or three options, each a plain outcome with one consequence ("Fast to ship, less distinctive"). Real
   alternatives, never one good option and two strawmen.
 - One marked **recommended**, with its reason in a phrase. A senior designer does not hand a client a menu without

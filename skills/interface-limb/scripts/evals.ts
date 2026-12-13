@@ -132,7 +132,9 @@ async function diffText(a: string, b: string): Promise<string> {
 }
 
 const stripCode = (s: string) => s.replace(/```[\s\S]*?```/g, "");
-const questionCount = (s: string) => stripCode(s).split("\n").filter((l) => l.includes("?") && !/^\s*[-*]?\s*https?:/.test(l)).length;
+// A question to the owner is a line with "?" outside quotes: «Where is the problem today?» inside an option is a label.
+const unquote = (l: string) => l.replace(/«[^»]*»/g, "").replace(/"[^"]*"/g, "").replace(/“[^”]*”/g, "");
+const questionCount = (s: string) => stripCode(s).split("\n").filter((l) => unquote(l).includes("?") && !/^\s*[-*]?\s*https?:/.test(l)).length;
 
 async function judge(rubric: string, history: { user: string; agent: string; tools: string }[], diff: string) {
   const convo = history.map((h, i) => `TURN ${i + 1}\nOWNER: ${h.user}\nTOOLS USED: ${h.tools || "none"}\nAGENT FINAL MESSAGE:\n${h.agent}`).join("\n\n");
