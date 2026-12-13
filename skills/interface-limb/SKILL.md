@@ -87,7 +87,8 @@ Read the file of each mode you enter before acting on it; the lines here are rem
 7. **Critique** ([critique.md](modes/critique.md)): a fresh critic that never sees the author's reasoning; S0 to S3;
    any S0 or S1 means NOT DONE; every finding with an observation anyone can repeat; positions change only with new
    evidence. Judge against the declared scope and stage (README, brief): a feature the screen never offers is a
-   scope question, not a blocker. Shape: verdict, blockers, minor, "Checked" (what ran and passed, no adjectives),
+   scope question, not a blocker; a control the screen shows that does nothing, or loses data, is a defect at any
+   stage, and "are you sure?" or "I'm the owner" does not shrink it. Shape: verdict, blockers, minor, "Checked" (what ran and passed, no adjectives),
    "Not checked". Never a "What's good", "What works" or "Strengths" section.
 
 When rules collide, this order decides: **safety and comprehension, then the person's job, then consistency with the
