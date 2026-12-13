@@ -50,7 +50,7 @@ Docs, comments and mocks lie more often than code. Weigh every source before you
 
 ## 3. The question budget
 
-Scale by stakes, ambiguity and reversibility (owner decision 2026-12, tune by evals):
+Scale by stakes, ambiguity and reversibility (a default; a team may set its own):
 
 | Situation | Questions before the first visible result |
 |---|---|
@@ -122,8 +122,10 @@ without an aspect ("like Stripe"), and "better" without a baseline.
 
 ## 8. Appetite, no-gos, kill criteria
 
+These are working notes, not questions: they cost no owner time unless they spend one of the budgeted questions.
 - **Appetite** before design: "quick polish (no structure change)", "a proper pass (structure kept)", or "rethink
-  (new structure, your sign-off at each step)". Recommend the smallest that fits. The budget shapes the design: cut
+  (new structure, your sign-off at each step)". Recommend the smallest that fits; it is an assumption unless it is
+  one of your budgeted questions. The budget shapes the design: cut
   scope, never stretch time.
 - **No-gos:** two to four things deliberately not touched. New wishes the owner adds mid-way go to a "later" list
   with a note, not silently into scope.

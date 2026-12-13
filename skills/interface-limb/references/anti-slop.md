@@ -11,9 +11,9 @@ reads as generic so you can make a better choice.
 - **Fake product UI built from divs.** The #1 tell. Don't hand-build a fake terminal, dashboard,
   chat, or task-list out of `<div>`s to fill a hero. Use a real screenshot, a generated image, or
   `https://picsum.photos/seed/{slug}/{w}/{h}`: never a broken Unsplash hotlink.
-- **Em dashes (the long dash, U+2014) anywhere.** The single strongest LLM signature in copy. Use commas, colons,
-  semicolons, or parentheses instead. Scan *all* strings including alt text, captions, and buttons.
-  Only the hyphen `-` (ranges, compounds) and minus sign are allowed.
+- **Em dashes (the long dash, U+2014) sprinkled through new copy.** A common tell of machine-written text (a
+  widely shared observation, not a measured one). In copy you write, prefer commas, colons or parentheses; keep the
+  product's existing style if its brand voice uses them on purpose.
 - **Default Inter + purple/blue glow gradient + nested cards.** The 2025–26 "AI SaaS" uniform.
   Avoid Inter as the *default* (see fonts below); ban purple/blue radial "glow" gradients; never
   nest a card inside a card.

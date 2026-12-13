@@ -15,8 +15,8 @@ first "are you sure?", a verdict from the same mind that built the thing. Versio
 - **Asks the owner a few sharp questions,** about outcomes, people and stakes, never about fonts. Zero for a tweak,
   one for a new screen, up to three when money, data or many screens are at stake. Each with a recommended answer.
   What it can find in the code, it does not ask.
-- **Weighs the sources.** Running code beats tests, tests beat accepted decisions, those beat docs, comments and
-  mocks. It spots stale docs, dead code, duplicate dialogs and leftover mocks, uses the live ones, and hands you a
+- **Weighs the sources.** Accepted decisions say what must be true; the running product says what is; then tests,
+  commits, docs, comments and mocks, in that order. It spots stale docs, dead code, duplicate dialogs and leftover mocks, uses the live ones, and hands you a
   short cleanup list instead of deleting in passing.
 - **Objects once, then builds your choice.** A bad idea gets one plain reason and an alternative; your answer
   decides. It holds firm only on floors: accessibility, irreversible loss of data or money, deceiving users,

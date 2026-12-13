@@ -60,7 +60,8 @@ not on polish. A finding counted twice is one finding: group the places.
 **Scope is not a defect.** Judge what the screen offers and the jobs in the brief. A feature it never offers (edit,
 delete, saving between visits in a static page, sync, more fields) is a scope question for the owner: list it under
 "Not checked" or ask it once, never as S0 or S1. A control that is shown but does nothing, or a job the brief names
-that cannot be done, is a defect. Read the declared stage first (README, file name, the brief): in a mock or
+that cannot be done, is a defect, and so is a missing state (error, empty, offline, loading) of something the
+screen does offer. Read the declared stage first (README, file name, the brief): in a mock or
 prototype, sample data and nothing saved between visits are what a mock is, not data loss.
 
 ## 5. A finding
@@ -89,7 +90,7 @@ Why:          one sentence naming the worst finding, in the owner's words
 Blockers:     S0 and S1, one line each
 Minor:        S2
 Taste:        up to three
-Keep:         up to three things that must not break while fixing, each with its reason
+Keep:         only things a likely fix could break, each with its reason; omit when none
 Checked:      what ran and passed, as a list of checks with no adjectives
 Not checked:  real device, screen reader, motion feel, sunlight, slow device ...
 Next:         what the author does and what the critic re-runs

@@ -8,8 +8,8 @@ existing codebase, (2) the surface mode, (3) choosing a real aesthetic direction
 ## 0. The direction card: write it before the first line of code
 
 A direction that stays in your head is skipped, and the result is a competent screen with no character: cold gray,
-default blue, system font, every card the same weight. Write this card in your answer (new screen, mock, redesign;
-a one-property fix skips it) and fill every line with a decision, not an adjective. Scale it to the surface
+default blue, system font, every card the same weight. Write this card in a file next to the work, or in the mock (new screen, mock,
+redesign; a one-property fix skips it); the owner gets one line of it, in plain words and fill every line with a decision, not an adjective. Scale it to the surface
 (section 2): for work and reading surfaces (a till, an admin table, settings, a report) three lines are enough:
 design read, color with its reason, type with its reason. The full card, signature included, is for surfaces that
 must persuade or create an experience (a landing page, onboarding, a media app). A signature invented for a settings

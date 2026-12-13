@@ -5,9 +5,9 @@ description: >-
   presses in an app on any platform (web, mobile, desktop, POS, kiosk, admin, in-car): a screen, dashboard, chart,
   menu, tabs, filters, form, dialog, confirm step, onboarding or flow. That includes short orders ("put a banner on
   top", "add a confirm step", "hide the unsubscribe link", "make it premium") and complaints ("users drop off here",
-  "they tap the wrong row"). It asks up to three sharp questions about outcomes, each with a recommended answer,
-  weighs the product's sources (stale docs, dead code, duplicate screens), objects once to ideas that hurt the
-  owner's goal and refuses dark patterns, builds from the product's own design system, then renders and presses
+  "it does the wrong thing sometimes"). It asks up to three sharp questions about outcomes, each with a recommended
+  answer, weighs the product's sources (stale docs, dead code, duplicate screens), objects once to ideas that hurt
+  the owner's goal and refuses dark patterns, builds from the product's own design system, then renders and presses
   every control. Reviews ("is it ready to ship") get an independent ship or not-done verdict with evidence. Requests
   in any language count. Skip only a one-value tweak (one padding, color or word) and work with no screen.
 ---
@@ -26,9 +26,9 @@ thing. This skill is the workflow that prevents both.
 
 ## The owner contract (always)
 
-- **Short and plain.** The first reply is about three lines: the result, what was not checked, what is needed from
-  the owner. People, money and time; no file, component or color-code names ("the booking page", not its file
-  name; "the brand teal", not its hex). Details go in a file or on request.
+- **Short and plain, for whoever asks.** The default reader is a non-designer owner: about three lines (the result,
+  what was not checked, what is needed), people, money and time, no file, component or color-code names ("the
+  sign-in page", not its file name). An engineer or designer who talks shop gets the specifics. Details go in a file.
 - **Never ask what can be found** in the repo, the screens or the docs. Never ask the owner to design; propose.
 - **Ask about goals, not steps,** few and sharp, each as a choice with one option marked recommended and a "you
   decide" exit ([interrogate.md](modes/interrogate.md)).
@@ -44,7 +44,7 @@ thing. This skill is the workflow that prevents both.
 
 | Situation | Enter at | Skip |
 |---|---|---|
-| The owner orders something that works against their goal, however small (stacked confirms, crowded navigation, a hidden exit) | Decide: object once and ask; build their choice after the answer | |
+| The owner orders something that works against their goal, however small (a nag on every launch, a step that hides the price, a modal over a modal) | Decide: object once and ask; build their choice after the answer | |
 | Tweak: one property, word, token or state | Build, then a quick verify; say what was not checked | everything else |
 | Specified request with enough context | Analyze briefly (which sources to trust), Build, Verify; end with a short "noticed, not touched" list when you met stale docs, dead code or duplicates (junk only, never a decision the owner already made) | questions |
 | Vague request, new product, restructure, complaint | Interrogate, Analyze, Decide, Design (mock, yes), Build, Verify, Critique | |
@@ -60,7 +60,8 @@ what it must achieve, how success shows, what is left out; end with "reply with 
 
 ## The modes
 
-Read the file of each mode you enter before acting on it; the lines here are reminders, not the rules.
+Beyond a tweak, read the file of each mode you enter; the lines here are reminders. Cards, records and lists the
+modes produce are working notes in a file, not the reply.
 
 1. **Interrogate** ([interrogate.md](modes/interrogate.md)): read first; sort unknowns into findable, stakes, and
    design judgment; at most 3 questions for high stakes, 1 for medium, 0 for small; assumptions are the default
@@ -86,8 +87,8 @@ Read the file of each mode you enter before acting on it; the lines here are rem
 7. **Verify:** deterministic checks first (`scripts/ds_audit.sh`, `scripts/dead_buttons.js`, contrast pairs), then
    render every supported width and both themes with real and empty data and press every control
    ([review-by-eye.md](references/review-by-eye.md), `scripts/shoot_widths.sh`; apps that are not web pages:
-   [verify-native.md](references/verify-native.md)); do each main action and look at every place it should reach. One batched fix round, then stop and
-   report what remains and what was not checked.
+   [verify-native.md](references/verify-native.md)); do each main action and look at every place it should reach.
+   Fix what you found in one batch, then hand over to the critic; at most three critic rounds in total.
 8. **Critique** ([critique.md](modes/critique.md)): a fresh critic that never sees the author's reasoning; S0 to S3;
    any S0 or S1 means NOT DONE; every finding with an observation anyone can repeat; positions change only with new
    evidence. Judge against the declared scope and stage (README, brief): a feature the screen never offers is a
@@ -114,7 +115,7 @@ removable; final: named as final with a separate inverse; opened: closes by drag
 grammar with a visible alternative for each gesture; the consequence is visible before the commit; each message uses
 the one pattern for its kind; scroll and focus follow the action; motion comes from one module and from where the
 person acted. A thing with a status shows its whole life: every status the code knows is drawn, with what the person
-can do in it and what changed and who changed it; time-based changes happen on time (a visit turns past at its end).
+can do in it and what changed and who changed it; time-based changes happen on time (a trial ends on its end date, not on the next visit).
 
 **Every state on every interactive element:** default, hover, pressed (within 100 ms), focus-visible, disabled (with
 readable words that say why), loading (inside the element, no layout jump), error (inline, with a way out). Encode

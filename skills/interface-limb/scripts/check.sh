@@ -60,6 +60,12 @@ for c in $(node -e 'for(const c of require(process.argv[1]).cases) console.log(c
   [ -d "$skill/evals/behavior/fixtures/$c" ] && ok "fixture $c" || bad "missing fixture $c"
 done
 
+# 4b. held-out cases: their topics must not appear in the skill text, or they stop measuring generalisation
+leaks=$(node -e 'for(const c of require(process.argv[1]).cases) if(c.heldout) for(const w of c.leak||[]) console.log(w)' "$skill/evals/behavior/cases.json")
+hit=0; while IFS= read -r w; do [ -z "$w" ] && continue
+  if grep -rqi -- "$w" "$skill/SKILL.md" "$skill/modes" "$skill/references"; then bad "held-out topic \"$w\" appears in the skill text"; hit=1; fi
+done <<< "$leaks"; [ $hit = 0 ] && ok "held-out topics absent from the skill"
+
 # 5. scripts parse
 for s in "$skill"/scripts/*.sh; do bash -n "$s" && ok "bash -n $(basename "$s")" || bad "syntax error in $s"; done
 if command -v bun >/dev/null; then

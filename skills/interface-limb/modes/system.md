@@ -1,9 +1,9 @@
 # Map: the product as a living system
 
-A screen is a still frame of something that moves. The order on it was created by someone, is changed by others, is
-pushed along by the server and by the clock, and shows up on five other screens and in a message to a customer.
-Design the frame alone and it looks right and behaves wrong: the cancel that hides a row but leaves the badge
-counting it, the list that re-sorts under a finger, the booking that stays "upcoming" an hour after it ended.
+A screen is a still frame of something that moves. The support ticket on it was opened by a customer, is changed by
+agents, is pushed along by rules and by the clock, and shows up on other screens and in emails. Design the frame
+alone and it looks right and behaves wrong: the "close" that hides a ticket but leaves the counter counting it, the
+queue that jumps while an agent aims at a row, the trial that still says "active" a day after it ended.
 
 ## Contents
 - When to enter
@@ -32,22 +32,22 @@ absent:
 
 | Object | States | Moves, and who or what makes them |
 |---|---|---|
-| Order | new, accepted, cooking, ready, done, cancelled | guest creates; staff accepts; kitchen marks ready; timer flags late; staff cancels only before cooking |
+| Support ticket | open, assigned, waiting on customer, solved, closed, reopened | customer opens; lead assigns; agent replies; customer's reply reopens; 7 days of silence closes; only a lead deletes |
 
 Then the screens follow. Every screen that shows the object shows its current state, with the same word and the
-same color; it offers only the moves allowed from that state, and explains a move that is not ("Cooking has
-started: ask the kitchen to stop it"). A final state is named as final. A state no screen shows, or a move no
+same color; it offers only the moves allowed from that state, and explains a move that is not ("Solved tickets
+reopen only when the customer replies"). A final state is named as final. A state no screen shows, or a move no
 screen offers, is a hole: list it.
 
 ## 2. The ripple of every action
 
 For each main action, write what else must change and what must not:
 
-- counts and badges, lists and filters ("Open" loses it, "Cancelled" gains it);
-- the same object on other screens, devices and roles (the kitchen screen, the courier's phone, the owner's report);
+- counts and badges, lists and filters ("Open" loses it, "Solved" gains it);
+- the same object on other screens, devices and roles (the agent's queue, the customer's portal, the manager's report);
 - messages to people (a notification, an SMS, an email) and what they link to;
 - totals, reports and history (an entry that says who did it and when);
-- what must stay: a cancelled order is still in yesterday's revenue report as cancelled, not deleted.
+- what must stay: a refunded payment is still in last month's report as refunded, not deleted.
 
 Change the object in one shared place and let every view read it. A button that hides a row on one screen while the
 rest still count the object is the commonest broken ripple.
@@ -65,7 +65,7 @@ rest still count the object is the commonest broken ripple.
 
 Pick the cases that apply and write what the person sees and can do in each:
 
-- **Time:** a booking turns past at its end, not on the next reload; deadlines and countdowns; midnight and the
+- **Time:** a trial or a deadline changes state when it passes, not on the next reload; deadlines and countdowns; midnight and the
   shift boundary; time zones on both sides; "as of 14:05" on numbers that age.
 - **Network and device:** the connection drops mid-action; the app is sent to the background, killed, or
   interrupted by a call; the battery is low; the device is shared.
@@ -83,14 +83,14 @@ not lose input.
 ## 6. Continuity: coming back
 
 The person returns after a minute, a weekend, a month. Where they were is restored; drafts are kept; what happened
-while they were away is summarized once ("2 bookings moved by the salon"), not hidden in a feed. History answers
+while they were away is summarized once ("3 of your tickets were reassigned"), not hidden in a feed. History answers
 who changed what and when. Undo is for the last few seconds; history is for the rest.
 
 ## 7. Design in time, not in frames
 
 - Every change has an entry, a change and an exit; draw the before and after, not only the after.
-- Live data never moves a target under a finger: hold the order while the person is touching or scrolling, and
-  show "3 new" to pull them in.
+- Live data never moves a target someone is aiming at: freeze positions while the person is touching, hovering or
+  scrolling, and offer "3 new" to pull the new rows in.
 - Numbers update in place without shifting the layout; a big jump says why.
 - A screen left open shows its age, then refreshes without losing the person's place.
 - An optimistic action that fails rolls back visibly with the reason, at the place it happened.

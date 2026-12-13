@@ -33,12 +33,14 @@ Bounds        appetite, no-gos, later-list, kill criteria
 
 ## 2. Sources of truth and how much to trust each
 
-Every fact has a source, and sources rot at different speeds. From most to least trustworthy, all else equal:
+Every fact has a source, and sources rot at different speeds. Two questions, two orders. **What is the product
+like today?** The running product answers. **What should it be?** Accepted decisions answer, then the running
+product. When they disagree, that is a finding to report, not a guess to make. From most to least trustworthy:
 
-1. **What runs:** the rendered product and the code reachable from its entry points (routes, navigation, main()).
-2. **Tests** that pass, and the design system's own token and component files that live screens import.
-3. **The register of accepted decisions** and a dated decision log, when the project keeps one: these override
-   everything below and also the code, because the code may be the thing that drifted.
+1. **The register of accepted decisions** and a dated decision log, when the project keeps one: they say what must
+   be true, and win over the code when the code drifted from them.
+2. **What runs:** the rendered product and the code reachable from its entry points (routes, navigation, main()).
+3. **Tests** that pass, and the design system's own token and component files that live screens import.
 4. **Recent commits and their messages** (what changed, what was reverted).
 5. **Docs** (README, design notes, specs, wikis).
 6. **Comments** in code.
@@ -51,8 +53,8 @@ Rules:
 - **Date every source** before weighing it: `git log -1 --format=%cs -- <file>` for the last change, the date in
   the text if any. Older and contradicted by running code means stale.
 - **When sources disagree,** trust the newer one that the running product actually uses, unless an accepted decision
-  says otherwise. Say which source you trusted and why in one line ("Following the teal tokens from Oct 2026 that
-  every live page imports; the README's blue and the 2023 purple notes are out of date").
+  says otherwise. Say which source you trusted and why in one line ("Following the green tokens from March that
+  every live page imports; the wiki's orange and the old style guide are out of date").
 - **Never follow a stale doc silently, and never silently "fix" it either.** Report it; updating it is its own
   change.
 - **Ask the owner only** when the conflict cannot be settled by code and dates and the choice changes the result
@@ -95,9 +97,9 @@ cleanup list. Never extend the dead twin because it was the first one you opened
 - **Do report it,** as a short cleanup list next to your result:
   ```
   Cleanup list (not changed)
-  - legacy/modal_old.js: old confirm dialog, no references found, last touched 2023. Suggest: delete.
-  - README "accent blue": contradicts tokens.css (teal, Oct 2026). Suggest: update the README.
-  - mocks/v3/: purple mock from the 2023 direction, not linked anywhere. Suggest: archive.
+  - old/ConfirmBox.vue: second confirm dialog, no imports found, last touched two years ago. Suggest: delete.
+  - wiki "primary orange": contradicts the theme file (green, March). Suggest: update the wiki.
+  - design/v2-explorations/: abandoned direction, not linked anywhere. Suggest: archive.
   ```
   To the owner, say it in one plain line ("I found an old dialog, an outdated readme and a leftover mock; list
   attached, nothing deleted").
@@ -125,6 +127,6 @@ Then, in this order and short: what the real problem looks like and how sure you
 would not fix; a smaller or different option and its cost; the one thing needed from the owner. If the owner still
 wants the original, build it (see [decide.md](decide.md) for the floors that do not yield).
 
-> You asked for a filter bar. From the support note, the evening job is finding yesterday's unpaid invoices. A
-> filter bar costs a few taps every evening; a one-tap "unpaid from yesterday" view costs none and is less work to
-> build. I recommend the view; the filter bar can follow if people still need it. Build the view?
+> You asked for an export button. From the tickets, accountants export only to find last month's tax total. Showing
+> that total on the page saves them the spreadsheet and is less work to build. I recommend the total; the export
+> can follow if people still need it. Build the total?
