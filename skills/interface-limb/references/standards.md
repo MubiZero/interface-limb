@@ -122,7 +122,9 @@ visual change.
 ## Dark theme: surfaces, elevation, text
 
 - Base surface = **`#121212`** (dark gray), *not* `#000`: improves shadow visibility and reduces strain.
-- Elevated surfaces get **lighter** via a white overlay scaled to elevation (Material, https://github.com/material-components/material-components-android/blob/master/docs/theming/Dark.md):
+- Elevated surfaces get **lighter**. Material 2 used a white overlay scaled to elevation (table below); Material 3
+  replaced it with tonal surface-container roles (surfaceContainerLowest to surfaceContainerHighest), so on M3 use
+  those roles instead (Material 2 source: https://github.com/material-components/material-components-android/blob/master/docs/theming/Dark.md):
 
 | dp | overlay | dp | overlay |
 |----|---------|----|---------|
@@ -151,8 +153,9 @@ visual change.
 - Line-height: **body 1.5**, **headings ~1.1–1.2**.
 - Letter-spacing: slight **negative tracking (−0.01 to −0.03em)** on large headings (≥32px); body normal.
 - Weights: one family, **two well-separated weights** (e.g. 400 body / 700 heading, avoid the weak 400/600 pairing); max two families.
-- Color palette: **60-30-10** (≈60% neutral background / 30% secondary surface / 10% accent).
-- Source: Refactoring UI typography notes; WCAG 1.4.12 Text Spacing, https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
+- Color palette: **60-30-10** (≈60% neutral background / 30% secondary surface / 10% accent) is an interior-design
+  rule of thumb, not a UI standard: a starting proportion, nothing more.
+- Text spacing floor: WCAG 1.4.12 Text Spacing, https://www.w3.org/WAI/WCAG22/Understanding/text-spacing.html
 
 ## Loading & empty states
 
@@ -174,8 +177,8 @@ visual change.
 
 ## Permission priming
 
-- Asking **just-in-time with a benefit-framed reason** lifts grant rates ~**12%**, and a strong rationale up to ~**81%**
-  vs. a weak one (NN/g, https://www.nngroup.com/articles/permission-requests/).
+- Ask **just in time, with the benefit in one line**, when the person taps the feature that needs it (NN/g,
+  https://www.nngroup.com/articles/permission-requests/).
 - Never request at launch. Trigger after the user taps the feature. On denial, explain the cost and link to Settings.
 
 ## What high-craft product teams do (recurring techniques, with sources)
@@ -192,6 +195,6 @@ visual change.
   (https://linear.app/now/how-we-redesigned-the-linear-ui, https://linear.app/now/a-calmer-interface-for-a-product-in-motion).
 - **Concentric radii:** a child's radius is at most its parent's.
 - **State in the URL** so refresh, back and share work (web).
-- **Quality as a routine:** Linear fixes high-priority bugs within 2 days and small imperfections weekly
+- **Quality as a routine:** Linear runs a zero-bugs policy and fixes small imperfections on a weekly quality day
   (https://linear.app/now/zero-bugs-policy, https://linear.app/now/quality-wednesdays). The look is not universal:
   low-contrast chrome is wrong for glance and outdoor surfaces.

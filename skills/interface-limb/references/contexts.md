@@ -6,7 +6,7 @@ in during discovery ([discovery.md](discovery.md)), then apply the weights below
 ## Contents
 - Operations: tills, kiosks, dispatch, warehouse, field
 - Back office and admin
-- B2B SaaS and dashboards
+- B2B SaaS, dashboards and large enterprise systems
 - Consumer apps
 - Marketing pages
 - Large screens and kitchen displays
@@ -34,11 +34,18 @@ Infrequent but consequential: clarity and safety over speed. Tables with search,
 validation and drafts; audit trail for changes; destructive actions confirmed with their scope; roles visible
 («only the owner can change prices»).
 
-## B2B SaaS and dashboards
+## B2B SaaS, dashboards and large enterprise systems
 
 Dense, scannable, keyboard-friendly. A dashboard answers a question («are we on track today?»), numbers with
 comparison and trend, not KPIs repeated across pages; drill-down from every number; empty and first-run states that
-teach setup. Charts follow a data-visualization method (a separate skill if available).
+teach setup. Charts follow [numbers.md](numbers.md).
+
+**Large enterprise systems** (ERP, CRM, banking back office, hospital records): experts spend the whole day in
+them, so density, keyboard paths, saved views, bulk actions and predictable layouts beat whitespace and novelty.
+Many roles and permissions, long forms split by task with autosave, every change audited, and data that is huge:
+server-side search, filtering and paging with counts. Change is expensive for trained users: keep positions and
+names stable, ship changes behind an announcement, and never move a field people know by muscle memory without a
+reason they would accept.
 
 ## Consumer apps
 

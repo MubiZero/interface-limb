@@ -29,8 +29,8 @@ means), including the unhappy ones:
 - the main job (take an order and get paid; book an appointment; approve an expense);
 - changing it halfway; two at once (a call comes while an order is half built); cancelling; correcting after the fact
   (refund, edit, re-send);
-- handing over to someone else (to a colleague, to the kitchen, to the next shift), and getting something back (a
-  signed form, an answer, a courier's cash);
+- handing over to someone else (to a colleague, to another team, to the next shift), and getting something back (a
+  signed form, an answer, an approval);
 - the network drops; the printer is out of paper; the card reader does not answer;
 - the first day (empty data, nothing configured) and the busy day (hundreds of items).
 
@@ -49,7 +49,7 @@ present / missing / dropped by decision.
 
 Settings, roles, plans and conditions that change the screen. Typical axes:
 
-- modules on/off (no kitchen display → «Pay», not «Pay and send to kitchen»; no delivery → no courier anything);
+- modules on/off (no e-signature module → «Send for signature» is not there; no delivery → no shipping anything);
 - role (staff PIN 4 digits, owner 6; who sees money, who can refund);
 - plan or feature flags;
 - online / offline / slow; first run / busy day;

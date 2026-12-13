@@ -37,6 +37,10 @@ Before any question, study what exists and tag every line of what you learn: **F
   the best raw material.
 - Constraints visible in code: platform, device, input, languages, offline, performance budgets.
 
+**Nothing to read** (a new product, only a screenshot, a design-tool link or a description): read what there is (the
+screenshot's states and words, the products the owner names as references), say that less is known, and spend the
+question budget on the job and the people. A screenshot shows one state: ask for or assume the others.
+
 Docs, comments and mocks lie more often than code. Weigh every source before you believe it
 ([analyze.md](analyze.md) "Sources of truth").
 

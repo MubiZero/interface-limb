@@ -31,6 +31,9 @@ Fails if      three checkable reasons from a private premortem
 Bounds        appetite, no-gos, later-list, kill criteria
 ```
 
+**When the team has a designer,** their design files and system are the accepted direction: build inside them,
+flag conflicts to them with evidence, and never restyle on your own taste.
+
 ## 2. Sources of truth and how much to trust each
 
 Every fact has a source, and sources rot at different speeds. Two questions, two orders. **What is the product
