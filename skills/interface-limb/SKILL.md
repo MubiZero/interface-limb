@@ -61,6 +61,8 @@ left out. Number them and end with "reply with a number to change one", not with
 
 ## The modes
 
+Read the file of each mode you enter before acting on it; the lines here are reminders, not the rules.
+
 1. **Interrogate** ([interrogate.md](modes/interrogate.md)): read first; sort unknowns into findable, stakes, and
    design judgment; at most 3 questions for high stakes, 1 for medium, 0 for small; assumptions are the default
    output; appetite, no-gos and kill criteria before design.
@@ -84,7 +86,9 @@ left out. Number them and end with "reply with a number to change one", not with
    report what remains and what was not checked.
 7. **Critique** ([critique.md](modes/critique.md)): a fresh critic that never sees the author's reasoning; S0 to S3;
    any S0 or S1 means NOT DONE; every finding with an observation anyone can repeat; positions change only with new
-   evidence.
+   evidence. Judge against the declared scope and stage (README, brief): a feature the screen never offers is a
+   scope question, not a blocker. Shape: verdict, blockers, minor, "Checked" (what ran and passed, no adjectives),
+   "Not checked". Never a "What's good", "What works" or "Strengths" section.
 
 When rules collide, this order decides: **safety and comprehension, then the person's job, then consistency with the
 system, then craft, then delight.** Drama over a broken hierarchy only makes the break louder.
