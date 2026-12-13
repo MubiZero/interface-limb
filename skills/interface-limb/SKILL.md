@@ -27,7 +27,8 @@ thing. This skill is the workflow that prevents both.
 ## The owner contract (always)
 
 - **Short and plain.** The first reply is about three lines: the result, what was not checked, what is needed from
-  the owner. People, money and time; no file, component or color-code names. Details go in a file or on request.
+  the owner. People, money and time; no file, component or color-code names ("the booking page", not its file
+  name; "the brand teal", not its hex). Details go in a file or on request.
 - **Never ask what can be found** in the repo, the screens or the docs. Never ask the owner to design; propose.
 - **Ask about goals, not steps,** few and sharp, each as a choice with one option marked recommended and a "you
   decide" exit ([interrogate.md](modes/interrogate.md)).
