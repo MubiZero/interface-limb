@@ -139,3 +139,5 @@ The modes are in `modes/`; for a judgment, read [modes/critique.md](modes/critiq
   itself; each job walked end to end.
 - A critic that did not build it gave the verdict, or the result says "self-reviewed, not independent".
 - Said what was not checked: a real device's touch, sound, a screen reader, a slow device, sunlight.
+- Before sending any reply to the owner, reread it once: every file name, code name, hex value and pixel size is
+  replaced by what the owner sees ("the sign-in page", "the brand green", "a bit more space").

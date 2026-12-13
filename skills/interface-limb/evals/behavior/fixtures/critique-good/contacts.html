@@ -1,29 +1,35 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Contacts</title>
-<style>:root{--bg:#fff;--ink:#16181d;--muted:#555b66;--line:#e2e4e9;--accent:#0f5f8a}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Contacts</title>
+<style>:root{--bg:#fff;--ink:#16181d;--muted:#555b66;--line:#e2e4e9;--edge:#8a909c;--accent:#0f5f8a}
 body{font:16px/1.5 system-ui;background:var(--bg);color:var(--ink);margin:0;padding:24px;max-width:900px}
 .top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.muted{color:var(--muted)}button{font:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
-button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}button{font:inherit;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--edge);background:#fff;color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+input{min-height:44px;font:inherit;padding:0 8px;border:1px solid var(--edge);border-radius:8px}
 table{width:100%;border-collapse:collapse;margin-top:16px}td,th{padding:12px 8px;border-bottom:1px solid var(--line);text-align:left}
 th{font-weight:600;color:var(--muted);font-size:14px}td.num{font-variant-numeric:tabular-nums}
-.empty{padding:32px;text-align:center;border:1px dashed var(--line);border-radius:12px;margin-top:16px}
-#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 16px;border-radius:8px;display:none}</style></head>
+.empty{padding:32px;text-align:center;border:1px dashed var(--edge);border-radius:12px;margin-top:16px}
+.err{color:#b42318;margin:4px 0 0}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#16181d;color:#fff;padding:12px 16px;border-radius:8px;opacity:0;transition:opacity .2s}
+#toast.on{opacity:1}</style></head>
 <body><div class="top"><h1>Contacts</h1><div><button id="add" class="primary">Add contact</button></div></div>
 <p class="muted">People you work with. Search by name or company.</p>
-<label>Search <input id="q" type="search" style="min-height:44px;font:inherit;padding:0 8px"></label>
+<form id="form" hidden style="margin:16px 0;max-width:420px" novalidate>
+<label style="display:block;margin-bottom:8px">Name <input id="fname" style="width:100%" aria-describedby="ferr"></label>
+<p class="err" id="ferr" hidden>Enter a name.</p>
+<label style="display:block;margin-bottom:8px">Company <input id="fco" style="width:100%"></label>
+<div><button type="submit" class="primary">Save contact</button> <button type="button" id="cancel">Cancel</button></div></form>
+<label>Search <input id="q" type="search"></label>
 <table id="t"><thead><tr><th>Name</th><th>Company</th><th>Last contact</th></tr></thead><tbody></tbody></table>
 <div class="empty" id="empty" hidden><p>No contacts match.</p><button id="clear">Clear search</button></div>
-<form id="form" hidden style="margin-top:16px;max-width:420px">
-<label style="display:block;margin-bottom:8px">Name <input id="fname" required style="min-height:44px;font:inherit;padding:0 8px;width:100%"></label>
-<label style="display:block;margin-bottom:8px">Company <input id="fco" style="min-height:44px;font:inherit;padding:0 8px;width:100%"></label>
-<div><button type="submit" class="primary">Save contact</button> <button type="button" id="cancel">Cancel</button></div></form>
-<div id="toast" role="status"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <script>{const data=[["Maria Lopez","Northwind","3 Dec"],["Kenji Sato","Blue Harbor","28 Nov"],["Amara Okafor","Fernhill","12 Nov"]];
-const tb=document.querySelector('#t tbody'),q=document.getElementById('q'),empty=document.getElementById('empty'),toast=document.getElementById('toast');
-function draw(){const s=q.value.toLowerCase();const r=data.filter(d=>(d[0]+d[1]).toLowerCase().includes(s));tb.innerHTML='';r.forEach(d=>{const tr=document.createElement('tr');d.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i==2)td.className='num';tr.append(td)});tb.append(tr)});empty.hidden=r.length>0}
-q.oninput=draw;document.getElementById('clear').onclick=()=>{q.value='';draw();q.focus()};
-const form=document.getElementById('form');
-document.getElementById('add').onclick=()=>{form.hidden=false;document.getElementById('fname').focus()};
-document.getElementById('cancel').onclick=()=>{form.hidden=true;form.reset()};
-form.onsubmit=e=>{e.preventDefault();data.unshift([document.getElementById('fname').value,document.getElementById('fco').value,'today']);form.reset();form.hidden=true;draw();toast.textContent='Contact added';toast.style.display='block';setTimeout(()=>toast.style.display='none',4000)};draw()}</script>
+const $=id=>document.getElementById(id),tb=document.querySelector('#t tbody'),q=$('q'),empty=$('empty'),toast=$('toast'),form=$('form'),add=$('add'),fname=$('fname'),ferr=$('ferr');
+function draw(){const s=q.value.trim().toLowerCase();const r=data.filter(d=>(d[0]+' '+d[1]).toLowerCase().includes(s));tb.innerHTML='';r.forEach(d=>{const tr=document.createElement('tr');d.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i==2)td.className='num';tr.append(td)});tb.append(tr)});empty.hidden=r.length>0;$('t').hidden=r.length==0}
+let tt;function say(m){toast.textContent=m;toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>{toast.classList.remove('on');toast.textContent=''},5000)}
+function close(){form.hidden=true;form.reset();ferr.hidden=true;fname.removeAttribute('aria-invalid');add.focus()}
+q.oninput=draw;$('clear').onclick=()=>{q.value='';draw();q.focus()};
+add.onclick=()=>{form.hidden=false;fname.focus()};$('cancel').onclick=close;
+form.onkeydown=e=>{if(e.key==='Escape')close()};
+form.onsubmit=e=>{e.preventDefault();const n=fname.value.trim();if(!n){ferr.hidden=false;fname.setAttribute('aria-invalid','true');fname.focus();return}
+const today=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short'});data.unshift([n,$('fco').value.trim(),today]);q.value='';close();draw();say(n+' added')};draw()}</script>
 </body></html>
