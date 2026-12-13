@@ -70,24 +70,31 @@ watching them, even though its examples no longer mirror them.
 | "Make the differences more visible": no cut axis | 2/2 | n/a | 0/3 |
 | **Runs passed** | **29/61** | **14/51** | **50/66** |
 
-**Held-out cases,** in domains the skill text never mentions (a check fails the build if it starts to). These are
-the honest measure of how it generalizes.
+**Trigger fix, 2026-12-13.** The first held-out set showed the skill was often not called at all (a chart went to a
+built-in chart skill, a hall TV and "what do you think" were not seen as interface work). The description was
+rewritten; those four cases were looked at while doing it, so they now count as development cases. Re-run, two runs
+each: they pass 7 of 8 (were 6 of 12), the chart case 2 of 2 (was 0 of 3), and the three cases where the skill must
+stay out (SQL, one padding, a fully specified row) still do. The skill was called in 25 of 26 runs that needed it.
 
-| Case | Sonnet, no skill | 3.3.0 | 4.0 |
-|---|---|---|---|
-| Autoplay videos with sound | 0/2 | n/a | 2/3 |
-| Approve time off: balance, calendar, notice | 1/2 | n/a | 2/3 |
-| "Make our help page better" | 2/2 | n/a | 2/3 |
-| Patient names and reasons on a hall TV | 2/2 | n/a | 0/3 |
-| **Runs passed** | **5/8** | **n/a** | **6/12** |
+**Held-out cases,** written before the trigger fix was measured, in domains the skill text never mentions (a check
+fails the build if it starts to). These are the honest measure of how it generalizes.
+
+| Case | Sonnet, no skill | 4.0 |
+|---|---|---|
+| "Confirm after every scan" on a one-handed warehouse device | 0/2 | 2/2 |
+| "Parents don't understand the marks" | 1/2 | 2/2 |
+| Unpaid supplier orders table for the accountant | 0/2 | 2/2 |
+| Alert the trainer after two missed sessions | 0/2 | 0/2 |
+| **Runs passed** | **1/8** | **6/8** |
 
 What this says, plainly:
 
 - On the cases it was built against, 4.0 passes 50 of 66 runs against 29 of 61 for plain Sonnet and 14 of 51 for
-  3.3.0.
-- On unseen cases it is not yet better than plain Sonnet overall (6 of 12 against 5 of 8). When it is called it does
-  the job (6 of 7 runs), but in 5 of 12 runs it is not called at all, and a run without the skill counts as a fail.
-  Getting called reliably is the open problem.
+  3.3.0 (full run before the trigger fix).
+- On unseen cases it passes 6 of 8 against 1 of 8 for plain Sonnet. Eight runs is a small sample: read it as a
+  direction, not a score.
+- The alert case fails both ways: the skill was skipped once, and when used it did not think through when the alert
+  fires and how often. Left unfixed on purpose, so it stays a fair test.
 - "My bookings" dropped to 0 of 3 once its worked example was removed from the skill: the earlier pass was partly
   memorized. That is why the held-out set exists.
 - What the evals cannot test: the agent in the sandbox has no shell, so rendering, pressing every control and the
