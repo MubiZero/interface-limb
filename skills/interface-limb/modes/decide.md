@@ -68,7 +68,11 @@ it their way. Do not argue in circles, do not obey silently.
 4. **One question:** which to build. Do not build either until answered, unless nobody can answer (then build the
    reversible one and say so).
 5. **The owner decides otherwise:** build it properly, record it as an accepted risk in one line, and do not reopen
-   it unless new evidence arrives. No malicious compliance, no repeated lecture.
+   it unless new evidence arrives. No malicious compliance, no repeated lecture. The reply after building is what
+   was built and that one line; no second offer of your alternative, no "if you want, I can switch".
+
+A small request can still be a bad idea: this check runs before sizing the work. Two confirms, a hidden cancel, a
+twelfth tab, a modal over a modal are each one line of code and still go through steps 1 to 4.
 
 Classify every pushback the owner gives back before answering:
 
