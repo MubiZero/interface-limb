@@ -1,4 +1,4 @@
-# Review by eye — render, look, fix the class
+# Review by eye: render, look, fix the class
 
 Code review does not see what a person sees in a second: two buttons of equal weight, the same KPI
 on three pages, an icon that vanishes on a bright photo, a card that does nothing. Those live in
@@ -22,7 +22,7 @@ the pixels. This file is the protocol for looking, and the checks that catch the
 - **Behavior is part of looking:** after the pictures, press every control (`scripts/dead_buttons.js`) and walk each
   job end to end ([prototype.md](prototype.md), [interaction.md](interaction.md)).
 - **Gate, but bounded.** A render pass that stops at "I opened the images" misses what only shows up comparing
-  them — don't carry a known gap into the next change hoping it self-resolves. But this is not an open loop:
+  them: don't carry a known gap into the next change hoping it self-resolves. But this is not an open loop:
   one batched fix round for everything the render turned up, one re-render to confirm, then stop. Open-ended
   re-polishing past that burns the person's money doing worse what a real finish review does better.
 
@@ -32,7 +32,7 @@ The same seven as SKILL.md step 4, phrased as checks. The seven behavior questio
 [interaction.md](interaction.md), [states.md](states.md), [input.md](input.md) and [motion.md](motion.md); press them
 in step 6, not by eye.
 
-1. **What is the one thing this screen is for — and is it the most obvious thing on it?** Look for:
+1. **What is the one thing this screen is for, and is it the most obvious thing on it?** Look for:
    a badge, a gradient headline, two equal buttons, a stat bar and three cards all competing. Fix by
    removing and demoting: one primary action, the second as secondary or a link, the stat bar gone if
    it repeats another page. In settings, the action people came for goes first.
@@ -66,13 +66,13 @@ in step 6, not by eye.
   reach every destination (a menu button, a bottom bar), the title and the primary action are still on the first
   screen, and nothing the desktop header carried (workspace, account, help) became unreachable.
 - **Section height drifts between breakpoints.** The same block is three lines at 1440 and eleven at 390 because
-  a card grid became a single column — check that nothing above the fold at one width got pushed below it at
+  a card grid became a single column, check that nothing above the fold at one width got pushed below it at
   another, not just that each width looks fine alone.
 - **A slot is empty only at one width.** An image, icon or badge that a responsive rule hides or collapses at a
   specific breakpoint and nothing fills the gap it leaves.
 - **Column alignment holds across sizes.** Numbers and labels that line up at desktop but drift once the layout
   reflows to two columns then one.
-- **Dev or placeholder content survives at only one width** — a debug badge, a Lorem block, a "TODO" string
+- **Dev or placeholder content survives at only one width**: a debug badge, a Lorem block, a "TODO" string
   that a conditional render only shows below some breakpoint and nobody saw because testing stayed at desktop.
 
 ### Content you don't control
@@ -85,11 +85,11 @@ in step 6, not by eye.
 
 ### Lists and cards
 - Image size has a job: small identifies, large creates appetite. Don't shrink images just to fit
-  more above the fold — everyone scrolls; what matters is whether the first thing seen is worth
+  more above the fold: everyone scrolls; what matters is whether the first thing seen is worth
   continuing for.
 - When no default fits everyone (big photos to want, a compact list to compare), offer the switch.
 - Trust signals sit next to what they vouch for: the rating by the product name, not three blocks down.
-- Remove redundant labels ("Price:" before a number with a currency) — but be consistent: if one field
+- Remove redundant labels ("Price:" before a number with a currency), but be consistent: if one field
   is labeled, label its neighbours too.
 - Don't encode a variable in a title ("Strawberries 1 kg" next to a quantity selector).
 
@@ -120,7 +120,7 @@ in step 6, not by eye.
 
 ## 4. From finding to fix
 
-Every visual finding is either a **fix** (a state, a word, a gap, an order — goes straight into the
-shared component or token) or a **redesign** (navigation, merged screens, a new flow — mock first,
+Every visual finding is either a **fix** (a state, a word, a gap, an order, goes straight into the
+shared component or token) or a **redesign** (navigation, merged screens, a new flow, mock first,
 approval per area). Report findings as classes ("every list card puts the rating far from the
 name"), fix them in the shared layer, and retake the screenshots to show before/after.

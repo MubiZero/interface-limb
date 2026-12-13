@@ -1,4 +1,4 @@
-# Redesigns and mocks — the misses that cost a round
+# Redesigns and mocks: the misses that cost a round
 
 Read before any restructure (a new main screen, merged screens, a new flow) and before calling a mock ready. Every rule
 here comes from real reviews in which careful mocks, already passed by several critics, came back with twenty remarks
@@ -32,7 +32,7 @@ own file ([prototype.md](prototype.md)).
   status icons that act, banners only when blocked, cards for events that wait for someone.
 - **Show the objects, not counts of them.** «3 waiting, 2 cooking» is a dashboard; the orders themselves, urgent first,
   one tap to open, is a tool.
-- **An optional choice is a default, not a button.** An empty field with a quiet «not chosen — can be set later».
+- **An optional choice is a default, not a button.** An empty field with a quiet «not chosen, can be set later».
 - **A button that stands for a process opens that process** (pick a person from a list with their availability; count
   cash with a reason when short), never a toast that pretends it happened.
 - **Verb + object on every action button** («Assign courier», «Charge 142.00», «Hand to courier · change 9.00»), not a
@@ -43,14 +43,14 @@ own file ([prototype.md](prototype.md)).
 - **Order a result screen by what is needed first:** what the person must say or hand over (the number, the change),
   then the follow-ups by weight. No status prose the machine handles anyway («the receipt is printing»).
 - **Every action has its way back** ([interaction.md](interaction.md)), and final actions are named as final.
-- **The state of the app lives in the shell's fixed places:** an update in the brand slot (the logo becomes an arrow in
-  a filling ring, the name becomes «Update · 45 %»), the link as an icon that refreshes on tap — not extra buttons in
-  the header.
+- **The state of the app lives in the shell's fixed places:** an update, sync or connection state shows in one fixed
+  spot of the shell and acts on tap (install, retry, refresh), not as extra buttons in the header or a banner on every
+  screen.
 
 ## The screen speaks to the user
 
 No line that explains a design decision («the owner signs in without SMS here», «as many dots as digits typed»). If the
-screen needs it, the screen is unclear — fix the screen. Explanations for reviewers live in the README, and mock
+screen needs it, the screen is unclear, fix the screen. Explanations for reviewers live in the README, and mock
 controls (variant switches, "what to try") live in a separate, visibly marked layer, never in the product's own
 header or profile. Words are the user's, checked against the domain: read each label as the person at the counter
 would say it.

@@ -1,4 +1,4 @@
-# Motion — one module, a real spring, from where the user acted
+# Motion: one module, a real spring, from where the user acted
 
 "All the animations should come from one place, and feel premium" is the brief behind this file. Motion that each
 screen picks for itself (a 180 ms ease here, a 300 ms bounce there) reads as cheap even when every piece is fine on
@@ -20,32 +20,49 @@ its own. Motion is a system layer like color: tokens, a few named moves, one mod
 One home in the code (`Motion` in the theme, `motion.ts`, a `MotionTokens` extension), exporting:
 
 - **Duration tokens:** instant (~100 ms, press feedback), fast (~150 ms, small state changes), normal (~250 ms, most
-  transitions), slow (~400 ms, large surfaces). Exits ≈ 0.6–0.7 × the entrance.
+  transitions), slow (~400 ms, large surfaces). Exits shorter than entrances (practice: about 0.7 ×).
 - **Curve tokens:** enter (decelerate / ease-out), exit (accelerate / ease-in), move (standard ease-in-out for
-  something that travels on screen), emphasis (a slight overshoot, used rarely).
-- **One spring** for everything that arrives: sheets, panels, toasts, a tile let go. A damped spring with a slight
-  settle and no wobble (for example stiffness ≈ 380, damping ≈ 30, mass 1 → ~400–450 ms). On the web sample it into
+  something that travels on screen). Overshoot only where a gesture threw something with momentum.
+- **One spring** for everything that arrives: sheets, panels, toasts, a tile let go. Start critically damped (no
+  overshoot, Apple's advice for motion with no momentum behind it); allow a slight settle (damping ratio about 0.8)
+  only when a gesture released it with velocity. A house default such as stiffness ≈ 380, damping ≈ 30, mass 1
+  settles in ~400–450 ms. On the web sample it into
   CSS `linear()` so the browser runs it as an easing; in Flutter `SpringDescription`; in SwiftUI `.spring(response:
   dampingFraction:)`; in Compose `spring(dampingRatio, stiffness)`.
 - **The named moves below** as functions. Screens call `Motion.enter(el)`, `Motion.stagger(rows)`; they never write a
   curve or a duration.
 
-A guard test (search the code for literal durations and curves outside the module) keeps it that way —
+A guard test (search the code for literal durations and curves outside the module) keeps it that way -
 [design-system.md](design-system.md) on guard tests.
+
+## Frequency first
+
+How often a person sees a motion decides whether it should exist at all. The more frequent, the less motion.
+
+| How often | Motion |
+|---|---|
+| Hundreds of times a day: a command menu, keyboard actions, hover on dense lists, typing | none; the change is instant |
+| Many times a day: a press, a row selection, a tab switch | feedback only, within 100 ms, short and quiet |
+| A few times a day: a sheet, a toast, a new item | the named moves below |
+| Rarely: first run, a completed payment, a milestone | one signature moment is allowed |
+
+Every animation also needs one purpose: explain cause and effect, acknowledge an action, soften an appearance, keep
+spatial continuity, or (rarely) delight. With no purpose, no animation. Any motion can be interrupted by the next
+input; a gesture reversed mid-way reverses the motion.
 
 ## The named moves
 
 | Move | What it does | Used for |
 |---|---|---|
-| **Press** | scale to ~0.97 within 100 ms, spring back | every pressable surface |
+| **Press** | within 100 ms: a fill or tint change on dense controls; a scale to ~0.97 only on large, infrequent tappable surfaces | every pressable surface, scaled to frequency |
 | **Enter** | rise 8 px and fade in, spring | anything that appears: a card, a section, a toast |
-| **Stagger** | Enter for a list's items, 25–35 ms apart, capped at ~12 | a list or a sheet's contents after it opens |
+| **Stagger** | Enter for a list's items, 25–35 ms apart, capped at ~12 | the first appearance of a rarely opened list or sheet; never on lists people open all day |
 | **Swap** | the old sinks 4 px and fades (fast, ease-in), the new rises (spring) | an icon or label that becomes another (wifi → offline cloud, logo → update arrow) |
 | **Count** | a number counts to its new value over ~300 ms, tabular figures | totals, change due, counters |
 | **Collapse** | height to 0 and fade, then remove | a removed row (the only place height animates) |
 | **Fly** | a copy of the item travels from where it was tapped to where it went | add to cart/order: you see where it went |
 | **Glow** | a brief accent tint that fades over ~1.5 s | the row just added or just changed |
-| **Shake** | 3 short horizontal moves | a refused input (wrong PIN) — with a haptic and a message |
+| **Shake** | 3 short horizontal moves | a refused input (wrong PIN), with a haptic and a message |
 
 Fewer moves used consistently beat many moves used once.
 
@@ -70,7 +87,7 @@ Fewer moves used consistently beat many moves used once.
 ## Gestures and motion
 
 - A dragged thing follows the finger 1:1 (no easing while held), then a spring takes over with the release velocity.
-- Past the commit threshold it continues off; before it, it springs back — that spring-back is the "no" a user feels.
+- Past the commit threshold it continues off; before it, it springs back, that spring-back is the "no" a user feels.
 - While dragging, show the consequence (the red «Remove» under a row, the scrim lightening as a sheet goes down).
 
 ## Small moments: spec them (Saffer)

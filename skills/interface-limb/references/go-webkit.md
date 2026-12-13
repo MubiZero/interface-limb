@@ -35,14 +35,14 @@ Do not copy-paste markup across `.tmpl` / `.gohtml` files:
 ## 3. Fast first load (1–3 s interactive on 50 KB/s)
 
 Go-rendered public pages exist so first-time visitors on slow mobile networks get an interactive screen immediately:
-- Render the real initial state on the server — no blank shell + client fetch on initial load, and no layout jump after JS boots.
+- Render the real initial state on the server, no blank shell + client fetch on initial load, and no layout jump after JS boots.
 - Embed page data safely via `<script type="application/json" id="page-data">` (never string-interpolated inside executable JS).
 - Hash asset URLs (`kit.a1b2c3.css`) and serve with `Cache-Control: public, max-age=31536000, immutable`.
 - Self-host WOFF2 fonts with `font-display: swap` and size-adjusted system fallbacks so headlines do not shift when the font arrives.
 
 ## 4. i18n and formatting on the server
 
-- All user-facing strings come from the Go localization catalog for the request's locale — never hardcoded in `.tmpl` or inline JS. When client JS needs a label (e.g., an «Undo» toast or error banner), pass it via `data-*` attributes or the page's JSON payload.
+- All user-facing strings come from the Go localization catalog for the request's locale, never hardcoded in `.tmpl` or inline JS. When client JS needs a label (e.g., an «Undo» toast or error banner), pass it via `data-*` attributes or the page's JSON payload.
 - Format money, dates and plural forms in Go template helpers using tabular numbers (`font-variant-numeric: tabular-nums`) in the CSS class for prices, counts and timestamps.
 
 ## 5. Verification in Go (`httptest` + `chromedp`)

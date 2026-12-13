@@ -1,4 +1,4 @@
-# Web reference — React / Tailwind / CSS
+# Web reference: React / Tailwind / CSS
 
 Concrete ways to express the interface-limb principles on the web. Adapt to the
 project's actual stack; these are defaults, not mandates.
@@ -9,7 +9,7 @@ Centralize the system so changes propagate. A typical setup:
 
 ```css
 :root {
-  /* spacing — 4px base scale */
+  /* spacing: 4px base scale */
   --space-1: 4px;  --space-2: 8px;  --space-3: 12px; --space-4: 16px;
   --space-6: 24px; --space-8: 32px; --space-12: 48px;
 
@@ -25,12 +25,12 @@ Centralize the system so changes propagate. A typical setup:
   --bg: #ffffff; --surface: #ffffff; --text: #0f172a; --text-muted: #64748b;
   --border: rgba(15, 23, 42, 0.08);
 
-  /* soft elevation — layered (ambient + key), low opacity, small offset */
+  /* soft elevation: layered (ambient + key), low opacity, small offset */
   --shadow-sm: 0 1px 2px rgba(15,23,42,0.04), 0 1px 3px rgba(15,23,42,0.06);
   --shadow-md: 0 1px 2px rgba(15,23,42,0.06), 0 4px 12px rgba(15,23,42,0.08);
   --shadow-lg: 0 2px 4px rgba(15,23,42,0.06), 0 12px 32px rgba(15,23,42,0.10);
 
-  /* motion tokens — name them, reuse them (Material 3 scale) */
+  /* motion tokens: name them, reuse them (Material 3 scale) */
   --dur-short: 150ms;   /* toggles, hover, ripple */
   --dur-medium: 250ms;  /* dropdowns, tooltips, small panels */
   --dur-long: 450ms;    /* large / modal / full-screen */
@@ -44,9 +44,9 @@ Centralize the system so changes propagate. A typical setup:
   --bg: #121212;              /* dark gray base, NOT pure #000 */
   --surface: #1e1e1e;         /* elevated = lighter (≈ a 7–8% white overlay on base) */
   --surface-high: #242424;    /* higher elevation = lighter still */
-  --text: rgba(255,255,255,0.87);       /* 87% — primary, never solid #fff */
-  --text-muted: rgba(255,255,255,0.60); /* 60% — secondary */
-  --text-disabled: rgba(255,255,255,0.38); /* 38% — disabled */
+  --text: rgba(255,255,255,0.87);       /* 87%, primary, never solid #fff */
+  --text-muted: rgba(255,255,255,0.60); /* 60%, secondary */
+  --text-disabled: rgba(255,255,255,0.38); /* 38%, disabled */
   --border: rgba(255,255,255,0.08);     /* faint hairline */
   /* keep shadows minimal in dark mode; let the lighter surface do the lifting */
   /* also desaturate brand: use a lighter, less-saturated --color-brand here */
@@ -161,11 +161,11 @@ The shape:
 
 ## Forms
 
-- **Label outside the field, always present** — don't use the placeholder as the label (it
+- **Label outside the field, always present**: don't use the placeholder as the label (it
   vanishes on focus and often fails contrast). Placeholder = example/format hint only.
 - **Validate on blur**, not on every keystroke; show the error inline next to the field with
   `aria-invalid` + `aria-describedby` pointing at the message.
-- **Don't pre-disable submit** — let the user submit so validation surfaces; disable only while
+- **Don't pre-disable submit**: let the user submit so validation surfaces; disable only while
   the request is in flight (and show the spinner in the button).
 - Associate every control with a `<label>`; Enter submits a single-input form, ⌘/Ctrl+Enter
   from a textarea.
@@ -183,14 +183,14 @@ The shape:
   components that need to adapt to their container rather than the viewport.
 - **Detect input method separately from size:** `@media (pointer: coarse)` → larger touch targets;
   `@media (hover: hover)` → gate hover-only effects. Never make hover-only functionality essential.
-- **`100vh` is broken on mobile** (browser chrome) — use `min-h-[100dvh]` / `dvh`, not `h-screen`.
+- **`100vh` is broken on mobile** (browser chrome), use `min-h-[100dvh]` / `dvh`, not `h-screen`.
 - **Reserve space for async content** (`aspect-ratio` or fixed height on images/embeds) to prevent
   layout shift (CLS). Use `srcset`/`sizes` and `<picture>` for responsive images.
 - **Honor safe areas:** `env(safe-area-inset-*)`, e.g. `padding-bottom: max(1rem, env(safe-area-inset-bottom))`,
   plus `viewport-fit=cover` in the viewport meta.
 - Small touches: `touch-action: manipulation` (removes the 300ms tap delay),
   `overscroll-behavior: contain` (stops scroll chaining / accidental pull-to-refresh).
-- **Semantic z-index scale** (e.g. dropdown 10 / sticky 20 / modal 30 / toast 40 / tooltip 50) — never
+- **Semantic z-index scale** (e.g. dropdown 10 / sticky 20 / modal 30 / toast 40 / tooltip 50), never
   `z-[9999]`. Remember transform/opacity/filter on a parent creates a new stacking context.
 
 ## Systematize

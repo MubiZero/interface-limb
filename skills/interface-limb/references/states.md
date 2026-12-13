@@ -1,7 +1,7 @@
 # States, feedback and attention
 
 Every screen is mostly states the designer did not draw: loading, empty, partial, failing, offline, waiting for the
-user. And every product has to tell people things — that something worked, that something went wrong, that something
+user. And every product has to tell people things, that something worked, that something went wrong, that something
 needs them now. This file is how to do both with one consistent set of patterns.
 
 ## Contents
@@ -39,7 +39,7 @@ Match the loudness to how soon a person must act, and climb only when they do no
 
 1. **Quiet:** a count or a dot on a navigation item (things waiting, nobody in a hurry).
 2. **Visible:** the object itself in a strip or list the user is looking at (the orders themselves, urgent first), not
-   a number about them — show objects, not counts of them.
+   a number about them: show objects, not counts of them.
 3. **Card:** an event that needs an answer gets a card **on every screen** of that role, at a fixed place, saying where
    from, what, how much, and **how long it has waited** (a live timer); one tap answers it (Accept), another opens it.
    Two at once: the oldest first, «+1 more» beside.
@@ -56,7 +56,7 @@ Never let an event that waits for a person live only in a badge.
 - **What:** one short line in the user's words, the object named («Order 737 handed over»), optionally one action
   («Undo», «Open»). Never two actions, never a paragraph.
 - **Tone: dry, «object: what happened».** «Order 737: courier Karim, SMS sent», «Farhod: called to the shift, SMS
-  sent», «No connection. Queued: 2 sales, will send automatically». Not narration («Farhod has been summoned — SMS
+  sent», «No connection. Queued: 2 sales, will send automatically». Not narration («Farhod has been summoned, SMS
   flew off»), not an em-dash story, not a cheer. Names stay in the nominative so no language needs to decline them.
 - **How long:** plain 3–4 s; with an action 6 s; money or someone else affected 8 s; never auto-dismiss something the
   user must read to act. Hover or touch pauses the timer. WCAG 2.2.1 (timing adjustable) applies to anything
@@ -89,16 +89,16 @@ For each data view, design all of them (a table in the screen's spec):
 ## Empty states
 
 Three jobs: say what this place is for, why it is empty (first use, filtered, all done), and offer the one action that
-fills it. Positive and specific («No orders waiting — new ones from the site appear here with a sound»), never "No
+fills it. Positive and specific («No orders waiting, new ones from the site appear here with a sound»), never "No
 data". First-use empty states are the best onboarding surface.
 
 ## Errors
 
-- **Say what happened, in the user's terms, and what to do now** («The card reader did not answer — try again or take
+- **Say what happened, in the user's terms, and what to do now** («The card reader did not answer, try again or take
   cash»). Never blame, never show a code alone; log the code for support.
 - **Keep what the user typed.** An error never clears a form.
 - **Offer the way forward in place:** Retry, a different method, «Continue offline».
-- **Distinguish** a problem the user can fix (a field) from one they cannot (the server) — the second gets reassurance
+- **Distinguish** a problem the user can fix (a field) from one they cannot (the server), the second gets reassurance
   and what the product will do («Saved on this device, will send when online»).
 
 ## Offline, sync and stale data
@@ -114,7 +114,7 @@ data". First-use empty states are the best onboarding surface.
 ## Optimistic UI and long operations
 
 - Update the UI at once when success is very likely; reconcile when the server answers; on failure roll back visibly
-  with the reason and a retry — never silently.
+  with the reason and a retry: never silently.
 - Operations longer than a few seconds run in the background with a place to watch them (a progress row, a
   notification), and the user can keep working.
 

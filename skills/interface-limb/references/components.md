@@ -1,4 +1,4 @@
-# Components — when to use which, their anatomy and states
+# Components: when to use which, their anatomy and states
 
 The shared widgets of a product, each with its job, anatomy, states and the mistakes that make it look or behave
 cheap. Build these once in the system ([design-system.md](design-system.md)); style libraries with your tokens
@@ -26,7 +26,7 @@ reason when it matters), loading, error.
   a secondary line for detail («3 items»).
 - **Sizes from tokens:** wide (48–56), hero (64) for the one action of a screen, compact for rows; minimum target 44–48.
 - **Loading inside** (spinner replaces the label, width kept); **disabled keeps readable words** that say why.
-- **Press:** scale ~0.97 within 100 ms.
+- **Press:** feedback within 100 ms: a fill change on dense controls, a scale to ~0.97 only on large, infrequent ones.
 
 ## Choice controls
 

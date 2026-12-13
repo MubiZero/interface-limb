@@ -1,4 +1,4 @@
-# Discovery — people, jobs, context, variants, inventory
+# Discovery: people, jobs, context, variants, inventory
 
 Read before any new screen, redesign or mock. A careful design that skips this passes critics and fails the owner:
 the critics judge pictures, the people who use it judge the work. Every item here is a list you write down, not a
@@ -16,7 +16,7 @@ mood you hold.
 
 ## Who, and in what conditions
 
-For each role (cashier, manager, owner, courier, customer, admin): what they hold in their hands, where they stand,
+For each role (a cashier, a nurse, an account manager, a driver, a customer, an admin): what they hold in their hands, where they stand,
 light, noise, gloves, a shared device or their own, how many seconds they have, how trained they are, how often they
 do it (every minute vs once a month), what language they work in, what the costly mistake is. A cashier with a queue
 and a phone ringing is a different user from an owner reviewing a report at night, even in the same app.
@@ -42,7 +42,7 @@ a new order) is a wrong screen however well drawn.
 Before redesigning a screen, list every control and state it has now, **including the quiet ones in the shell**:
 refresh / update, profile and sign-out, sync status, language, theme, notifications, help, device settings. Also list
 what was already **approved** in earlier rounds (each static mock screen, each owner remark). A redesign may move,
-merge or drop items — never silently. The inventory is the checklist the mock is checked against before it is shown:
+merge or drop items: never silently. The inventory is the checklist the mock is checked against before it is shown:
 present / missing / dropped by decision.
 
 ## The variants matrix
@@ -78,9 +78,9 @@ ask, and if a new mechanism is agreed, write it as a product requirement next to
 - **Navigation model by device:** bottom bar (phone, 3–5 destinations), side rail (tablet/desktop), sidebar with
   sections (admin with many areas), tabs for siblings within one area. The same destinations in the same order on
   every device.
-- **Back goes back** to the exact place (scroll, filter, selection) — the platform back on Android, the back gesture on
+- **Back goes back** to the exact place (scroll, filter, selection), the platform back on Android, the back gesture on
   iOS, browser history on the web; deep links open the same state.
-- **The shell carries the person and the device:** who is signed in, the venue or workspace, sync and update state —
+- **The shell carries the person and the device:** who is signed in, the venue or workspace, sync and update state -
   in fixed places ([interaction.md](interaction.md) on status icons).
 - **Search is navigation** in any area with more than a screenful of things: by name, by number, by phone.
 

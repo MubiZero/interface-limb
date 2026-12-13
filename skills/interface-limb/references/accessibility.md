@@ -1,4 +1,4 @@
-# Accessibility — the whole of it, not only the floor
+# Accessibility: the whole of it, not only the floor
 
 SKILL.md has the floor (contrast, targets, focus, reduced motion). This file is the rest, ordered by how often it is
 missed in app UI. Numbers and sources in [standards.md](standards.md).

@@ -1,4 +1,4 @@
-# Performance as design — what speed feels like
+# Performance as design: what speed feels like
 
 Speed is part of the interface. A screen that drops frames while scrolling or jumps when images load reads as cheap
 however it is styled.

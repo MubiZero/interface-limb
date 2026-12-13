@@ -1,4 +1,4 @@
-# Libraries — borrow the behavior, own the look
+# Libraries: borrow the behavior, own the look
 
 When the model builds a toast, a drawer or a command menu from scratch it gets the default look and
 none of the behavior: toasts pile up or vanish before they are read, the drawer does not drag, the
@@ -9,12 +9,12 @@ the hard parts. Use them for behavior; make the look yours.
 
 | Kind | Examples | Use for |
 |---|---|---|
-| **Foundations** — behavior and accessibility, you style | shadcn/ui, Base UI, Radix | Most of the app: buttons, inputs, dialogs, menus, tabs, popovers |
-| **Specialists** — one component done very well | Sonner (toasts), Vaul (drawers), cmdk (command menu), NumberFlow (animated numbers) | The details people notice only when missing |
-| **Designed components** — finished styled pieces to copy | Magic UI, Aceternity, Rare UI, Beautiful UI (AI-product states: streaming, approvals, diffs), 21st.dev | Marketing moments, AI-product surfaces |
+| **Foundations**: behavior and accessibility, you style | shadcn/ui, Base UI, Radix | Most of the app: buttons, inputs, dialogs, menus, tabs, popovers |
+| **Specialists**: one component done very well | Sonner (toasts), Vaul (drawers), cmdk (command menu), NumberFlow (animated numbers) | The details people notice only when missing |
+| **Designed components**: finished styled pieces to copy | Magic UI, Aceternity, Rare UI, Beautiful UI (AI-product states: streaming, approvals, diffs), 21st.dev | Marketing moments, AI-product surfaces |
 
 - **Default shadcn is itself an AI look** (same radius, same gray, same font). Start from it, then
-  change radius, color and type to the product's tokens — those three carry most of the personality.
+  change radius, color and type to the product's tokens, those three carry most of the personality.
   Copy-in libraries put the code in your repo, so it can be changed fully.
 - **One standout moment per page.** One animated hero or interactive background makes a page feel
   designed; ten make the next AI look where everything glows and nothing stands out.

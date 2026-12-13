@@ -1,15 +1,19 @@
-# Direction — read the brief, pick a deliberate aesthetic
+# Direction: read the brief, pick a deliberate aesthetic
 
 Before tokens and components, decide *what this should be*. Skipping this is why AI UI defaults to
-the same look. This file covers: (1) reading the brief and the existing codebase, (2) the three
-intensity dials, (3) choosing a real aesthetic direction, (4) tailoring to the product's industry,
-and (5) choosing a style and fonts with their tradeoffs visible.
+the same look. This file covers: (0) the direction card, scaled to the surface, (1) reading the brief and the
+existing codebase, (2) the surface mode, (3) choosing a real aesthetic direction, (4) trust and vertical hints, and
+(5) choosing a style and a font with their trade-offs visible.
 
 ## 0. The direction card: write it before the first line of code
 
 A direction that stays in your head is skipped, and the result is a competent screen with no character: cold gray,
 default blue, system font, every card the same weight. Write this card in your answer (new screen, mock, redesign;
-a one-property fix skips it) and fill every line with a decision, not an adjective:
+a one-property fix skips it) and fill every line with a decision, not an adjective. Scale it to the surface
+(section 2): for work and reading surfaces (a till, an admin table, settings, a report) three lines are enough:
+design read, color with its reason, type with its reason. The full card, signature included, is for surfaces that
+must persuade or create an experience (a landing page, onboarding, a media app). A signature invented for a settings
+page is decoration, and decoration on a work surface costs attention.
 
 ```
 Design read:   <page kind> for <audience>, <vibe>, <density>
@@ -18,13 +22,15 @@ References:    <2-3 shipped products that solve this exact pattern> + anti-refer
 Brand idea:    <one sentence: what this product feels like and why>, e.g. "calm studio tool: forest green, warm paper"
 Color:         <hue and why>, commitment level (restrained / committed / full / drenched), neutrals tinted toward the hue
 Type:          <families or the system stack on purpose>, scale ratio, where the display weight goes
-Signature:     <the one decision only this product would make>
+Signature:     <persuade and experience surfaces only: the one decision only this product would make>
 ```
 
-**Reference first, for any known pattern** (billing, settings, empty state, checkout, table, onboarding): before
-drawing, look at 2-3 real shipped examples (a design-gallery connector such as Mobbin if one is available, otherwise
-web search and the products' own docs and screenshots). Write down three things they do that matter to the job, and
-which you borrow. Designing a known pattern from memory gives the average of all of them.
+**References: the owner's first.** Products the owner loves or hates for this job outrank anything you find
+([interrogate.md](../modes/interrogate.md)). When the direction is open and the owner gave none, look at 2-3 real
+shipped examples of the pattern once (a design-gallery connector if one is available, otherwise web search and the
+products' own docs and screenshots). Write down three things they do that matter to the job, and which you borrow.
+Designing a known pattern from memory gives the average of all of them; copying the same "best three" every time
+gives a new average.
 
 **Default detector.** If the accent is the framework's default blue or indigo, the neutrals are pure cool gray, the
 brand mark is a black square with a letter, and a stranger could guess the look from the category, it is the reflexive
@@ -46,10 +52,11 @@ correctable:
 > "Reading this as: *{page kind}* for *{audience}*, with a *{vibe}* language, leaning toward
 > *{design system / aesthetic family}*."
 
-Ask **at most one** clarifying question, and only when the read genuinely forks (e.g. "Linear-clean
-or Awwwards-experimental?"). Don't dump a questionnaire.
+Questions follow [interrogate.md](../modes/interrogate.md): never ask what the brief or the code answers, never ask
+the owner to pick an aesthetic lane; when the read genuinely forks on something only the owner knows (who it is for,
+what it must achieve), ask it as a choice with your recommendation. Don't dump a questionnaire.
 
-**If a codebase already exists, match it — don't rewrite it.** Detect the existing design system
+**If a codebase already exists, match it, don't rewrite it.** Detect the existing design system
 first: read CSS variables / Tailwind config, the installed component library, current fonts, spacing,
 and radii. Use **one design system per project; never mix two.** New UI should look like it always
 belonged. For a redesign, work **Scan → Diagnose → Fix**: scan the stack and existing patterns;
@@ -57,48 +64,43 @@ diagnose every generic pattern, weak spot, and *missing state*; fix with targete
 *with* the stack. Apply changes in max-impact order: **fonts → color → hover/active states → layout &
 spacing → replace generic components → add loading/empty/error states → type-scale polish.**
 
-## 2. The three dials
+## 2. The surface mode
 
-State these explicitly and justify them from the brief before generating. Each is 1–10; the value
-maps to concrete output. (Baselines in parentheses are starting points, overridden per brief.)
+The surface decides how much ambition, density and motion the design may spend. Name it in the design read.
 
-- **DESIGN_VARIANCE** (≈6) — how far from a safe symmetric grid.
-  - 1–3 *Predictable*: symmetric 12-col grid, equal columns/padding, centered.
-  - 4–7 *Offset*: deliberate overlaps, varied aspect ratios, mixed alignment.
-  - 8–10 *Asymmetric*: masonry, fractional grids, large intentional empty zones.
-- **MOTION_INTENSITY** (≈5) — how much movement.
-  - 1–3 *Static*: hover/active only, no auto animation.
-  - 4–7 *Fluid*: load-in cascades, smooth transitions (see standards.md curves).
-  - 8–10 *Choreographed*: scroll-triggered reveals, parallax, scroll-driven animation.
-  - **Coupling rule:** if you set MOTION_INTENSITY > 4, the UI must *actually* animate (hero entry,
-    reveals, hover feedback) — don't claim motion you didn't ship. Always include a reduced-motion path.
-- **VISUAL_DENSITY** (≈4) — how tightly packed.
-  - 1–3 *Spacious*: large whitespace, generous section gaps.
-  - 4–7 *Standard app*: balanced padding.
-  - 8–10 *Cockpit*: tight, data-dense, **dividers (1px lines) instead of card boxes.**
+| Mode | Examples | Spend | Do not spend on |
+|---|---|---|---|
+| **Operate** | till, dispatch, admin, back office, settings | speed, big frequent actions, recovery from errors, calm | signature moments, decorative motion, novelty |
+| **Tool for hours** | task tracker, editor, analytics, inbox | density, keyboard and command menu, instant response, quiet chrome | onboarding theatre, playful motion on frequent actions |
+| **Read** | docs, reports, help, articles | type, line length, heading hierarchy | color and motion |
+| **Persuade** | landing page, first run, pricing | character, one signature, honest specific claims | density, fake urgency |
+| **Experience** | media, portfolio, games, brand worlds | atmosphere, motion as content | (most budgets are open here) |
+| **Glance** | in-vehicle, kiosk, wall display, watch | reading in about two seconds, very large targets, day and night | small text, dense lists, motion while the person must look away |
+| **Risky** | money, health, deletion, permissions | visible consequences, confirmation of scope, a way back | novelty for its own sake |
 
-Match dials to context: a meditation app is low variance / low motion / low density; an analytics
-cockpit is low-variance / low-motion / *high* density; a creative agency site is high on all three.
+One product has several modes: a booking app is Persuade on its landing page and Operate in the staff calendar.
+Decide per surface, and keep the system shared.
 
 ## 3. Choose a real direction (not adjectives)
 
-- **Write a scene sentence:** one line of physical context — *who* uses this, *where*, *under what
+- **Write a scene sentence:** one line of physical context, *who* uses this, *where*, *under what
   light/mood*. Specific enough to force a dark/light, calm/energetic choice. E.g. "A PM reviewing
   analytics in a dim office at 6 PM, anxious about tomorrow's launch" → dark, high-contrast, restrained
   motion.
-- **Name anchor references, not adjectives.** "Stripe's dashboard," "a film-noir title sequence" — not
+- **Name anchor references, not adjectives.** "Stripe's dashboard," "a film-noir title sequence", not
   "modern" or "clean." Also name an **anti-reference**: what it must *not* become.
 - **Run the AI-slop test:** if you can guess the look from the product category alone, it's the
-  reflexive default — push further. Pair the direction with a deliberate palette/type choice from
-  [anti-slop.md](anti-slop.md), not the defaults.
+  reflexive default: push further, with a reason from the brief, not with the next fashionable list
+  ([anti-slop.md](anti-slop.md)).
 - **Pick a color-commitment level** (you don't have to stay "restrained"): *Restrained* (neutrals + ≤10%
   accent) / *Committed* (one saturated hue across 30–60% of the surface) / *Full palette* (3–4 named
   roles) / *Drenched* (the surface itself is the color).
 
-## 4. Tailor to the industry / trust level
+## 4. Trust and vertical: hints, not recipes
 
 The same component should be designed differently depending on the product's vertical. The governing
-axis is **trust level**:
+axis is **trust level**. The table is a set of biases to check against the brief and the owner's references, never
+a palette to copy: copied, it produces the average look of the category.
 
 | Vertical | Palette / mood | Density & motion | Must-haves | Avoid |
 |----------|----------------|------------------|-----------|-------|
@@ -108,7 +110,7 @@ axis is **trust level**:
 | Consumer e-commerce | Vibrant, urgency colors | Card hover-lift ~200ms | Fast scanning, social proof | (Luxury flips this →) |
 | Luxury / premium | Minimal, premium palette | Slow 400–600ms reveals, lots of space | Restraint, large imagery | Vibrant/playful, urgency clutter |
 | Creative agency / portfolio | Bold, expressive | High variance + motion | Distinctive type, real work shown | Corporate minimalism, hidden portfolio |
-| AI / chatbot | Neutral + AI-purple `#6366F1` (here it's *right*) | Streaming text, typing indicators | Label AI content, thumbs-up/down + regenerate | A 10s spinner instead of streaming |
+| AI / chatbot | Neutral base; purple is the category's default, so choose it only with a reason | Streaming text, typing indicators | Label AI content, thumbs-up/down + regenerate | A 10s spinner instead of streaming |
 | Kids / education | Playful pastels, claymorphism | Gamified progress motion | Big targets, friendly tone | Finance/legal seriousness |
 
 Decision flow: **classify the product → load its vertical defaults → use them to *bias* (not dictate)
@@ -122,7 +124,7 @@ Choose an aesthetic style *with its costs in view*, not just for looks:
 
 | Style | Best for | Do NOT use for |
 |-------|----------|----------------|
-| Minimalism / Flat | Almost anything; the safe, performant, AAA-friendly fallback | — |
+| Minimalism / Flat | Almost anything; the safe, performant, AAA-friendly fallback |, |
 | Glassmorphism | Modern SaaS, dashboards, modal overlays | Low-contrast backgrounds, a11y-critical, perf-limited |
 | Neumorphism / Soft UI | Wellness, meditation, minimal | Data-heavy, high-contrast needs (low contrast is its weakness) |
 | Brutalism | Portfolios, editorial, counter-culture | Corporate, conservative, professional customer-facing |
@@ -131,21 +133,19 @@ Choose an aesthetic style *with its costs in view*, not just for looks:
 | Dark / OLED | Coding, analytics, entertainment, low-light | Print-first, color-accuracy-critical |
 | Aurora / Liquid glass | Premium hero/creative sections | Data-heavy or content-heavy screens, perf-limited |
 
-**Fonts** — pair on a role-contrast axis (distinctive display + legible body), or one family across
-weights for restraint. Good, non-default pairings with rationale:
+**Fonts: a procedure, not a list.** Any list of "good pairings" becomes the next default the moment a model reads
+it. Choose instead:
 
-| Mood / vertical | Heading | Body | Why |
-|-----------------|---------|------|-----|
-| Tech / startup | Space Grotesk | DM Sans | distinctive + readable |
-| SaaS / corporate | Poppins / Plus Jakarta Sans | Open Sans / Inter Tight | geometric + humanist |
-| Luxury / editorial | Playfair Display / Fraunces | Inter / Montserrat | high contrast, elegant |
-| Wellness / health | Lora | Raleway | organic serif + elegant sans |
-| Dev tools / docs | JetBrains Mono | IBM Plex Sans | technical credibility |
-| Finance / data | IBM Plex Sans (solo) | — | conveys trust, great for numbers |
-| Accessibility-critical | Atkinson Hyperlegible / Lexend | Source Sans 3 | designed for legibility/dyslexia |
+1. **Reading conditions:** sizes in use, viewing distance, density, light; a dense tool needs a face with a tall
+   x-height and clear figures, a glance surface needs open shapes at large sizes.
+2. **Languages:** every script the product ships (Cyrillic, Arabic, CJK, Devanagari), with real glyph coverage and
+   matching weights; the longest language sets the layout.
+3. **Numbers:** tabular figures for prices, times and tables; distinguishable 1, l and I where codes are typed.
+4. **Voice:** one sentence on what the face says about the product, from the brief.
+5. **Cost:** license, file size and loading behavior; the platform's system font is a legitimate, fast choice.
+6. **Test** on real content in every language before committing; one family across weights is often enough.
 
-Display faces (Bebas Neue, Anton, Abril Fatface) are **headlines-only** — never body. For i18n/RTL
-prefer Noto / Be Vietnam Pro families.
+Display faces are headlines-only, never body.
 
 ## Multi-page consistency
 
@@ -155,7 +155,7 @@ per-page file that records only *deviations*. Rule: check the page file first; i
 something it overrides MASTER; otherwise MASTER governs. This keeps many screens coherent.
 
 
-## 6. What "premium" means to this buyer — decide it before prompting
+## 6. What "premium" means to this buyer: decide it before prompting
 
 "Make it pop" and "make it premium" leave the model to guess, and the guess is the generic look.
 Buyers read the look as a story about care: a look that came straight from a prompt says nobody here

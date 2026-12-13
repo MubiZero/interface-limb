@@ -1,4 +1,4 @@
-# Input — forms, numbers, money, choices
+# Input: forms, numbers, money, choices
 
 Input is where people make mistakes and where the product either catches them gently or lets them through. The rules
 below cover general forms and the high-stakes inputs that most AI-built UI gets wrong: numbers, money, codes and
@@ -20,12 +20,12 @@ required choices.
 - Labels outside the field, always visible; a placeholder is an example, not a label.
 - One column; group related fields; the order of the paper or conversation the user knows.
 - Validate on blur (or on submit), not on every keystroke; errors under the field in the user's words; do not
-  pre-disable the submit button for an incomplete form — let it say what is missing on press.
+  pre-disable the submit button for an incomplete form, let it say what is missing on press.
 - The keyboard fits the field: `inputmode="numeric" | "decimal" | "tel" | "email"`, `autocomplete` tokens so the OS
   fills names, addresses, one-time codes.
 - Do not ask what you know (WCAG 3.3.7 Redundant Entry): carry forward what was entered earlier, pre-fill from a known
   customer, default to the last used value.
-- Smart defaults: an optional choice is an empty field with a quiet «not chosen — can be set later», not a «Decide
+- Smart defaults: an optional choice is an empty field with a quiet «not chosen, can be set later», not a «Decide
   later» button.
 
 ## Show the consequence while typing
@@ -65,7 +65,7 @@ When the input cannot complete the action, offer the fix on the same screen rath
 ## Codes, PINs, one-time passwords
 
 - **Complete by themselves:** a 6-digit code submits on the 6th digit; a PIN on its last digit. No extra «OK».
-- **Unknown length:** if PINs of different lengths exist (staff 4, owner 6), try at 4 and continue to 6 — and make the
+- **Unknown length:** if PINs of different lengths exist (staff 4, owner 6), try at 4 and continue to 6, and make the
   rule that a 4-digit PIN cannot be the start of a 6-digit one in the same place.
 - **Dots grow as typed;** a wrong code shakes, clears and says so (toast or line), with a haptic.
 - **Paste and OS autofill work** (`autocomplete="one-time-code"`); no cognitive tests to sign in (WCAG 3.3.8).
@@ -82,7 +82,7 @@ payment scrolls to and opens the line still missing one.
 - Relative choices first («As soon as possible», «in 30 min», «in 1 h»), then exact.
 - Quantity: − N + always visible on a row; long press or a field for big numbers.
 - People (a courier, an assignee): sorted by availability, each with the reason they are or are not a good pick
-  («free», «on the road, back ~12 min», «holds cash — hands in first», «off shift — Call»).
+  («free», «on the road, back ~12 min», «holds cash, hands in first», «off shift, Call»).
 
 ## Phones, addresses, names
 

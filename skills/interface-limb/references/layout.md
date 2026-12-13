@@ -1,4 +1,4 @@
-# Layout — grids, density, repeated elements
+# Layout: grids, density, repeated elements
 
 Layout is where "every screen is fine on its own" falls apart: a grid of tiles in which each tile is a slightly
 different shape, a list whose rows waste half their height, a column that is empty while a sheet covers the screen.
@@ -49,7 +49,7 @@ A tile, card or row repeated 20 times is the most-seen design in the product. Sp
 
 Choose the number of columns by the width the caption needs: name plus price in the chosen font size, plus padding.
 If three columns on a 360 px phone leave ~100 px of text, the caption needs two lines with the name flowing around the
-price (a float or a wrapping row), and a step down in font size under ~380 px — decided once, for every tile.
+price (a float or a wrapping row), and a step down in font size under ~380 px, decided once, for every tile.
 
 ## Lists and rows
 
@@ -91,24 +91,24 @@ wide screen and hides the list the user is working through.
 A plan of real space (a dining room, a warehouse, an office, a seat map) is drawn **to real size** (centimetres, a
 catalogue of object sizes), so a small room and a big one follow the same rules:
 
-- **Small space: whole, centred, capped** — objects must not swell to fill the screen.
+- **Small space: whole, centred, capped**: objects must not swell to fill the screen.
 - **Big space: never smaller than a fingertip.** If the whole room would make the smallest object smaller than ~48 px,
   open at the smallest touchable scale, centred where something waits; pan by drag, zoom by pinch, Ctrl+wheel and
   visible − / + buttons, with «Whole room» for an overview. In the overview, a tap on an object too small to hit zooms
   to it first; only the second tap opens it.
-- **Level of detail follows the size on screen,** not the device: big — everything; middle — the number and one short
-  fact; small — the number and a coloured dot (the detail lives in the side list and the accessible name). Badges
+- **Level of detail follows the size on screen,** not the device: big (everything; middle) the number and one short
+  fact; small, the number and a coloured dot (the detail lives in the side list and the accessible name). Badges
   shorten with the object, so dense rows do not collide.
 - **Group by named areas** (by the window, booths, bar) where the space is large; the phone's list view uses them as
   headers.
 - **An editor arranges it:** drag with snapping and alignment guides to neighbours' edges and centres, add from the
   catalogue, rows of N with a chosen gap, rotate, duplicate, size of the room, undo. A collision (chairs that do not
-  fit, an object through a wall) is outlined and named, not forbidden — real rooms are tight, the owner decides. Arrange
+  fit, an object through a wall) is outlined and named, not forbidden, real rooms are tight, the owner decides. Arrange
   on a tablet or desktop; a phone says honestly it is too small for it.
 
 ## Checks at every width
 
-After **every** layout change, check the widths you support — not only the one you were fixing: 360, 390–412, 768,
+After **every** layout change, check the widths you support, not only the one you were fixing: 360, 390–412, 768,
 1024, 1366, 1440+. A media query added for 380 px that closes the phone block early breaks 381–899 silently. No
 horizontal scroll at any width; nothing clipped at 200 % text size. A rendering script that shoots all widths at once
 is in [prototype.md](prototype.md).

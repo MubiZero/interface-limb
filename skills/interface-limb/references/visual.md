@@ -1,4 +1,4 @@
-# Visual craft — type, color, depth, icons and images
+# Visual craft: type, color, depth, icons and images
 
 The workflow decides *where* care goes (the system first, then the screen). This file is the detail of how a screen
 looks: type, color and depth, icons, photos and illustration. Layout and repeated elements are in
@@ -28,8 +28,8 @@ One quality sans-serif, used with care, looks more professional than three fonts
 - **Numbers that are compared or that change are tabular** (`font-variant-numeric: tabular-nums`, Flutter
   `FontFeature.tabularFigures()`): prices in a column, a total that counts up, a timer, a PIN. Proportional digits make
   a column ragged and a changing number jitter.
-- **Names that do not fit:** decide per role — ellipsis (one line, a list row), clamp to two lines (a tile), wrap with
-  hyphenation (`hyphens: auto` plus a `lang`) — never cut a word mid-glyph at a hard edge.
+- **Names that do not fit:** decide per role, ellipsis (one line, a list row), clamp to two lines (a tile), wrap with
+  hyphenation (`hyphens: auto` plus a `lang`), never cut a word mid-glyph at a hard edge.
 - **The user's text size is part of the design.** Test at 200 % / the largest Dynamic Type / Android font scale 2.0:
   fixed heights clip, prices collide with names. Size containers by content, not by pixels.
 - **Icon size matches the line height** of the text beside it and sits on its optical center.
@@ -50,13 +50,13 @@ One quality sans-serif, used with care, looks more professional than three fonts
   (8 % of men do not see red/green apart).
 - **A disabled control keeps its words readable.** Opacity 0.4 on a button whose label says *why* it is disabled
   («Short by 7.00») drops it to ~2:1. Change the fill to a neutral surface and keep the text at ≥ 4.5:1.
-- **Light theme shadows: soft, layered, faint** — 2–3 layers (ambient + key), low opacity, blur grows with elevation.
+- **Light theme shadows: soft, layered, faint**: 2–3 layers (ambient + key), low opacity, blur grows with elevation.
 - **Dark theme is not inverted light:** base dark gray (not #000), elevation by *lighter* surfaces not shadows, text at
   ~87 / 60 / 38 % white, desaturated accents, hairline borders. Check every status pair (`warn` on `warnContainer`) in
   both themes; dark containers are where contrast silently fails.
 - **High contrast and forced colors** (Windows High Contrast, `prefers-contrast: more`): borders appear where fills
   carried meaning; do not rely on background color alone to show selection.
-- **Color for information beats color for decoration** — a status, a category the user filters by, a chart series.
+- **Color for information beats color for decoration**: a status, a category the user filters by, a chart series.
 
 ## Icons
 

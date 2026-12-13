@@ -1,4 +1,4 @@
-# Interactive prototypes — every control alive, verified by pressing
+# Interactive prototypes: every control alive, verified by pressing
 
 An interactive mock (an HTML page the owner taps on a phone, a Figma prototype, a throwaway Flutter build) is judged
 like the product: by doing the work in it. A dead button, a toast that pretends a process happened, or a list that
@@ -16,7 +16,7 @@ before showing.
 ## What "alive" means
 
 - **Every visible control does what the product will do**, or is honestly not there. A control whose screen is not
-  drawn says so («Split bill — its own screen, not drawn in this mock»); a control that only lights itself up (a
+  drawn says so («Split bill: its own screen, not drawn in this mock»); a control that only lights itself up (a
   language switch that switches nothing, a search field that is a picture of a field) is worse than none.
 - **A process is a process:** «Assign courier» opens the list of couriers with availability, the assignment changes the
   order and the courier; «Take cash» counts and asks a reason when short; a payment has its methods and its change.
@@ -37,7 +37,7 @@ before showing.
 ## The mock's own layer
 
 Variant switches (online/offline, module on/off, role), "send an incoming order", "fill 15 lines", and the list of what
-to try live in a **separate, visibly marked layer** — a dashed tag at the screen edge labelled MOCK that opens a panel —
+to try live in a **separate, visibly marked layer**: a dashed tag at the screen edge labelled MOCK that opens a panel -
 never inside the product's own header, profile or menu. A query parameter (`?clean`) hides it for screenshots. Each
 variant switch changes the whole screen consistently (offline: card and transfer unavailable with a reason, messages
 "will go when online", a queue count on the link icon, no incoming web orders).
@@ -52,10 +52,10 @@ shows only on the whole path, never screen by screen.
 ## Verifying: press everything, render every width
 
 - **Press every visible control** on every screen and inside every sheet, and require that something **other than the
-  control itself** changed. A class change on the pressed button alone is "SELF" — check that it is the whole intended
+  control itself** changed. A class change on the pressed button alone is "SELF", check that it is the whole intended
   effect (a toggle) or fix it.
 - **"Visible" means a finger could press it:** skip controls inside a hidden, transparent (opacity 0) or
-  `pointer-events:none` ancestor — closed panels often are only faded out.
+  `pointer-events:none` ancestor, closed panels often are only faded out.
 - **Do not trust screenshots from a hidden or background browser tab:** transitions and requestAnimationFrame do not run
   there, so the picture shows half-finished states. Verify state through the DOM, and take pictures in a visible
   headless browser.
@@ -66,8 +66,8 @@ shows only on the whole path, never screen by screen.
 
 ## Scripts
 
-- `scripts/dead_buttons.js` — paste into the page (or load it from a driver) and run
+- `scripts/dead_buttons.js`: paste into the page (or load it from a driver) and run
   `await deadButtons({scope, home, from, count})`; it presses each visible button, resets to a home state between
   presses, and reports `ok` / `SELF` / `DEAD` for each.
-- `scripts/shoot_widths.sh <url> [out-dir]` — renders the page at desktop sizes directly and at phone sizes through
+- `scripts/shoot_widths.sh <url> [out-dir]`: renders the page at desktop sizes directly and at phone sizes through
   iframes, in headless Chrome, so you can open the PNGs and look.

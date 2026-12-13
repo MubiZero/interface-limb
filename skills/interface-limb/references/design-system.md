@@ -1,4 +1,4 @@
-# Design system — find it, judge it, extend it, keep to it
+# Design system: find it, judge it, extend it, keep to it
 
 A design system is not a Figma file or a color list. It is the shared layer that makes the
 hundredth screen look and behave like the first without anyone trying. It has three layers, and a

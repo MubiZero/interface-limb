@@ -1,4 +1,4 @@
-# Mobile reference — Flutter / React Native
+# Mobile reference: Flutter / React Native
 
 Concrete ways to express the interface-limb principles on mobile, plus the
 mobile-only tells (haptics, keyboard handling, permission priming). Adapt to the
@@ -6,23 +6,23 @@ project's actual stack.
 
 ## Design tokens / theme
 
-**Flutter** — centralize in `ThemeData` + a token class so changes propagate:
+**Flutter**: centralize in `ThemeData` + a token class so changes propagate:
 
 ```dart
 class Space { static const s1 = 4.0, s2 = 8.0, s3 = 12.0, s4 = 16.0, s6 = 24.0, s8 = 32.0; }
 
 final lightTheme = ThemeData(
-  colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF4F46E5)),
+  colorScheme: ColorScheme.fromSeed(seedColor: Brand.seed), // the product's own hue with its reason, never a framework default
   // light-theme elevation: soft shadows
 );
 
 final darkTheme = ThemeData(
   brightness: Brightness.dark,
-  // depth via lighter surfaces, not shadows — see below
+  // depth via lighter surfaces, not shadows, see below
 );
 ```
 
-**React Native** — a tokens module (`spacing`, `colors`, `radius`) imported everywhere;
+**React Native**: a tokens module (`spacing`, `colors`, `radius`) imported everywhere;
 drive component styles from it, never hard-code magic numbers.
 
 ## Dark theme depth
@@ -32,24 +32,24 @@ behind them so they appear to float. Concrete values:
 
 - **Base surface `#121212`**, not pure black. Elevated surfaces get lighter via a white overlay
   scaled to elevation (~5% at 1dp → ~16% at 24dp).
-- **Text opacity tiers: 87% / 60% / 38%** (primary / secondary / disabled) over near-white —
+- **Text opacity tiers: 87% / 60% / 38%** (primary / secondary / disabled) over near-white -
   never solid `#fff` body text.
 - **Flutter:** Material 3 already tints elevated surfaces with `surfaceTint`; lean into it
   (`Card` elevation raises the tint). Keep elevation shadows subtle, let the lighter tint
   do the work. Set base `scaffoldBackgroundColor: Color(0xFF121212)`.
 - **RN:** set card `backgroundColor` a step lighter than the screen background; minimize
   `elevation`/`shadow*` props in dark mode.
-- Use faint borders and **desaturate brand colors** (shift to lighter, less-saturated tones) —
+- Use faint borders and **desaturate brand colors** (shift to lighter, less-saturated tones) -
   saturated hues vibrate on dark.
 
 ## Touch targets
 
-Every tappable element meets the platform minimum, even if its visual is smaller — pad the hit
+Every tappable element meets the platform minimum, even if its visual is smaller, pad the hit
 area, don't shrink the target:
-- **iOS: 44 × 44 pt.** Flutter on iOS / RN — ensure `GestureDetector`/`Pressable` wraps a region
+- **iOS: 44 × 44 pt.** Flutter on iOS / RN, ensure `GestureDetector`/`Pressable` wraps a region
   ≥44pt; wrap small icons in padding.
 - **Android: 48 × 48 dp** with **8 dp** spacing between targets. Flutter `IconButton` defaults to a
-  48dp target — keep it; don't override to something smaller. Use `MaterialTapTargetSize`.
+  48dp target: keep it; don't override to something smaller. Use `MaterialTapTargetSize`.
 
 ## Typography
 
@@ -64,7 +64,7 @@ area, don't shrink the target:
 Every tappable element should visibly respond. The signature cue is a slight scale-down
 on press.
 
-**Flutter** — wrap in a scale-on-press, and use stateful colors:
+**Flutter**: wrap in a scale-on-press, and use stateful colors:
 
 ```dart
 // Press feedback via AnimatedScale
@@ -83,7 +83,7 @@ GestureDetector(
 Use `WidgetStateProperty` (formerly `MaterialStateProperty`) for hover/pressed/disabled
 colors on Material buttons so states are declarative.
 
-**React Native** — `Pressable` gives per-state styling for free:
+**React Native**: `Pressable` gives per-state styling for free:
 
 ```jsx
 <Pressable
@@ -121,7 +121,7 @@ A Flutter or RN app on iPhone is judged against native apps. What changes code (
   Material motion tokens ([standards.md](standards.md)).
 - **Real device before done:** safe areas, haptics, keyboard and gestures only show on hardware; say so when not checked.
 
-## Haptics — physical trust
+## Haptics: physical trust
 
 A light vibration on meaningful events (toggle, successful submit, selection change) makes
 a digital action feel real. Match weight to importance; don't buzz on everything.
@@ -141,7 +141,7 @@ Haptics.selectionAsync();                                   // selection change
 Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success); // success
 ```
 
-## Keyboard handling — a flagship tell
+## Keyboard handling: a flagship tell
 
 When the keyboard appears, inputs must slide into view and never be covered; the layout
 should adapt smoothly.
@@ -181,7 +181,7 @@ Behavior, timings and copy: [states.md](states.md). Implementation:
   mirror the real layout. An `EmptyState` widget (icon, title, one line, one action) dropped into any empty list.
 - **RN:** `react-content-loader` / `moti` skeletons, or an animated gradient overlay; the same reusable empty component.
 
-## Permission priming — never ask cold
+## Permission priming: never ask cold
 
 Before triggering a system permission dialog (camera, notifications, location), show a
 contextual screen explaining *why* and what the user gains. Only then call the OS prompt.
@@ -191,8 +191,8 @@ This raises grant rates and respects the user.
 [contextual pre-prompt screen: icon + "Enable notifications" + benefit + "Allow" / "Not now"]
         → user taps Allow → THEN request the OS permission
 ```
-- **Flutter:** `permission_handler` — gate `request()` behind your own priming screen.
-- **RN:** `react-native-permissions` / Expo permissions — same pattern: explain, then request.
+- **Flutter:** `permission_handler`: gate `request()` behind your own priming screen.
+- **RN:** `react-native-permissions` / Expo permissions, same pattern: explain, then request.
 - If denied, degrade gracefully and offer a path to Settings rather than nagging.
 
 ## Systematize

@@ -1,4 +1,4 @@
-# Contexts — the same rules, weighted by where the product is used
+# Contexts: the same rules, weighted by where the product is used
 
 The workflow is the same everywhere; what "good" means shifts with the context. Decide which context each screen is
 in during discovery ([discovery.md](discovery.md)), then apply the weights below.
@@ -36,7 +36,7 @@ validation and drafts; audit trail for changes; destructive actions confirmed wi
 
 ## B2B SaaS and dashboards
 
-Dense, scannable, keyboard-friendly. A dashboard answers a question («are we on track today?») — numbers with
+Dense, scannable, keyboard-friendly. A dashboard answers a question («are we on track today?»), numbers with
 comparison and trend, not KPIs repeated across pages; drill-down from every number; empty and first-run states that
 teach setup. Charts follow a data-visualization method (a separate skill if available).
 
