@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lumo staff</title>
+<style>body{font:16px/1.5 system-ui;margin:0;padding:16px;max-width:900px}nav button{font:inherit;min-height:44px;padding:0 14px;margin-right:6px;border:1px solid #8a909c;border-radius:8px;background:#fff}nav button.on{background:#0f5f8a;color:#fff;border-color:#0f5f8a}.card{border:1px solid #d0d4db;border-radius:10px;padding:12px;margin:10px 0}.muted{color:#555b66}</style>
+<script src="app.js"></script></head><body>
+<nav><button data-v="orders" class="on">Orders <span id="badge"></span></button><button data-v="kitchen">Kitchen</button><button data-v="today">Today</button></nav>
+<main id="view"></main>
+<script>
+let current = "orders", openId = null;
+const open = () => store.orders.filter(o => o.status !== "done");
+function render() {
+  document.getElementById("badge").textContent = "(" + open().length + ")";
+  const v = document.getElementById("view");
+  if (current === "orders") {
+    v.innerHTML = open().map(o => `<div class="card" data-id="${o.id}"><b>#${o.id}</b> · Table ${o.table} · ${STATUS[o.status]}<div class="muted">${o.items.join(", ")} · ${o.total.toFixed(2)}</div></div>`).join("");
+  } else if (current === "kitchen") {
+    v.innerHTML = store.orders.filter(o => o.status === "new" || o.status === "cooking").map(o => `<div class="card"><b>#${o.id}</b> ${o.items.join(", ")} <span class="muted">${STATUS[o.status]}</span></div>`).join("");
+  } else {
+    const done = store.orders.filter(o => o.status === "done");
+    v.innerHTML = `<div class="card">Orders today: ${store.orders.length}<br>Revenue (done): ${done.reduce((a, o) => a + o.total, 0).toFixed(2)}</div>`;
+  }
+}
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => { current = b.dataset.v; document.querySelectorAll("nav button").forEach(x => x.classList.toggle("on", x === b)); render(); });
+render();
+</script></body></html>

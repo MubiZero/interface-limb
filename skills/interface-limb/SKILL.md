@@ -52,6 +52,7 @@ thing. This skill is the workflow that prevents both.
 | A quality word with no goal: "premium", "modern", "cleaner", "nicer" | Interrogate first (what must it achieve, for whom, a real reference), never a restyle by reflex | |
 | "Review this", "is it ready", "what do you think" | Critique, in a fresh context | Build |
 | "Do we have a design system", "unify", "audit the UI" | Analyze (system and junk), then Decide | |
+| A flow, or a screen that shows or changes what other screens, people or systems also see; "sometimes it does the wrong thing" | Map the living system before Design; ripple and world tests in Verify | |
 | One-way door: money, data deletion, permissions, a promise to users | everything, plus a decision record and an explicit yes | |
 
 When the owner iterates with you and has said not to rebuild or screenshot until they say "done", their rule wins:
@@ -71,21 +72,26 @@ Read the file of each mode you enter before acting on it; the lines here are rem
    comments and mocks; dates decide conflicts); the junk catalog (stale docs, harmful comments, dead code, duplicates,
    leftover mocks); build on the canonical twin, report junk in a cleanup list, delete nothing in passing; is the
    request itself wrong?
-3. **Decide** ([decide.md](modes/decide.md)): size by reversibility (L0 to L3); options including "do nothing" with a
+3. **Map** ([system.md](modes/system.md)): the objects and their lives (states, moves, who or what makes them);
+   the ripple of each action (counts, other screens and roles, messages, reports, history); other people and
+   systems changing the same thing; time and the world (deadlines, offline, interruptions, coming back); live data
+   never moves a target under a finger; one object looks and is named the same everywhere.
+4. **Decide** ([decide.md](modes/decide.md)): size by reversibility (L0 to L3); options including "do nothing" with a
    recommendation; the four risks in plain words; novelty budget; pushback protocol; "do not build this"; decision
    records.
-4. **Design:** system first ([design-system.md](references/design-system.md)); direction scaled to the surface
+5. **Design:** system first ([design-system.md](references/design-system.md)); direction scaled to the surface
    ([direction.md](references/direction.md)): a till, an admin table or a settings page gets a three-line card and no
    invented signature, a landing page gets the full card; restructures are mocked in the product's tokens and approved
    one area at a time ([redesign.md](references/redesign.md), [prototype.md](references/prototype.md)).
-5. **Build:** only from tokens, components, patterns and the behavior layer; a missing piece goes into the system, not
+6. **Build:** only from tokens, components, patterns and the behavior layer; a missing piece goes into the system, not
    the screen; hard interactive parts from a specialist library ([libraries.md](references/libraries.md)). Build what
    was asked: no extra features, abstractions or flexibility nobody requested.
-6. **Verify:** deterministic checks first (`scripts/ds_audit.sh`, `scripts/dead_buttons.js`, contrast pairs), then
+7. **Verify:** deterministic checks first (`scripts/ds_audit.sh`, `scripts/dead_buttons.js`, contrast pairs), then
    render every supported width and both themes with real and empty data and press every control
-   ([review-by-eye.md](references/review-by-eye.md), `scripts/shoot_widths.sh`). One batched fix round, then stop and
+   ([review-by-eye.md](references/review-by-eye.md), `scripts/shoot_widths.sh`); do each main action and look at
+   every place it should reach. One batched fix round, then stop and
    report what remains and what was not checked.
-7. **Critique** ([critique.md](modes/critique.md)): a fresh critic that never sees the author's reasoning; S0 to S3;
+8. **Critique** ([critique.md](modes/critique.md)): a fresh critic that never sees the author's reasoning; S0 to S3;
    any S0 or S1 means NOT DONE; every finding with an observation anyone can repeat; positions change only with new
    evidence. Judge against the declared scope and stage (README, brief): a feature the screen never offers is a
    scope question, not a blocker; a control the screen shows that does nothing, or loses data, is a defect at any

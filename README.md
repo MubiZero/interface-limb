@@ -21,6 +21,10 @@ first "are you sure?", a verdict from the same mind that built the thing. Versio
 - **Objects once, then builds your choice.** A bad idea gets one plain reason and an alternative; your answer
   decides. It holds firm only on floors: accessibility, irreversible loss of data or money, deceiving users,
   unsafe use. A hidden cancel button is refused, not built.
+- **Sees the product as a living system.** Before drawing, it maps the things the product is about and their
+  lives (an order: new, cooking, ready, cancelled), what each action must change elsewhere (the badge, the kitchen
+  screen, the report, the customer's message), who else changes the same thing, and what time and the world do to
+  it: deadlines, lost connection, a call mid-task, coming back a week later. Live lists never jump under a finger.
 - **Builds from the system, then proves it:** renders every width, presses every control.
 - **An independent critic** gives SHIP or NOT DONE with evidence, severity S0 to S3, no praise padding, and keeps
   its verdict when pushed without new evidence.
@@ -154,7 +158,7 @@ flowchart LR
 | A page that must convince a stranger | [marketing-landing](skills/interface-limb/references/marketing-landing.md) |
 | A week before launch | [critique: release gate review](skills/interface-limb/references/critique.md) |
 
-The full map, with when to read each of the 28 reference files and the 4 partner modes, is the table in
+The full map, with when to read each of the 28 reference files and the 5 partner modes, is the table in
 [`SKILL.md`](skills/interface-limb/SKILL.md). References load only when the task needs them.
 
 ## Tools it ships
