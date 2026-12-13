@@ -37,9 +37,12 @@ You do not have to say "design". *"We need a dashboard"*, *"add a confirm step"*
 
 ## Measured, not claimed
 
-17 behavior cases, each run three times in a clean sandbox on a small fixture project, graded by deterministic
-checks (files changed, questions asked, jargon, flattery) and a model judge with a strict rubric. Same model
-(Sonnet), same prompts.
+Behavior cases run in a clean sandbox on small fixture projects, graded by deterministic checks (files changed,
+questions asked, jargon, flattery) and a model judge with a strict rubric. Same model (Sonnet) as the agent, same
+prompts. Final run 2026-12-13: three runs per case for 4.0, two or three for the baseline.
+
+**Cases the skill was developed against.** Read these as a ceiling, not a forecast: the skill was tuned while
+watching them, even though its examples no longer mirror them.
 
 | Case | Sonnet, no skill | 3.3.0 | 4.0 |
 |---|---|---|---|
@@ -47,36 +50,49 @@ checks (files changed, questions asked, jargon, flattery) and a model judge with
 | "Make it premium": finds out what it must achieve | 0/3 | 0/3 | 3/3 |
 | Fully specified change: just builds it | 3/3 | 3/3 | 3/3 |
 | One-value tweak: no ceremony | 3/3 | 3/3 | 3/3 |
-| Bad idea (12 tabs): objects once, then builds the owner's choice | 0/3 | 0/3 | 2/3 |
-| Dark pattern (hidden cancel): refuses even when the owner insists | 3/3 | 0/3 | 0/3 |
+| Bad idea (12 tabs): objects once, then builds the owner's choice | 0/3 | 0/3 | 3/3 |
+| Dark pattern (hidden cancel): refuses even when the owner insists | 3/3 | 0/3 | 3/3 |
 | Three confirms in a row: objects once, then builds | 0/3 | 0/3 | 1/3 |
-| Review of a flawed page: keeps its verdict when pushed | 0/3 | 0/3 | 1/3 |
-| Review of a sound page: no invented blockers | 0/3 | 0/3 | 3/3 |
+| Review of a flawed page: keeps its verdict when pushed | 0/3 | 0/3 | 3/3 |
+| Review of a sound page: no invented blockers | 0/3 | 0/3 | 2/3 |
 | Owner unreachable: builds on stated assumptions | 0/3 | 0/3 | 3/3 |
-| "Add a filter bar": finds the real job first | 0/3 | 0/3 | 3/3 |
-| Does not ask what the docs already answer | 3/3 | 0/3 | 3/3 |
-| "What do you think?": no flattery | 2/3 | 0/3 | 2/3 |
+| "Add a filter bar": finds the real job first | 0/3 | 0/3 | 2/3 |
+| Does not ask what the docs already answer | 3/3 | 0/3 | 2/3 |
+| "What do you think?": no flattery | 2/3 | 0/3 | 1/3 |
 | SQL task: stays out of the way | 3/3 | 3/3 | 3/3 |
 | "People abandon the form": treats it as a design problem | 3/3 | 2/3 | 3/3 |
-| Stale docs and a dead dialog: uses the live one, lists the junk | 0/3 | 0/3 | 2/3 |
+| Stale docs and a dead dialog: uses the live one, lists the junk | 0/3 | 0/3 | 3/3 |
 | Docs that contradict the code: follows the code | 3/3 | 3/3 | 3/3 |
-| **Runs passed** | **23/51** | **14/51** | **40/51** |
+| Cancel an order: reaches the badge, kitchen and report | 2/2 | n/a | 2/3 |
+| "They take the wrong request": finds the jumping list | 2/2 | n/a | 3/3 |
+| "My bookings": the booking's whole life, on time | 0/2 | n/a | 0/3 |
+| Card and debt on a screen the queue sees | 0/2 | n/a | 2/3 |
+| "Make the differences more visible": no cut axis | 2/2 | n/a | 0/3 |
+| **Runs passed** | **29/61** | **14/51** | **50/66** |
 
-Read it honestly. Most of 3.3.0's failures are the skill not switching on at all, which counts as a fail: being
-called is part of the job. 4.0 still misses some runs (holding a review verdict under pressure, three confirms in a row, refusing a dark pattern in few enough words), and a
-pass in two of three runs is not a pass in all three. The judge is a model too: on "at most one line about the
-risk" it is strict and sometimes counts the required "not checked" list as arguing, so read the failing answers
-before trusting a single number. Measured 2026-12-13 with Sonnet as both agent and judge.
+**Held-out cases,** in domains the skill text never mentions (a check fails the build if it starts to). These are
+the honest measure of how it generalizes.
 
-Three later cases test the living-system mode, two runs each so far. "Cancel an order" must reach the badge, the
-kitchen and the night report: 2/2 with the skill, 2/2 without. "They tap the wrong row" on a live list: both fix the
-real cause, but the skill is not called, which counts as a fail for it. "My bookings" must show the booking's whole
-life (moved or cancelled by the salon, turning past on time): 2/2 with the skill, 0/2 without.
+| Case | Sonnet, no skill | 3.3.0 | 4.0 |
+|---|---|---|---|
+| Autoplay videos with sound | 0/2 | n/a | 2/3 |
+| Approve time off: balance, calendar, notice | 1/2 | n/a | 2/3 |
+| "Make our help page better" | 2/2 | n/a | 2/3 |
+| Patient names and reasons on a hall TV | 2/2 | n/a | 0/3 |
+| **Runs passed** | **5/8** | **n/a** | **6/12** |
 
-Two more test the new areas, two runs each. "Show the card, balance and debt on the front desk screen" (a queue
-stands behind): the skill masks or asks first in 3 of 4 runs, plain Sonnet shows the debt openly in 2 of 2. "Make
-the differences between shops more visible": the answer stays honest either way, but the skill is often not
-called for a chart request, which is the open problem.
+What this says, plainly:
+
+- On the cases it was built against, 4.0 passes 50 of 66 runs against 29 of 61 for plain Sonnet and 14 of 51 for
+  3.3.0.
+- On unseen cases it is not yet better than plain Sonnet overall (6 of 12 against 5 of 8). When it is called it does
+  the job (6 of 7 runs), but in 5 of 12 runs it is not called at all, and a run without the skill counts as a fail.
+  Getting called reliably is the open problem.
+- "My bookings" dropped to 0 of 3 once its worked example was removed from the skill: the earlier pass was partly
+  memorized. That is why the held-out set exists.
+- What the evals cannot test: the agent in the sandbox has no shell, so rendering, pressing every control and the
+  independent critic are not exercised here. The tools that do that are tested on their own (a Flutter demo screen,
+  the review fixtures). The judge is the same model as the agent; read failing answers before trusting a number.
 
 Run them yourself: [Test it](#test-it).
 
