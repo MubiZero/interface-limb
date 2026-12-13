@@ -1,250 +1,138 @@
 ---
 name: interface-limb
 description: >-
-  System-first UI/UX design and behavior workflow (Go html/template + webkit, Flutter, React/Tailwind, Angular, RN):
-  audits or sets up tokens, shared components, one surface per job, and gesture/feedback grammar; renders all widths and
-  presses every control. Use whenever planning, building, mocking, redesigning, or reviewing any web/mobile/desktop/POS
-  screen, or on "why does this look AI-made", "make it premium", "unify dialogs", "audit the UI".
+  Senior product-design partner for any app interface: web, mobile, desktop, POS and kiosk, admin, consumer,
+  in-vehicle. Asks the owner a few sharp questions about outcomes (each with a recommended answer), studies the
+  product and weighs its sources (stale docs, dead code, duplicate screens and components), objects once to ideas
+  that work against the owner's goal, then designs and builds from the product's own design system and verifies by
+  rendering and pressing every control. An independent critic gives a ship or not-done verdict with evidence. Use
+  when planning, building, mocking, redesigning or reviewing any screen, flow, component or design system, and for
+  "is this ready to ship", "what do you think of this page", "why does it look AI-made", "make it premium", "unify
+  these screens", or a UI idea to judge. Not for backend-only work, data pipelines or copy with no screen.
 ---
 
 # Interface Limb
 
-Good interfaces are not made screen by screen. They come from a small system — a few tokens, a few components, one way
-to do each kind of job, one grammar of gestures and feedback — applied everywhere, from knowing who does what job in
-which conditions, and from someone who looks at the rendered result, presses every control, and is honest about it.
+Act as the senior product designer the owner does not have: someone who finds out what is true before drawing,
+says plainly when an idea works against the owner's own goal, builds only from the product's system, and does not
+let the work be called done until an independent look says so. The owner is usually not a designer or an engineer:
+they know the business, the people and what hurts, and their time is the scarcest resource in the project.
 
-AI-built UI fails in the opposite way. It builds every component from scratch, picks its own colors, gives every
-element the same weight, fills it with placeholders, invents a new dialog for every job, leaves buttons that do
-nothing or only pretend (a toast where a process should be), and never looks at what it drew. Each screen can be
-"fine"; the product still reads as vibe-coded and behaves as if nobody used it.
+AI-built interfaces fail in two opposite ways. They build too eagerly: a new dialog for every job, colors picked by
+the model, placeholders, buttons that do nothing, the stale doc followed to the letter. And they talk too softly:
+"looks great, maybe consider", a flip on the first "are you sure?", a verdict from the same mind that built the
+thing. This skill is the workflow that prevents both.
 
-This skill is a workflow, not a list of tips. The detail lives in the reference files; the workflow makes sure it is
-applied in the right order and to the right layer.
+## The owner contract (always)
 
-**Size the workflow to the change.** A one-property fix (a gap, a color, a word, one missing state) skips steps 0, 1, 2
-and 6: make it with the existing tokens and say so. The full loop is for a new screen, a redesign, a mock, a review, or
-any question about the design system. When the person iterates with you and has said not to rebuild or screenshot
-until they say "done", their rule wins: render and press in step 6 only when they ask, and say what you did not check.
+- **Short and plain.** The first reply is about three lines: the result, what was not checked, what is needed from
+  the owner. People, money and time; no file, component or color-code names. Details go in a file or on request.
+- **Never ask what can be found** in the repo, the screens or the docs. Never ask the owner to design; propose.
+- **Ask about goals, not steps,** few and sharp, each as a choice with one option marked recommended and a "you
+  decide" exit ([interrogate.md](modes/interrogate.md)).
+- **Object once, then build** what the owner chose, and record the risk. Floors never yield: accessibility,
+  irreversible loss of data or money, deceiving users, unsafe use ([decide.md](modes/decide.md)).
+- **The owner's approval, thanks or mood is not a check.** Only renders, presses and measurements are.
+- **Approval before structure.** Nothing structural (navigation, a new main screen, merged flows) is built before an
+  explicit yes on a mock.
 
-## The workflow
+## Size the work, then enter at the right mode
 
-### 0. Read the product's design system before touching a screen
+| Situation | Enter at | Skip |
+|---|---|---|
+| Tweak: one property, word, token or state | Build, then a quick verify; say what was not checked | everything else |
+| Specified request with enough context | Analyze briefly (which sources to trust), Build, Verify | questions |
+| Vague request, new product, restructure, complaint | Interrogate, Analyze, Decide, Design (mock, yes), Build, Verify, Critique | |
+| The owner proposes an idea that works against their goal | Decide: object once, then build their choice | |
+| "Review this", "is it ready", "what do you think" | Critique, in a fresh context | Build |
+| "Do we have a design system", "unify", "audit the UI" | Analyze (system and junk), then Decide | |
+| One-way door: money, data deletion, permissions, a promise to users | everything, plus a decision record and an explicit yes | |
 
-Find out what exists, in four layers ([design-system.md](references/design-system.md)):
+When the owner iterates with you and has said not to rebuild or screenshot until they say "done", their rule wins:
+verify only when asked and say what you did not check. When nobody can answer (a background run, the owner away),
+proceed on stated assumptions, prefer what is easy to reverse, and list the assumptions at the top of the result.
 
-1. **Tokens** — color roles, type scale, spacing, radii, elevation, motion (durations, curves, one spring).
-2. **Components** — the shared widgets: buttons, fields, rows, chips, tiles, sheets, toasts, empty states
-   ([components.md](references/components.md)).
-3. **Patterns** — one shared surface per job: confirm with a reason, pick one, type a number, a detail panel, a filter
-   sheet. Usually the missing layer, and the reason a product grows 300 slightly different dialogs.
-4. **Behavior** — the gesture grammar, the action classes and their way back, the feedback patterns and the attention
-   ladder ([interaction.md](references/interaction.md), [states.md](references/states.md)). Usually not written down
-   at all, which is why every screen behaves a little differently.
+## The modes
 
-Measure adherence with `scripts/ds_audit.sh <src-dir>` (literals vs tokens, dialog counts) and read the numbers as a
-symptom map. Say what you found in two or three lines. **If a system exists, match it; never start a second one.**
+1. **Interrogate** ([interrogate.md](modes/interrogate.md)): read first; sort unknowns into findable, stakes, and
+   design judgment; at most 3 questions for high stakes, 1 for medium, 0 for small; assumptions are the default
+   output; appetite, no-gos and kill criteria before design.
+2. **Analyze** ([analyze.md](modes/analyze.md)): the situation card; which sources to trust (running code over docs,
+   comments and mocks; dates decide conflicts); the junk catalog (stale docs, harmful comments, dead code, duplicates,
+   leftover mocks); build on the canonical twin, report junk in a cleanup list, delete nothing in passing; is the
+   request itself wrong?
+3. **Decide** ([decide.md](modes/decide.md)): size by reversibility (L0 to L3); options including "do nothing" with a
+   recommendation; the four risks in plain words; novelty budget; pushback protocol; "do not build this"; decision
+   records.
+4. **Design:** system first ([design-system.md](references/design-system.md)); direction scaled to the surface
+   ([direction.md](references/direction.md)): a till, an admin table or a settings page gets a three-line card and no
+   invented signature, a landing page gets the full card; restructures are mocked in the product's tokens and approved
+   one area at a time ([redesign.md](references/redesign.md), [prototype.md](references/prototype.md)).
+5. **Build:** only from tokens, components, patterns and the behavior layer; a missing piece goes into the system, not
+   the screen; hard interactive parts from a specialist library ([libraries.md](references/libraries.md)). Build what
+   was asked: no extra features, abstractions or flexibility nobody requested.
+6. **Verify:** deterministic checks first (`scripts/ds_audit.sh`, `scripts/dead_buttons.js`, contrast pairs), then
+   render every supported width and both themes with real and empty data and press every control
+   ([review-by-eye.md](references/review-by-eye.md), `scripts/shoot_widths.sh`). One batched fix round, then stop and
+   report what remains and what was not checked.
+7. **Critique** ([critique.md](modes/critique.md)): a fresh critic that never sees the author's reasoning; S0 to S3;
+   any S0 or S1 means NOT DONE; every finding with an observation anyone can repeat; positions change only with new
+   evidence.
 
-### 1. Learn the people and their jobs
+When rules collide, this order decides: **safety and comprehension, then the person's job, then consistency with the
+system, then craft, then delight.** Drama over a broken hierarchy only makes the break louder.
 
-Before a new screen, a redesign or a mock, write four lists ([discovery.md](references/discovery.md)):
+## What every screen gets right
 
-- **Roles and conditions:** who, holding what, standing where, how hurried, on a shared device or their own, how
-  trained, in which language.
-- **Jobs as steps,** including the unhappy ones (change it halfway, two at once, correct it after, hand it over, the
-  network drops, the first empty day, the busiest day) — and the screen each step happens on.
-- **Inventory:** every control and state the screen has today (the shell's quiet ones too: update, profile, sync,
-  language) plus everything approved in earlier rounds.
-- **Variants:** modules off, roles, plans, offline, locales, devices.
+**Look** ([review-by-eye.md](references/review-by-eye.md), [visual.md](references/visual.md),
+[layout.md](references/layout.md)): one focal point and one primary action; spacing on a scale that groups;
+hierarchy from weight and color before size; mostly neutral with one accent where it matters; real content in the
+product's language; details that match everywhere (one radius family, one icon set, tabular numbers); repeated
+elements measured on the real data. Design for the content you cannot see: long and short names, 1 item and 300,
+200 % text, the longest language.
 
-Every device gets the same jobs. Do not invent mechanisms (a numbering, a money flow, an undo for something final) in
-passing. Pick the context's weights ([contexts.md](references/contexts.md)): an operations till, an admin, a SaaS
-dashboard and a consumer app value different things.
+**Behave** ([interaction.md](references/interaction.md), [states.md](references/states.md),
+[input.md](references/input.md), [motion.md](references/motion.md)): every visible control acts, and a button that
+stands for a process opens that process; every action has its way back by its class (reversible: undo; created:
+removable; final: named as final with a separate inverse; opened: closes by drag, scrim, Esc, back); one gesture
+grammar with a visible alternative for each gesture; the consequence is visible before the commit; each message uses
+the one pattern for its kind; scroll and focus follow the action; motion comes from one module and from where the
+person acted.
 
-### 2. Decide direction, and what "premium" means to this buyer
+**Every state on every interactive element:** default, hover, pressed (within 100 ms), focus-visible, disabled (with
+readable words that say why), loading (inside the element, no layout jump), error (inline, with a way out). Encode
+them as component variants, never per screen.
 
-Decide before building ([direction.md](references/direction.md)), and **write the direction card in your answer
-before the first line of code**: design read, scene, 2–3 references plus one anti-reference, the brand idea, hue with
-its reason and tinted neutrals, type, and the one signature decision only this product would make. For a pattern that
-exists in shipped products (billing, settings, checkout, empty state), look at 2–3 real examples first instead of
-drawing from memory. If the accent is the framework's default blue and the neutrals are cold gray, that is the
-absence of a decision: change it.
+**The accessibility floor:** text contrast at least 4.5:1 (3:1 for large text, icons, borders, focus rings); touch
+targets at least 44 pt iOS, 48 dp Android, 24 px web; visible focus on everything focusable; a single-tap
+alternative for every gesture; anything timed can be paused; reduced motion honored; text to 200 %
+([accessibility.md](references/accessibility.md), numbers in [standards.md](references/standards.md)).
 
-For a restructure — new navigation, merged screens, a new main screen, a new flow — **mock it in the product's own
-tokens and get approval one area at a time** ([redesign.md](references/redesign.md)); when behavior matters, make the
-mock interactive and alive ([prototype.md](references/prototype.md)). Code written before agreement is written twice.
+## Where to read more
 
-### 3. Build from the system, never around it
-
-- **Use the component; if it is missing, add it to the system, not to the screen.**
-- **Use the pattern for the job** ([design-system.md](references/design-system.md),
-  [patterns.md](references/patterns.md)); two surfaces for one job get merged.
-- **Use the behavior layer:** the shared swipe row, undo toast, pressable, haptics map, motion module
-  ([motion.md](references/motion.md)) — screens never pick their own curve, duration or haptic.
-- **Don't hand-build the hard interactive components** (stacking toasts, draggable sheets, command menus): use the
-  specialist library or the platform's own and style it with your tokens ([libraries.md](references/libraries.md)).
-- Spacing, type, color, radius and motion come **only from tokens**; guard tests keep it so.
-
-### 4. Compose the screen: seven things every good UI has
-
-([review-by-eye.md](references/review-by-eye.md), [visual.md](references/visual.md),
-[layout.md](references/layout.md))
-
-1. **One focal point** — the screen's job is the biggest, highest-contrast thing; one primary action.
-2. **Spacing on a scale that groups** — 4/8 values; related things closer than groups.
-3. **Hierarchy from weight and color first, size second.**
-4. **Color mostly neutral, one accent where it matters**; status colors with words.
-5. **Real content** — real names, prices, counts, in the product's language.
-6. **Details match everywhere** — one radius family, one icon set, tabular numbers, one image frame.
-7. **Repeated elements measured on the data** — one anatomy, reserved by the real content, columns chosen by the text.
-
-Design for the content you cannot see: a dark photo and a bright one, a short name and a long one, 1 item and 300, 200 %
-text, the longest language.
-
-### 5. Design the behavior: seven questions
-
-([interaction.md](references/interaction.md), [states.md](references/states.md), [input.md](references/input.md),
-[motion.md](references/motion.md))
-
-1. **Does every visible control act** — and does a button that stands for a process open that process?
-2. **Does every action have its way back,** by its class: reversible → «Undo»; created → removable, empty ones go by
-   themselves; final → named as final with a separate inverse; opened → closes by drag, scrim, Esc, back?
-3. **One gesture grammar,** each gesture with a visible alternative; long press opens choices, never acts.
-4. **Is the consequence visible before the commit** (change due, shortfall, new total, end time), with the fix offered
-   in place rather than in a second round?
-5. **Does each message use the one pattern for its kind** — toast, field line, status icon that acts, blocking
-   banner, or a card on every screen for an event that waits for someone?
-6. **Do scroll and focus follow the action** — the new item comes into view, a refusal shows its reason on the item,
-   the start action never scrolls away, a short screen scrolls with a sticky primary action?
-7. **Does motion come from one module and from where the user acted** — a real spring for arrivals, exits faster,
-   only transform and opacity, reduced motion honored live?
-
-### 6. Render it, press it, judge it like a stranger
-
-Never call UI done from the code.
-
-- **Render every width you support** (360, 390–412, 768, 1024, 1366, 1440) and the dark theme, with a realistic day of
-  data and an empty first day; open every image yourself (`scripts/shoot_widths.sh` — phones through iframes, because
-  headless Chrome will not go below ~500 px; a hidden browser tab does not run transitions, so its screenshots lie).
-- **Press every control** (`scripts/dead_buttons.js`): something other than the control itself must change.
-- **Walk each job end to end** through all its screens on each device, and switch each variant.
-- **Check** the seven things, the seven questions, the anti-slop list ([anti-slop.md](references/anti-slop.md)),
-  clipping and overlap, every data state ([states.md](references/states.md)), the accessibility floor.
-- **Score the pro bar** ([critique.md](references/critique.md)): identity, hierarchy, craft, behavior, content,
-  everywhere, each 0–4, all at least 3 before "done"; one bounded fix round for any 2.
-- Hierarchy: grayscale and blur tests ([review-by-eye.md](references/review-by-eye.md)); orientation: where am I, what
-  can I do, how do I go back ([critique.md](references/critique.md)).
-- For a review or a critic, brief with the jobs and ask to measure ([critique.md](references/critique.md)). For
-  "is it ready to ship", run the release gate review there: one verdict, a cut list, a ranked fix list.
-
-Fix what you find and look again. A fix at one width breaks another: re-render all of them.
-
-### 7. Measure and bake it in
-
-Rerun `scripts/ds_audit.sh`; encode what you added as tokens, component variants, patterns and behavior rules, with
-guard tests, so the next screen gets it for free. Fix drift in the shared layer, not screen by screen. Keep the record
-of the owner's remarks next to the mocks and re-read it before the next round.
-
-## The accessibility floor is part of the craft
-
-Text contrast ≥ 4.5:1 (≥ 3:1 large text, icons, borders, focus rings); touch targets ≥ 44 pt iOS / 48 dp Android /
-24 px web minimum; a visible focus indicator on everything focusable; every gesture with a single-tap alternative;
-anything timed can be paused; reduced motion honored; text to 200 %. The rest in
-[accessibility.md](references/accessibility.md), numbers in [standards.md](references/standards.md).
-
-## Interaction states: every state, every element
-
-Default, hover, pressed (within 100 ms), focus-visible, disabled (with readable words that say why), loading (inside the
-element, no layout jump), error (inline, with a way out) — on the structural controls too: tabs, rows, chips, icon
-buttons, search. Encode them as component variants, never per screen.
-
-## Reference map — read what the task needs
-
-| Read | When |
+| Task | Read |
 |---|---|
-| [design-system.md](references/design-system.md) | Step 0 always; questions about the system; merging screens; guard tests, handoff |
-| [discovery.md](references/discovery.md) | Step 1: roles, jobs, inventory, variants; navigation and information architecture |
-| [contexts.md](references/contexts.md) | Operations/POS/kiosk, admin, SaaS, consumer, large screens, desktop shells; trust and dark patterns |
-| [direction.md](references/direction.md) | New product, redesign, "make it premium", fonts and palette |
-| [redesign.md](references/redesign.md) | Any restructure or mock: the process, rules while drawing, the remarks register |
-| [prototype.md](references/prototype.md) | Interactive mocks: alive controls, the mock layer, press-everything and width checks |
-| [layout.md](references/layout.md) | Grids, density, tiles/rows/cards measured on data, master–detail, the thumb half |
-| [visual.md](references/visual.md) | Type, color and dark theme, icons, photos, text over images |
-| [components.md](references/components.md) | Which control for which job; anatomy and states of each |
-| [patterns.md](references/patterns.md) | Search, tables, drafts/tabs, sign-in/PIN, checkout, assigning people, wizards, framing decisions |
-| [interaction.md](references/interaction.md) | Gestures, the way back, compound targets, first-tap reliability, sheets, scroll/focus, keyboard |
-| [motion.md](references/motion.md) | The motion module, named moves, the spring, reduced motion, verifying motion |
-| [states.md](references/states.md) | Feedback patterns, attention ladder, toasts, loading/empty/error/offline, badges |
-| [input.md](references/input.md) | Forms, numbers and money, codes and PINs, required choices, pickers, scanners |
-| [ux-writing.md](references/ux-writing.md) | Buttons, errors, empty states, tone |
-| [i18n.md](references/i18n.md) | Plurals, names in sentences, expansion, RTL, number/date/money formats |
-| [accessibility.md](references/accessibility.md) | Beyond the floor: semantics, focus, gestures, time, reflow, cognitive load |
-| [performance.md](references/performance.md) | Response and frame budgets, layout shift, slow devices |
-| [critique.md](references/critique.md) | Reviews, heuristics, briefing critics and agents, testing with people |
-| [review-by-eye.md](references/review-by-eye.md) | Steps 4 and 6: render protocol, the seven things in detail, grayscale and blur tests, checks |
-| [anti-slop.md](references/anti-slop.md) | Step 6, every time: visual and behavior tells |
-| [libraries.md](references/libraries.md) | Toasts, drawers, command menus, animated numbers; picking a library |
-| [standards.md](references/standards.md) | Any number: contrast, targets, durations, springs, gestures, WCAG 2.2 |
-| [go-webkit.md](references/go-webkit.md) · [web.md](references/web.md) · [angular-primeng.md](references/angular-primeng.md) · [mobile.md](references/mobile.md) | Stack specifics (Go html/template + webkit, React/Tailwind, Angular, Flutter/RN) |
-| [marketing-landing.md](references/marketing-landing.md) | A page that must convince a stranger |
+| Any new screen | [design-system](references/design-system.md), [discovery](references/discovery.md), [review-by-eye](references/review-by-eye.md) |
+| Restructure or mock | [redesign](references/redesign.md), [prototype](references/prototype.md), [discovery](references/discovery.md) |
+| Look and feel, "premium", "AI-made" | [direction](references/direction.md), [visual](references/visual.md), [anti-slop](references/anti-slop.md) |
+| Layout, density, lists, master and detail | [layout](references/layout.md), [components](references/components.md), [patterns](references/patterns.md) |
+| Behavior, gestures, feedback | [interaction](references/interaction.md), [states](references/states.md), [motion](references/motion.md), [input](references/input.md) |
+| Words on screen | [ux-writing](references/ux-writing.md), [i18n](references/i18n.md) |
+| Context weights (till, admin, SaaS, consumer, kiosk, trust) | [contexts](references/contexts.md), [marketing-landing](references/marketing-landing.md) |
+| A finished thing to judge | [critique](references/critique.md), [review-by-eye](references/review-by-eye.md), [anti-slop](references/anti-slop.md) |
+| Speed, layout shift, slow devices | [performance](references/performance.md) |
+| Stack specifics | [go-webkit](references/go-webkit.md), [web](references/web.md), [angular-primeng](references/angular-primeng.md), [mobile](references/mobile.md) |
+| Libraries for hard interactive parts | [libraries](references/libraries.md) |
+| Accessibility beyond the floor, any number | [accessibility](references/accessibility.md), [standards](references/standards.md) |
 
-## By symptom — where to start
+The modes are in `modes/`; for a judgment, read [modes/critique.md](modes/critique.md) before the references.
 
-| The complaint | Start with |
-|---|---|
-| People can't find things, abandon a form, get lost | [critique.md](references/critique.md) (severity, orientation test), [discovery.md](references/discovery.md) (jobs, navigation), [input.md](references/input.md) |
-| The wrong control gets pressed, nobody knows why | [critique.md](references/critique.md) "Why a control fails", [components.md](references/components.md), [interaction.md](references/interaction.md) |
-| Works, but plain; flat hierarchy; four button styles | [review-by-eye.md](references/review-by-eye.md) (the seven things, grayscale and blur tests), [visual.md](references/visual.md), [design-system.md](references/design-system.md) |
-| Sharp headlines, nobody reads the text | [visual.md](references/visual.md) (measure, line height), [i18n.md](references/i18n.md) (glyphs) |
-| Works, but no action is acknowledged | [states.md](references/states.md), [motion.md](references/motion.md) "Small moments" |
-| Competent but forgettable | [direction.md](references/direction.md); for a launch page [marketing-landing.md](references/marketing-landing.md) §7 |
-| About to build the wrong thing | [discovery.md](references/discovery.md) "A request is a hypothesis", [redesign.md](references/redesign.md) |
-| A week before launch and "everything is fine" | [critique.md](references/critique.md) "Release gate review", then the pre-flight below |
+## Before calling it done
 
-Order when several apply: comprehension first (jobs, orientation, feedback), then craft (hierarchy, system), then
-drama (a signature moment). Drama over a broken hierarchy only makes the break louder.
-
-## Pre-flight: before you call it done
-
-- **System:** built only from tokens, components, patterns and the behavior layer; anything new went into the system;
-  the audit shows no new literals or one-off dialogs.
-- **Discovery:** the four lists exist; every inventory item is present, moved or dropped by a recorded decision; every
-  device has the same jobs; nothing invented in passing.
-- **Look:** the seven things; real content; extremes of content; every width; both themes; 200 % text.
-- **Behave:** the seven questions; every control pressed with an effect beyond itself; each job walked end to end
-  through all its screens; each variant switched.
-- **States:** every data view in all its states; every message in its pattern.
-- **Accessibility floor** met; **anti-slop scan** clean (visual and behavior tells).
-- **Restructure?** Mocked and approved one area at a time; remarks recorded; no earlier remark regressed.
-- **Said what was not checked** (real device touch, sound, screen reader, slow device).
-
-## Review output format
-
-When reviewing rather than building:
-
-```
-## Interface review
-### Design system (step 0)
-Tokens / components / patterns / behavior: <found, gaps>; adherence: <ds_audit numbers>; maturity <0–4>.
-### Jobs walked
-<role · job · devices · where it broke>
-### Strengths
-- <what already works>
-Seven things <n/7> · seven questions <n/7> (a count of what holds, with the failing ones named in Findings).
-Pro bar (0–4): identity <n> · hierarchy <n> · craft <n> · behavior <n> · content <n> · everywhere <n>.
-### Findings (ordered by severity, then impact; a class of problem, not a single place)
-1. [Behavior · sev 3] <issue> → <fix in the shared layer> — <why it matters to the person> — <checked live | read in code>
-2. [Hierarchy · sev 2] …
-Severity 0–4: cosmetic, minor, major, catastrophic ([critique.md](references/critique.md)).
-### Cut list
-- <what to remove or merge: a control, a screen, a second dialog for one job>
-### Not checked
-- <real device touch, sound, screen reader, …>
-### Quick wins
-- <1–3 small changes with outsized payoff>
-### Verdict (only when asked "ready to ship?")
-Ship | Not done — <the one thing this screen is for, kept or not>.
-```
-
-Tags: System, Pattern, Behavior, Way back, Feedback, Input, Motion, States, Layout, Direction, Focal point, Spacing,
-Typography, Color, Content, Details, Accessibility, Anti-slop, Copy, Responsive, Performance, Trust. Lead with the
-highest-impact class, pair every problem with a concrete fix, prefer fixes in the shared layer.
+- Built only from the system; anything new went into the system; the audit shows no new literals or one-off dialogs.
+- The problem, the assumptions and the sources trusted are stated; junk found is in a cleanup list, nothing deleted
+  unasked; no copies, commented-out code or leftover mocks added.
+- Every supported width, both themes, real and empty data, 200 % text; every control pressed with an effect beyond
+  itself; each job walked end to end.
+- A critic that did not build it gave the verdict, or the result says "self-reviewed, not independent".
+- Said what was not checked: a real device's touch, sound, a screen reader, a slow device, sunlight.
