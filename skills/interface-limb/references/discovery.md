@@ -29,13 +29,13 @@ means), including the unhappy ones:
 - the main job (take an order and get paid; book an appointment; approve an expense);
 - changing it halfway; two at once (a call comes while an order is half built); cancelling; correcting after the fact
   (refund, edit, re-send);
-- handing over to someone else (to the kitchen, to a courier, to the next shift), and getting something back (the
-  courier returns with cash);
+- handing over to someone else (to a colleague, to the kitchen, to the next shift), and getting something back (a
+  signed form, an answer, a courier's cash);
 - the network drops; the printer is out of paper; the card reader does not answer;
 - the first day (empty data, nothing configured) and the busy day (hundreds of items).
 
-Then draw **where each step happens.** A step drawn on a screen where it does not happen (taking a courier's cash inside
-a new order) is a wrong screen however well drawn.
+Then draw **where each step happens.** A step drawn on a screen where it does not happen (approving a refund inside
+the new-sale screen) is a wrong screen however well drawn.
 
 ## The inventory of what exists today
 
@@ -105,3 +105,9 @@ job behind it (step 1), not for the mock.
 Four written lists before the first pixel: roles and conditions, jobs as steps (with the screen each step is on), the
 inventory (today + approved), the variants matrix. Give them to critics together with the screens
 ([critique.md](critique.md)).
+
+The lists are hypotheses until something confirms them. Tag every line with where it came from: **F** found in the
+product (code, data, screens), **I** inferred, **U** unknown, **A** assumed to move on
+([interrogate.md](../modes/interrogate.md)). An I or A line that would change the layout or the money is either a
+question to the owner (within the budget) or a named assumption in the reply. A list made of guesses, written in a
+confident voice, is worse than no list: it looks like research.

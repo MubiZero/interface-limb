@@ -27,7 +27,7 @@ reads as generic so you can make a better choice.
 
 - **Dead or fake controls.** A button that does nothing, a search field that is a picture of a field, a language switch
   that only lights itself up. Every control acts, or says honestly that its screen is not there yet.
-- **A toast instead of a process.** «Courier assigned» after one tap with no choice of courier; «Paid» with no payment
+- **A toast instead of a process.** «Reviewer assigned» after one tap with no choice of reviewer; «Paid» with no payment
   screen. A button that stands for a process opens the process.
 - **Undo on something final.** «Payment taken · Undo». Final actions are named and have a separate inverse (refund).
 - **Things that pile up with no way to remove them** (empty tabs, drafts, filters).
@@ -57,7 +57,11 @@ reads as generic so you can make a better choice.
 
 ## Layout / composition bans
 
-- **No nested cards.** A card inside a card is almost always wrong, flatten, or use spacing/dividers.
+The numbers in the bans below (2 zigzags, one eyebrow per three sections, 6rem, −0.04em, three families, the chroma
+range) are this skill's rules of thumb, not published standards. They mark where a second look starts; a reason
+written in the direction card overrides them. Contrast (WCAG 2.2) is the exception: it is a standard and a floor.
+
+- **No nested cards.** A card inside a card is almost always wrong: flatten it, or use spacing/dividers.
 - **No identical card grids.** Rows of same-size icon + heading + text cards. Vary size/role, or use
   a different component entirely.
 - **Long lists (>5 items) need a different component**: not a longer `<ul>`. Reach for a 2-column
@@ -94,7 +98,7 @@ reads as generic so you can make a better choice.
   interfaces, many languages, numbers).
 - **No icon set by reflex.** Pick one set whose stroke and corner match the type, use it at one size and weight
   everywhere, never mix sets, never hand-roll SVG icons, never use emoji as icons by default.
-- **Hero text ceiling ~6rem (96px).** Bigger reads as shouting. **Display tracking floor −0.04em** -
+- **Hero text ceiling ~6rem (96px).** Bigger reads as shouting. **Display tracking floor −0.04em:**
   tighter and letters touch.
 - **Never mix two fonts in one headline.** Emphasize with italic/bold of the *same* family. Pair on a
   contrast axis (serif + sans) or use one family across weights; max 3 families.

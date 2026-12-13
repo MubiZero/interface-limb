@@ -18,8 +18,8 @@ before showing.
 - **Every visible control does what the product will do**, or is honestly not there. A control whose screen is not
   drawn says so («Split bill: its own screen, not drawn in this mock»); a control that only lights itself up (a
   language switch that switches nothing, a search field that is a picture of a field) is worse than none.
-- **A process is a process:** «Assign courier» opens the list of couriers with availability, the assignment changes the
-  order and the courier; «Take cash» counts and asks a reason when short; a payment has its methods and its change.
+- **A process is a process:** «Book» opens the doctors with their free slots, the booking changes the patient's card and
+  the doctor's day; «Take cash» counts and asks a reason when short; a payment has its methods and its change.
 - **Objects persist across screens:** an order paid on the till appears in the orders list with its contents and
   payment, can be opened, moves through its states; a courier's cash grows when a cash delivery is done.
 - **Lists grow:** check them at 1, 3, 5 and 15 items at the narrowest width (tabs, lines, toasts, cards).

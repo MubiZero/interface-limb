@@ -42,7 +42,7 @@ in error or success states.
 
 ## Notifications and status lines
 
-Dry and factual, in one shape: «object: what happened» («Order 737: courier Karim, SMS sent»). No narration, no
+Dry and factual, in one shape: «object: what happened» («Invoice 737: sent to Acme, reminder in 7 days»). No narration, no
 metaphors, no exclamation, no em-dash stories. Say what the system did and what is pending («SMS will send when
 online»), not how it feels about it.
 

@@ -35,8 +35,8 @@ own file ([prototype.md](prototype.md)).
 - **An optional choice is a default, not a button.** An empty field with a quiet «not chosen, can be set later».
 - **A button that stands for a process opens that process** (pick a person from a list with their availability; count
   cash with a reason when short), never a toast that pretends it happened.
-- **Verb + object on every action button** («Assign courier», «Charge 142.00», «Hand to courier · change 9.00»), not a
-  noun («Courier»).
+- **Verb + object on every action button** («Assign reviewer», «Charge 142.00», «Send invoice to Acme»), not a
+  noun («Reviewer»).
 - **No confirm for what the input already completes** (a PIN, a full code, a pick-one list).
 - **Compact beats complete for in-flow choices:** size and add-ons inside an order line are a segmented row and a row of
   chips, not a card with a title and a hint.
