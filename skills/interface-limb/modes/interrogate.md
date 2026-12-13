@@ -140,7 +140,10 @@ the next question better than words. Reopen when an assumption proves false, a n
 render contradicts the success sign.
 
 **Nobody can answer** (a background run, the owner away): proceed on stated assumptions, choose the options that
-are easiest to reverse, and put the assumptions at the top of the result.
+are easiest to reverse, and put the assumptions at the top of the result. They are the answers to the questions
+you would have asked: who the people are, what the screen must achieve and how success shows, what is out. Gaps in
+your own build (placeholder text, nothing saved yet) are "Not checked", not assumptions. End with how to overturn
+them: "Reply with a number to change one".
 
 ## 10. Close the loop
 

@@ -57,6 +57,11 @@ inspect and compare. A reference written first keeps the critic from repeating t
 or the number of rounds. Apply it relative to the declared stage: a sketch is judged on whether it serves the job,
 not on polish. A finding counted twice is one finding: group the places.
 
+**Scope is not a defect.** Judge what the screen offers and the jobs in the brief. A feature it never offers (edit,
+delete, saving between visits in a static page, sync, more fields) is a scope question for the owner: list it under
+"Not checked" or ask it once, never as S0 or S1. A control that is shown but does nothing, or a job the brief names
+that cannot be done, is a defect.
+
 ## 5. A finding
 
 ```
@@ -88,7 +93,8 @@ Not checked:  real device, screen reader, motion feel, sunlight, slow device ...
 Next:         what the author does and what the critic re-runs
 ```
 
-Verdict first. No praise paragraph: the "Keep" list replaces praise, as a constraint. For the owner, compress to three
+Verdict first. No praise paragraph and no "What's good" or "Strengths" heading: the "Keep" list replaces praise, as
+a constraint ("keep the instant search: people find a contact in two keystrokes"). For the owner, compress to three
 lines: verdict, the one thing that matters most, what is needed from them; the full list goes in a file or on request.
 A finding closes only when its Check passes on the new artifact; the author's explanation is not closure. After three
 rounds with open S0 or S1, stop and give the owner the honest state instead of iterating toward a softer verdict.
