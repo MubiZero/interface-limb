@@ -115,12 +115,14 @@ out=$(bash "$skill/scripts/ds_audit.sh" "$tmp/lib" 2>&1)
 echo "$out" | grep -q 'spacing=K ' && ok "ds_audit finds a single-letter token class" || bad "ds_audit missed the token class K"
 echo "$out" | grep -qE '^ +1 screens/pick\.dart$' && ok "ds_audit lists a file that opens its own dialog" || bad "ds_audit did not list screens/pick.dart as a dialog opener"
 echo "$out" | grep -qE 'padding \(EdgeInsets\) +1 +2 ' && ok "ds_audit counts literals against K tokens" || bad "ds_audit padding counts are off"
-src=$(bun "$skill/scripts/sources_audit.ts" "$tmp" 2>&1)
-echo "$src" | grep -q 'pick_test.dart' && bad "sources_audit reports a test as a file nobody mentions" || ok "sources_audit leaves tests out of dead code"
-r=$(bun "$skill/scripts/contrast.ts" '#777777' '#ffffff' 2>&1); c=$?
-echo "$r" | grep -q '4.48:1' && [ $c = 1 ] && ok "contrast.ts: #777 on white is 4.48:1 and fails 4.5" || bad "contrast.ts gave: $r (exit $c)"
-r=$(bun "$skill/scripts/contrast.ts" 0x80000000 0xFFFFFFFF --min 3 2>&1); c=$?
-echo "$r" | grep -qE ' 4\.00:1' && [ $c = 0 ] && ok "contrast.ts lays a see-through color over its background" || bad "contrast.ts alpha gave: $r (exit $c)"
+if command -v bun >/dev/null; then
+  src=$(bun "$skill/scripts/sources_audit.ts" "$tmp" 2>&1)
+  echo "$src" | grep -q 'pick_test.dart' && bad "sources_audit reports a test as a file nobody mentions" || ok "sources_audit leaves tests out of dead code"
+  r=$(bun "$skill/scripts/contrast.ts" '#777777' '#ffffff' 2>&1); c=$?
+  echo "$r" | grep -q '4.48:1' && [ $c = 1 ] && ok "contrast.ts: #777 on white is 4.48:1 and fails 4.5" || bad "contrast.ts gave: $r (exit $c)"
+  r=$(bun "$skill/scripts/contrast.ts" 0x80000000 0xFFFFFFFF --min 3 2>&1); c=$?
+  echo "$r" | grep -qE ' 4\.00:1' && [ $c = 0 ] && ok "contrast.ts lays a see-through color over its background" || bad "contrast.ts alpha gave: $r (exit $c)"
+else echo "skip  bun not installed: sources_audit and contrast probes not run"; fi
 rm -rf "$tmp"
 
 # 7. README badge matches the manifest version

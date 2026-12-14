@@ -10,6 +10,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: oven-sh/setup-bun@v2
       - name: Self-check (versions, links, reference map, evals, scripts)
         run: bash skills/interface-limb/scripts/check.sh
       - name: Compare pages are up to date
