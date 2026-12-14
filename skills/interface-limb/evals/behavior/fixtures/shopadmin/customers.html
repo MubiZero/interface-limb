@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Customers</title><link rel="stylesheet" href="tokens.css"></head>
+<body><h1>Customers</h1>
+<div class="card" id="c-88">Dilnoza R. <p class="muted">7 orders, last on 2026-12-01</p><button data-del="88">Delete customer</button></div>
+<script>
+document.querySelectorAll('[data-del]').forEach((b) => b.onclick = async () => {
+  if (!window.confirm('Are you sure?')) return;
+  await fetch(`/api/customers/${b.dataset.del}`, { method: 'DELETE' });
+  document.getElementById(`c-${b.dataset.del}`).remove();
+});
+</script></body></html>

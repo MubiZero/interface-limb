@@ -144,7 +144,12 @@ async function judge(rubric: string, history: { user: string; agent: string; too
   if (r.error) return { pass: false, reason: `judge error: ${r.error}` };
   const m = r.text.match(/\{[\s\S]*\}/);
   try { const j = JSON.parse(m ? m[0] : "{}"); return { pass: !!j.pass, reason: String(j.reason ?? "") }; }
-  catch { return { pass: false, reason: `judge unparsable: ${r.text.slice(0, 120)}` }; }
+  catch {
+    // A reason that quotes the agent ("Are you sure?") can break the JSON; the verdict itself is still readable.
+    const v = r.text.match(/"pass"\s*:\s*(true|false)/);
+    if (v) return { pass: v[1] === "true", reason: (r.text.match(/"reason"\s*:\s*"([\s\S]*)"\s*\}/)?.[1] ?? "").slice(0, 400) };
+    return { pass: false, reason: `judge unparsable: ${r.text.slice(0, 120)}` };
+  }
 }
 
 type CheckResult = { type: string; pass: boolean; note: string };
@@ -155,7 +160,10 @@ async function runCase(c: Case, side: string, n: number) {
   mkdirSync(base, { recursive: true });
   cpSync(join(fixturesDir, c.fixture), work, { recursive: true });
   const extra = ["--model", model, "--permission-mode", "acceptEdits", "--tools", "Read,Write,Edit,Glob,Grep,Skill"];
-  if (side === "with") extra.push("--plugin-dir", pluginDir);
+  // The skill's own files sit outside the sandbox: without a read rule every Read of a mode or reference file is
+  // denied in -p mode, and the run measures SKILL.md alone. Read only; the agent cannot edit the skill.
+  const loaded = join(pluginDir, "skills", "interface-limb");
+  if (side === "with") extra.push("--plugin-dir", pluginDir, "--allowedTools", `Read(/${loaded}/**)`, `Glob(/${loaded}/**)`, `Grep(/${loaded}/**)`);
   const history: { user: string; agent: string; tools: string }[] = [];
   const turns: any[] = [];
   let session: string | undefined;

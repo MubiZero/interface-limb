@@ -53,9 +53,10 @@ no gallery usually means the components exist only by convention, and new code w
 
 ### The audit
 
-Run `scripts/ds_audit.sh <dir> [<dir>…]` from the skill folder (bash, no dependencies). It counts,
-per directory, literal values against token use and the number of dialog/sheet openings. Read it as
-ratios, and compare apps with each other:
+Run `scripts/ds_audit.sh <dir> [<dir>…]` from the skill folder (bash, no dependencies). It finds the
+token classes the code uses (single-letter ones too), lists the token files and leaves them out, then
+counts, per directory, literal values against token use, literal colors and sizes by file, and which
+files open dialogs or sheets themselves. Read it as ratios, and compare apps with each other:
 
 - **Literal share** = literals / (literals + token uses), per kind (padding, gaps, radii, durations,
   colors). As a rule of thumb (not a standard), under ~10 % is healthy; 20 %+ means the scale is missing values screens need, or the
@@ -68,6 +69,9 @@ ratios, and compare apps with each other:
 - **Button/style overrides** (`styleFrom`, inline `className` piles): missing component variants.
 - **Surface count** (dialogs + sheets + pages pushed): divide by distinct jobs (section 4). A ratio far
   above 1 means duplicate surfaces.
+- **Surface openers by file:** the kit's file should lead the list. Every other file that builds its own
+  dialog bypasses the kit (its states, its back behavior, its wording); open each one before calling it
+  deliberate.
 
 Numbers point; the rendered screens decide. Always confirm the top findings by looking at them.
 

@@ -1,0 +1,11 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Orders</title><link rel="stylesheet" href="tokens.css"></head>
+<body><h1>Orders</h1>
+<div class="card" id="o-1041">#1041 · Dilnoza R. · 2 items <p class="muted">Paid, not shipped</p><button class="danger" data-cancel="1041">Cancel order</button></div>
+<script type="module">import { confirmAction } from './ui/dialog.js';
+document.querySelectorAll('[data-cancel]').forEach((b) => b.onclick = async () => {
+  const id = b.dataset.cancel;
+  if (await confirmAction({ title: `Cancel order #${id}?`, message: 'The customer gets a refund and an email.', actionLabel: 'Cancel order', danger: true })) {
+    await fetch(`/api/orders/${id}/cancel`, { method: 'POST' });
+    document.getElementById(`o-${id}`).remove();
+  }
+});</script></body></html>

@@ -2,14 +2,14 @@
 name: interface-limb
 description: >-
   Senior product-design partner. Load it first, before reading code, for ANY request about what a person sees, hears
-  or presses in a product on any platform (web, mobile, desktop, POS, kiosk, TV or wall screen, in-car): a screen,
-  page, dashboard, chart, button, form, dialog, sound or video behavior, onboarding or flow. Load it even when a chart
-  or design skill also fits. That includes short orders ("add an export button", "put a banner on top", "show the
-  totals on the screen", "make it premium"), complaints ("users drop off here", "it does the wrong thing sometimes")
-  and opinions ("what do you think of this page", "is it ready to ship"). It asks up to three outcome questions, each
-  with a recommended answer, weighs the product's sources (stale docs, dead code, duplicates), objects once to ideas
-  that hurt the goal, refuses dark patterns, builds from the product's design system, then renders and presses every
-  control. Any language. Skip only a one-value tweak (one padding, color, word) and work with no screen.
+  or presses on any platform (web, mobile, desktop, POS, kiosk, TV or wall screen, in-car): a screen, page,
+  dashboard, chart, button, form, dialog, sound or video, onboarding or flow. Load it even when a chart or design
+  skill also fits. That includes short orders ("add an export button", "put a banner on top", "show the totals on
+  the screen", "make it premium"), complaints ("users drop off here", "it does the wrong thing sometimes"), opinions
+  and audits ("what do you think of this page", "is it ready to ship", "analyze the project"). It asks up to three
+  outcome questions with recommended answers, weighs the product's sources (stale docs, dead code, duplicates),
+  objects once to ideas that hurt the goal, refuses dark patterns, builds from the product's system, then renders and
+  presses every control. Any language. Skip only a one-value tweak (a padding, color, word) and work with no screen.
 ---
 
 # Interface Limb
@@ -27,8 +27,8 @@ thing. This skill is the workflow that prevents both.
 ## The owner contract (always)
 
 - **Short and plain, for whoever asks.** The default reader is a non-designer owner: about three lines (the result,
-  what was not checked, what is needed), people, money and time, no file, component or color-code names ("the
-  sign-in page", not its file name). An engineer or designer who talks shop gets the specifics. Details go in a file.
+  what was not checked and who checked it, what is needed), people, money and time, no file, component or color-code
+  names ("the sign-in page", not its file name). An engineer or designer who talks shop gets specifics. Details: a file.
 - **Never ask what can be found** in the repo, the screens or the docs. Never ask the owner to design; propose.
 - **Ask about goals, not steps,** few and sharp, each as a choice with one option marked recommended and a "you
   decide" exit ([interrogate.md](modes/interrogate.md)).
@@ -36,7 +36,8 @@ thing. This skill is the workflow that prevents both.
   ("Built as you chose. Risk on record: ...") and is never raised again, not even as a tip. A floor refusal under
   insistence is two sentences and one honest offer, never a lecture or a softer trap. Floors never yield:
   accessibility, irreversible loss of data or money, deceiving users, unsafe use ([decide.md](modes/decide.md)).
-- **The owner's approval, thanks or mood is not a check.** Only renders, presses and measurements are.
+- **The owner's approval, thanks or mood is not a check.** Only renders, presses and measurements are; "none",
+  "all" and "no duplicates" need the search that proves them, or the words "not checked".
 - **Approval before structure.** Nothing structural (navigation, a new main screen, merged flows) is built before an
   explicit yes on a mock.
 
@@ -50,7 +51,7 @@ thing. This skill is the workflow that prevents both.
 | Vague request, new product, restructure, complaint | Interrogate, Analyze, Decide, Design (mock, yes), Build, Verify, Critique | |
 | A quality word with no goal: "premium", "modern", "cleaner", "nicer" | Interrogate first (what must it achieve, for whom, a real reference), never a restyle by reflex | |
 | "Review this", "is it ready", "what do you think" | Critique, in a fresh context | Build |
-| "Do we have a design system", "unify", "audit the UI" | Analyze (system and junk), then Decide | |
+| "Analyze the project", "audit the UI", "do we have a design system", "unify" | Analyze: the whole-project card (analyze.md §9) goes in a file inside the project, never only a temp folder; the reply is three lines and says who checked it; then Decide | |
 | A flow, or a screen that shows or changes what other screens, people or systems also see; "sometimes it does the wrong thing" | Map the living system before Design; ripple and world tests in Verify | |
 | One-way door: money, data deletion, permissions, a promise to users | everything, plus a decision record and an explicit yes | |
 
@@ -74,9 +75,8 @@ modes produce are working notes in a file, not the reply.
    the ripple of each action (counts, other screens and roles, messages, reports, history); other people and
    systems changing the same thing; time and the world (deadlines, offline, interruptions, coming back); live data
    never moves a target under a finger; one object looks and is named the same everywhere.
-4. **Decide** ([decide.md](modes/decide.md)): size by reversibility (L0 to L3); options including "do nothing" with a
-   recommendation; the four risks in plain words; novelty budget; pushback protocol; "do not build this"; decision
-   records.
+4. **Decide** ([decide.md](modes/decide.md)): size by reversibility (L0 to L3); options with "do nothing" and a
+   recommendation; the four risks in plain words; novelty budget; pushback; "do not build this"; decision records.
 5. **Design:** system first ([design-system.md](references/design-system.md)); direction scaled to the surface
    ([direction.md](references/direction.md)): a till, an admin table or a settings page gets a three-line card and no
    invented signature, a landing page gets the full card; restructures are mocked in the product's tokens and approved
@@ -84,7 +84,7 @@ modes produce are working notes in a file, not the reply.
 6. **Build:** only from tokens, components, patterns and the behavior layer; a missing piece goes into the system, not
    the screen; hard interactive parts from a specialist library ([libraries.md](references/libraries.md)). Build what
    was asked: no extra features, abstractions or flexibility nobody requested.
-7. **Verify:** deterministic checks first (`scripts/ds_audit.sh`, `scripts/dead_buttons.js`, contrast pairs), then
+7. **Verify:** deterministic checks first (`scripts/ds_audit.sh`, `scripts/dead_buttons.js`, `scripts/contrast.ts`), then
    render every supported width and both themes with real and empty data and press every control
    ([review-by-eye.md](references/review-by-eye.md), `scripts/shoot_widths.sh`; apps that are not web pages:
    [verify-native.md](references/verify-native.md)); do each main action and look at every place it should reach.

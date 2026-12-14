@@ -1,6 +1,6 @@
 # interface-limb
 
-[![version](https://img.shields.io/badge/version-4.0.0-0f766e)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-4.1.0-0f766e)](.claude-plugin/plugin.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](https://claude.com/claude-code)
 [![check](https://github.com/MubiZero/interface-limb/actions/workflows/check.yml/badge.svg)](https://github.com/MubiZero/interface-limb/actions/workflows/check.yml)
@@ -201,13 +201,14 @@ The full map, with when to read each of the 34 reference files and the 5 partner
 
 | Script | What it does |
 |---|---|
-| [`scripts/ds_audit.sh <src>`](skills/interface-limb/scripts/ds_audit.sh) | Counts literal colors, sizes, durations and one-off dialogs against tokens; reads as a symptom map of design-system drift |
+| [`scripts/ds_audit.sh <src>`](skills/interface-limb/scripts/ds_audit.sh) | Finds the token classes the code uses (single-letter ones too), leaves the token files out, counts literal colors, sizes and animation durations against tokens, and lists literals and dialog openers by file, so a dialog built outside the kit shows up with its place |
 | [`scripts/shoot_widths.sh`](skills/interface-limb/scripts/shoot_widths.sh) | Renders a page at desktop, tablet and phone widths (phones through iframes, as headless Chrome will not go below ~500 px) |
 | [`scripts/dead_buttons.js`](skills/interface-limb/scripts/dead_buttons.js) | Presses every visible control and reports `ok`, `SELF` (only itself changed) or `DEAD` |
-| [`scripts/sources_audit.ts <dir>`](skills/interface-limb/scripts/sources_audit.ts) | Lists what to doubt before trusting it: docs by age, backup and legacy files, code nothing refers to, commented-out code, TODO piles, mock folders |
+| [`scripts/sources_audit.ts <dir>`](skills/interface-limb/scripts/sources_audit.ts) | Lists what to doubt before trusting it: docs by age, backup-style names split into leftovers and live files with a misleading name, code nothing refers to (tests and generated files left out), commented-out code, TODO piles, mock folders |
+| [`scripts/contrast.ts <fg> <bg> …`](skills/interface-limb/scripts/contrast.ts) | WCAG contrast for color pairs as written in the tokens (`#rrggbb`, `0xAARRGGBB`, `rgba()`), see-through colors laid over what is under them; exits 1 under the floor |
 | [`scripts/flutter_tap_all_test.dart`](skills/interface-limb/scripts/flutter_tap_all_test.dart) | A test to drop into a Flutter app: presses every control (ok, SELF, DEAD), runs Flutter's tap-target, label and contrast guidelines, renders phone, tablet and desktop sizes |
 | [`scripts/evals.ts`](skills/interface-limb/scripts/evals.ts) | Runs the behavior cases in a clean sandbox, with and without the skill, and grades them |
-| [`scripts/check.sh`](skills/interface-limb/scripts/check.sh) | Repo self-check: manifest versions, frontmatter, links, reference map, evals, script syntax |
+| [`scripts/check.sh`](skills/interface-limb/scripts/check.sh) | Repo self-check: manifest versions, frontmatter, links, reference map, evals, script syntax, and probes for the audits and the contrast meter |
 
 ## Test it
 

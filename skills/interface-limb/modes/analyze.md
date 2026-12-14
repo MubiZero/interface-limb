@@ -13,6 +13,7 @@ revives a dialog that was retired. This mode decides what is true, what is the r
 - 6. What to do with junk (and what not to)
 - 7. Never add junk yourself
 - 8. Is the request itself wrong?
+- 9. Analyzing a whole project
 
 ## 1. The situation card
 
@@ -73,14 +74,15 @@ Rules:
 | Dead code | files, functions, components, routes with no live caller; flags that are always off | extended by mistake instead of the live twin |
 | Duplicates | two confirm dialogs, `Button` and `Button2`, three near-identical grays, two date formatters, two screens for one job | behavior and look drift apart; fixes land in one copy |
 | Leftover mocks | `mocks/v3`, demo data, hard-coded "John Doe" in the product, prototype screens shipped | mock furniture in production, mocks mistaken for spec |
-| Backup copies | `*_old`, `*_copy`, `*.bak`, `v1..vN`, `new_*`, `legacy/` | which one is real? |
+| Backup copies | `*_old`, `*_copy`, `*.bak`, `v1..vN`, `new_*`, `legacy/` | which one is real? A versioned name the app still links or imports is the live one: report the name, never call that file a leftover |
 | Two systems | two token files, two component kits, two icon sets | every new screen picks one at random |
 
 ## 4. Finding it
 
 Run `scripts/sources_audit.ts <src-dir>` (bun; heuristic, read its blind spots) for a first map: docs with their age,
-files no other file mentions, backup-style names, commented-out code, TODO and FIXME counts, mock and demo folders.
-`scripts/ds_audit.sh` adds design-level duplicates (literal values, dialog counts per job).
+files no other file mentions (tests and generated files left out), backup-style names split into leftovers and live
+files with a misleading name, commented-out code, TODO and FIXME counts, mock and demo folders. `scripts/ds_audit.sh`
+adds the design level: literal values outside the token files, and which files open dialogs and sheets themselves.
 
 Then confirm by hand before believing a finding: search for references to the file and its exported names
 (`rg -n "name"`), open what calls it, check the date. A file with zero references may still be loaded by a router,
@@ -133,3 +135,25 @@ wants the original, build it (see [decide.md](decide.md) for the floors that do 
 > You asked for an export button. From the tickets, accountants export only to find last month's tax total. Showing
 > that total on the page saves them the spreadsheet and is less work to build. I recommend the total; the export
 > can follow if people still need it. Build the total?
+
+## 9. Analyzing a whole project
+
+"Analyze the project" or "audit the UI" asks for a project card, not a screen card. Every line is measured or
+marked "not checked"; that is the whole difference between an analysis and an impression.
+
+1. **Surfaces and people:** each app or screen family, who uses it, on what device, with what attention. From the
+   code and docs, not guessed.
+2. **Both audits on every UI directory, every output read.** An audit run and not read looks like a check and is not
+   one. When it says "none found" for tokens the code plainly uses, pass the names and run it again.
+3. **The project's own rules as the yardstick.** Read where it says dialogs, colors and buttons live; each file the
+   audit shows opening surfaces outside that place is a finding with its location, until opened and found deliberate.
+4. **Absence needs its proof.** "No duplicate dialogs", "all text passes", "nothing dead" are claims: give the
+   search or count that shows it, or write "not checked".
+5. **Numbers, not glances:** `scripts/contrast.ts` on the real token pairs (body, secondary, text on the accent and
+   on warnings, every theme); target sizes from the tokens; snapshot tests run, not only their pictures viewed.
+6. **Date the pictures.** A stored snapshot shows the day it was made: give its date or render fresh.
+7. **Accepted but unverified** (on the real device, with real data) outranks any new finding.
+8. **Result:** surfaces and people; system health in measured numbers; accepted but unverified; top three risks,
+   each with its cheapest test; findings ranked by harm to people, each with where to see it; cleanup list; not
+   checked; "self-reviewed" unless an independent critic read it. Save it where the owner finds it next week, not
+   only in a temp folder; the reply stays three plain lines.

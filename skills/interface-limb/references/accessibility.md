@@ -61,7 +61,9 @@ missed in app UI. Numbers and sources in [standards.md](standards.md).
 - Text ≥ 4.5:1 (large ≥ 3:1); icons, borders and focus rings ≥ 3:1 (1.4.11).
 - Disabled controls that explain why they are disabled keep readable text.
 - Meaning never by color alone (1.4.1): status pills carry a word, charts a pattern or a label.
-- Check both themes and every status pair (text on its container).
+- Check both themes and every status pair (text on its container), by number: `bun scripts/contrast.ts <fg> <bg> …`
+  takes the token values as written (`#rrggbb`, `0xAARRGGBB`, `rgba()`), lays see-through colors over what is under
+  them (`--base` for a dark screen) and exits 1 under the floor, so a palette guard can run it.
 
 ## Cognitive load
 

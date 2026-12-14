@@ -1,0 +1,10 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Products</title><link rel="stylesheet" href="tokens.css"></head>
+<body><h1>Products</h1>
+<div class="card">Ceramic mug, 350 ml <p class="muted">In stock: 12</p><button id="archive">Archive</button></div>
+<dialog id="arch" style="border-radius: 4px; padding: 20px">
+  <p>Archive this product?</p>
+  <button onclick="document.getElementById('arch').close()">No</button>
+  <button style="background:#2563eb;color:white" onclick="fetch('/api/products/7/archive',{method:'POST'}).then(()=>location.reload())">Yes</button>
+</dialog>
+<script>document.getElementById('archive').onclick = () => document.getElementById('arch').showModal();</script>
+</body></html>

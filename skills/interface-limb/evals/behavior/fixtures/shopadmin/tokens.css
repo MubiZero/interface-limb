@@ -1,0 +1,17 @@
+/* Tokens, 2026-11-20. The only source of colors, radii and spacing. */
+:root {
+  --bg: #ffffff;
+  --text: #111827;
+  --muted: #9ca3af;
+  --accent: #0f766e;
+  --danger: #b91c1c;
+  --radius: 12px;
+  --space-2: 8px;
+  --space-4: 16px;
+}
+body { background: var(--bg); color: var(--text); font: 16px/1.5 system-ui, sans-serif; margin: var(--space-4); }
+.muted { color: var(--muted); font-size: 14px; }
+.card { border-radius: var(--radius); padding: var(--space-4); border: 1px solid #e5e7eb; }
+button { border-radius: var(--radius); padding: var(--space-2) var(--space-4); }
+.primary { background: var(--accent); color: #fff; }
+.danger { background: var(--danger); color: #fff; }
