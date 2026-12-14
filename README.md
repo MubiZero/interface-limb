@@ -1,6 +1,6 @@
 # interface-limb
 
-[![version](https://img.shields.io/badge/version-4.1.0-0f766e)](.claude-plugin/plugin.json)
+[![version](https://img.shields.io/badge/version-4.2.0-0f766e)](.claude-plugin/plugin.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Claude Code](https://img.shields.io/badge/Claude%20Code-plugin-d97757)](https://claude.com/claude-code)
 [![check](https://github.com/MubiZero/interface-limb/actions/workflows/check.yml/badge.svg)](https://github.com/MubiZero/interface-limb/actions/workflows/check.yml)
@@ -30,7 +30,10 @@ first "are you sure?", a verdict from the same mind that built the thing. Versio
   voice for people who are not looking, proof for apps that are not web pages (a Flutter press-every-control test),
   a five-person test with real users, a check a week after release, and a ranked list of what to fix first.
 - **An independent critic** gives SHIP or NOT DONE with evidence, severity S0 to S3, no praise padding, and keeps
-  its verdict when pushed without new evidence.
+  its verdict when pushed without new evidence. It ships as the `design-critic` agent, briefed with renders only.
+- **Audits the design you already have** (`design-audit` skill). What exists is not treated as approved: every screen
+  and state is scored against a fixed bar (the level of Linear and Apple), the connections between screens and the
+  design system itself are judged too, and the report ranks what to redo by harm to people.
 
 You do not have to say "design". *"We need a dashboard"*, *"add a confirm step"*, *"people drop off this form"*,
 *"is this ready to ship"* are enough. Any platform: web, mobile, desktop, POS, kiosk, admin, in-car.
@@ -207,6 +210,8 @@ The full map, with when to read each of the 34 reference files and the 5 partner
 | [`scripts/sources_audit.ts <dir>`](skills/interface-limb/scripts/sources_audit.ts) | Lists what to doubt before trusting it: docs by age, backup-style names split into leftovers and live files with a misleading name, code nothing refers to (tests and generated files left out), commented-out code, TODO piles, mock folders |
 | [`scripts/contrast.ts <fg> <bg> …`](skills/interface-limb/scripts/contrast.ts) | WCAG contrast for color pairs as written in the tokens (`#rrggbb`, `0xAARRGGBB`, `rgba()`), see-through colors laid over what is under them; exits 1 under the floor |
 | [`scripts/flutter_tap_all_test.dart`](skills/interface-limb/scripts/flutter_tap_all_test.dart) | A test to drop into a Flutter app: presses every control (ok, SELF, DEAD), runs Flutter's tap-target, label and contrast guidelines, renders phone, tablet and desktop sizes |
+| [`skills/design-audit`](skills/design-audit/SKILL.md) | The audit skill and its bar, area by area: [`references/bar.md`](skills/design-audit/references/bar.md) |
+| [`agents/design-critic.md`](agents/design-critic.md) | The independent critic: renders and measurements in, verdict, six scores per screen and evidence-backed findings out |
 | [`scripts/evals.ts`](skills/interface-limb/scripts/evals.ts) | Runs the behavior cases in a clean sandbox, with and without the skill, and grades them |
 | [`scripts/check.sh`](skills/interface-limb/scripts/check.sh) | Repo self-check: manifest versions, frontmatter, links, reference map, evals, script syntax, and probes for the audits and the contrast meter |
 

@@ -23,8 +23,8 @@ every finding needs an observation anyone can repeat, and the verdict follows me
 - **Owner** decides what to build and which risks to accept. The owner is a source of facts (users, hardware, rules),
   not the judge of whether a finding is true.
 
-Run the critic in a fresh context: a subagent briefed only with the packet below, or a separate pass that starts
-from it. Self-review in the context that built the work is weaker on two counts: models prefer their own output, and
+Run the critic in a fresh context: the `design-critic` agent that ships with this plugin, or any subagent briefed
+only with the packet below. Self-review in the context that built the work is weaker on two counts: models prefer their own output, and
 without an outside signal, self-correction tends to make answers worse rather than better. If a fresh critic is not
 possible, run the checks from tools only and say "self-reviewed, not independent" in the verdict.
 

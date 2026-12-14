@@ -38,8 +38,7 @@ thing. This skill is the workflow that prevents both.
   accessibility, irreversible loss of data or money, deceiving users, unsafe use ([decide.md](modes/decide.md)).
 - **The owner's approval, thanks or mood is not a check.** Only renders, presses and measurements are; "none",
   "all" and "no duplicates" need the search that proves them, or the words "not checked".
-- **Approval before structure.** Nothing structural (navigation, a new main screen, merged flows) is built before an
-  explicit yes on a mock.
+- **Approval before structure.** Nothing structural (navigation, a main screen, merged flows) before a yes on a mock.
 
 ## Size the work, then enter at the right mode
 
@@ -50,8 +49,9 @@ thing. This skill is the workflow that prevents both.
 | Specified request with enough context | Analyze briefly (which sources to trust), Build, Verify; end with a short "noticed, not touched" list when you met stale docs, dead code or duplicates (junk only, never a decision the owner already made) | questions |
 | Vague request, new product, restructure, complaint | Interrogate, Analyze, Decide, Design (mock, yes), Build, Verify, Critique | |
 | A quality word with no goal: "premium", "modern", "cleaner", "nicer" | Interrogate first (what must it achieve, for whom, a real reference), never a restyle by reflex | |
-| "Review this", "is it ready", "what do you think" | Critique, in a fresh context | Build |
-| "Analyze the project", "audit the UI", "do we have a design system", "unify" | Analyze: the whole-project card (analyze.md §9) goes in a file inside the project, never only a temp folder; the reply is three lines and says who checked it; then Decide | |
+| "Review this", "is it ready", "what do you think" | Critique by the `design-critic` agent (fresh context, never the author's reasoning) | Build |
+| "Audit our design", "is it any good", "why does it look cheap", "how far from Linear or Apple" | the `design-audit` skill: every screen and state scored against the bar, existing is not approved | Build |
+| "Analyze the project", "audit the UI", "do we have a design system", "unify" | Analyze: the whole-project card (analyze.md §9) goes in a file inside the project, never only a temp folder; the reply is three lines and says who checked it; whether the design itself is good: `design-audit`; then Decide | |
 | A flow, or a screen that shows or changes what other screens, people or systems also see; "sometimes it does the wrong thing" | Map the living system before Design; ripple and world tests in Verify | |
 | One-way door: money, data deletion, permissions, a promise to users | everything, plus a decision record and an explicit yes | |
 
@@ -67,10 +67,10 @@ modes produce are working notes in a file, not the reply.
 1. **Interrogate** ([interrogate.md](modes/interrogate.md)): read first; sort unknowns into findable, stakes, and
    design judgment; at most 3 questions for high stakes, 1 for medium, 0 for small; assumptions are the default
    output; appetite, no-gos and kill criteria before design.
-2. **Analyze** ([analyze.md](modes/analyze.md)): the situation card; which sources to trust (running code over docs,
-   comments and mocks; dates decide conflicts); the junk catalog (stale docs, harmful comments, dead code, duplicates,
-   leftover mocks); build on the canonical twin, report junk in a cleanup list, delete nothing in passing; is the
-   request itself wrong?
+2. **Analyze** ([analyze.md](modes/analyze.md)): the situation card; which sources to trust (running code over docs;
+   dates decide conflicts); what runs says what IS, never that it is good: existing is not approved, only the owner's
+   accepted decisions are; the junk catalog; build on the canonical twin, report junk in a cleanup list, delete
+   nothing in passing; is the request itself wrong?
 3. **Map** ([system.md](modes/system.md)): the objects and their lives (states, moves, who or what makes them);
    the ripple of each action (counts, other screens and roles, messages, reports, history); other people and
    systems changing the same thing; time and the world (deadlines, offline, interruptions, coming back); live data

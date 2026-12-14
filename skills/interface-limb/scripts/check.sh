@@ -47,6 +47,31 @@ n=$(wc -l < "$skill/SKILL.md" | tr -d ' '); [ "$n" -le 160 ] && ok "SKILL.md cor
 dash=$(grep -rl $'\xe2\x80\x94' "$skill" "$root/README.md" --include='*.md' 2>/dev/null | wc -l | tr -d ' ')
 [ "$dash" = 0 ] && ok "no em dash in skill docs" || bad "em dash found in $dash file(s): grep -rl $'\\xe2\\x80\\x94' skills README.md"
 
+# 3b2. the other skills and the agents of the plugin: frontmatter, size, links, house rules
+for sd in "$root"/skills/*/; do
+  sn=$(basename "$sd"); [ "$sn" = interface-limb ] && continue
+  sf="$sd/SKILL.md"
+  [ -f "$sf" ] || { bad "skills/$sn has no SKILL.md"; continue; }
+  grep -q "^name: $sn\$" "$sf" && ok "skill $sn: frontmatter name" || bad "skill $sn: frontmatter name is not $sn"
+  sdesc=$(awk '/^description:/{f=1;next} /^---/{if(f)exit} f' "$sf" | tr -s ' \n' ' ' | sed 's/^ //')
+  [ -n "$sdesc" ] && [ ${#sdesc} -le 1024 ] && ok "skill $sn: description ${#sdesc} characters" || bad "skill $sn: description missing or over 1024 (${#sdesc})"
+  n=$(wc -l < "$sf" | tr -d ' '); [ "$n" -le 160 ] && ok "skill $sn: SKILL.md $n lines" || bad "skill $sn: SKILL.md is $n lines (limit 160)"
+  while IFS= read -r f; do
+    d=$(dirname "$f")
+    while IFS= read -r l; do l=${l%%#*}; [ -z "$l" ] && continue; [ -e "$d/$l" ] || bad "broken link in ${f#$root/}: $l"; done \
+      < <(grep -oE '\]\(([^)#: ]+\.(md|png|html|sh|js))(#[^)]*)?\)' "$f" | sed -E 's/^\]\(//; s/\)$//')
+  done < <(find "$sd" -name '*.md')
+  for r in "$sd"/references/*.md; do [ -f "$r" ] || continue; grep -q "references/$(basename "$r")" "$sf" || bad "skill $sn: $(basename "$r") not linked from SKILL.md"; done
+done
+for af in "$root"/agents/*.md; do
+  [ -f "$af" ] || continue
+  an=$(basename "$af" .md)
+  head -1 "$af" | grep -q '^---$' && grep -q "^name: $an\$" "$af" && grep -q '^description:' "$af" && ok "agent $an: frontmatter" || bad "agent $an: frontmatter needs ---, name: $an, description"
+  grep -qE '^model: (opus|fable)' "$af" && bad "agent $an: pin a cheaper model (sonnet or haiku)"
+done
+dash2=$(grep -rl $'\xe2\x80\x94' "$root"/skills "$root"/agents --include='*.md' 2>/dev/null | wc -l | tr -d ' ')
+[ "$dash2" = 0 ] && ok "no em dash in any skill or agent" || bad "em dash in $dash2 file(s) under skills/ or agents/"
+
 # 3c. the installed copy is the version under test (warning only)
 inst="$HOME/.claude/plugins/installed_plugins.json"
 if [ -f "$inst" ] && command -v node >/dev/null; then
@@ -63,7 +88,7 @@ done
 # 4b. held-out cases: their topics must not appear in the skill text, or they stop measuring generalisation
 leaks=$(node -e 'for(const c of require(process.argv[1]).cases) if(c.heldout) for(const w of c.leak||[]) console.log(w)' "$skill/evals/behavior/cases.json")
 hit=0; while IFS= read -r w; do [ -z "$w" ] && continue
-  if grep -rqi -- "$w" "$skill/SKILL.md" "$skill/modes" "$skill/references"; then bad "held-out topic \"$w\" appears in the skill text"; hit=1; fi
+  if grep -rqi -- "$w" "$skill/SKILL.md" "$skill/modes" "$skill/references" "$root/skills/design-audit" "$root/agents"; then bad "held-out topic \"$w\" appears in the skill text"; hit=1; fi
 done <<< "$leaks"; [ $hit = 0 ] && ok "held-out topics absent from the skill"
 
 # 5. scripts parse

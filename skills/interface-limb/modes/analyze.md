@@ -39,7 +39,8 @@ flag conflicts to them with evidence, and never restyle on your own taste.
 
 Every fact has a source, and sources rot at different speeds. Two questions, two orders. **What is the product
 like today?** The running product answers. **What should it be?** Accepted decisions answer, then the running
-product. When they disagree, that is a finding to report, not a guess to make. From most to least trustworthy:
+product. Neither says whether it is **good**: existing is not approved, and the quality of the current design is
+judged against the bar by the `design-audit` skill, not inferred from the fact that it ships. When they disagree, that is a finding to report, not a guess to make. From most to least trustworthy:
 
 1. **The register of accepted decisions** and a dated decision log, when the project keeps one: they say what must
    be true, and win over the code when the code drifted from them.
