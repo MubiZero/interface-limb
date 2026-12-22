@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "interface-limb",
   "displayName": "Interface Limb",
-  "version": "4.2.0",
+  "version": "4.2.1",
   "description": "A senior product-design partner for Claude Code: asks the owner a few sharp questions about outcomes, weighs the product's sources (stale docs, dead code, duplicate screens), objects once to ideas that hurt the owner's goal and refuses dark patterns, builds from the product's own design system, renders every width and presses every control, lets an independent critic agent give a ship or not-done verdict with evidence, and audits an existing design against a top-tier bar without treating what exists as approved. Any platform: web, mobile, desktop, POS, kiosk, admin, in-car.",
   "author": {
     "name": "MubiZero",

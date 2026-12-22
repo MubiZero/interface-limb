@@ -10,7 +10,9 @@
 //                  DEAD — nothing changed.
 // Disambiguates duplicate labels (e.g., multiple "Delete" rows) by occurrence rank (#1, #2, ...) and intercepts
 // real <a href> navigations so a link click does not unload the page mid-audit.
-window.deadButtons = async function ({ home = null, selector = 'button, [role="button"], a[href], [onclick], summary, [tabindex="0"], input[type="checkbox"], input[type="radio"], select', skip = '', from = 0, count = 40, wait = 200 } = {}) {
+// By default destructive, paying, sending and sign-out buttons are NOT pressed. Still run it on test data only.
+const RISKY = /удал|очист|сброс|отмен|оплат|плат[её]ж|купить|отправ|выйти|выход|delete|remove|clear|reset|cancel|pay|buy|checkout|send|submit|log ?out|sign ?out/i;
+window.deadButtons = async function ({ home = null, selector = 'button, [role="button"], a[href], [onclick], summary, [tabindex="0"], input[type="checkbox"], input[type="radio"], select', skip = '', deny = RISKY, from = 0, count = 40, wait = 200 } = {}) {
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
   const visible = (e) => {
     const r = e.getBoundingClientRect();
@@ -27,7 +29,7 @@ window.deadButtons = async function ({ home = null, selector = 'button, [role="b
   const listWithKeys = () => {
     const counts = new Map();
     return [...document.querySelectorAll(selector)]
-      .filter((b) => !b.disabled && b.getAttribute('aria-disabled') !== 'true' && visible(b) && !(skip && b.closest(skip)))
+      .filter((b) => !b.disabled && b.getAttribute('aria-disabled') !== 'true' && visible(b) && !(skip && b.closest(skip)) && !(deny && deny.test(b.getAttribute('aria-label') || b.innerText || b.value || '')))
       .map((el) => {
         const lbl = baseLabel(el);
         const n = (counts.get(lbl) || 0) + 1;
